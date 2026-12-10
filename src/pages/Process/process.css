@@ -7,7 +7,14 @@
 .public-content .approach-journey-heading .eyebrow::before { background: var(--brand-yellow); }
 .public-content .approach-journey-heading h2 { color: #fff; font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.15; }
 .public-content .approach-journey-heading h2 em { color: var(--brand-yellow); font-style: normal; }
-.public-content .approach-journey-heading > p:last-child { color: #d0e1f6; font-size: 1.0625rem; line-height: 1.85; }
+.public-content .approach-journey-heading > p:not(.eyebrow) { color: #d0e1f6; font-size: 1.0625rem; line-height: 1.85; }
+/* Bloc sombre : les titres bleu nuit communs aux pages (reference-theme.css, sélecteur à deux identifiants) y étaient
+   invisibles. Ces règles plus précises rendent au parcours ses couleurs claires. */
+#main.public-content #parcours.approach-journey .approach-journey-heading h2 { color: #fff; }
+#main.public-content #parcours.approach-journey .approach-journey-heading h2 em { color: var(--brand-yellow); }
+#main.public-content #parcours.approach-journey .approach-journey-heading > p:not(.eyebrow) { color: #d0e1f6; }
+#main.public-content #parcours.approach-journey .progression-steps h3 { color: #fff; }
+#main.public-content #parcours.approach-journey .approach-journey-heading .text-link { color: #fff; border-color: #ffffff59; }
 
 .public-content .approach-after-journey { padding-top: 64px; }
 .approach-journey :focus-visible { outline-color: var(--brand-yellow); }
@@ -42,3 +49,4 @@
  .public-content .approach-after-journey { padding-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .progression-dot { transition: none; } }
+#main.public-content #parcours.approach-journey .approach-journey-heading .eyebrow { color: #c8def6; }

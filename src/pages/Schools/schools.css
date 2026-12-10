@@ -1,0 +1,19 @@
+#main .schools-page .school-section-lead { max-width: 70ch; color: #52627c; font-size: .9375rem; line-height: 1.85; }
+#main .schools-page .school-equipment-heading { max-width: 75ch; margin-bottom: 30px; }
+#main .schools-page .school-equipment-heading > p:not(.eyebrow) { color: #52627c; font-size: .9375rem; line-height: 1.85; }
+#main .schools-page .school-equipment-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: clamp(24px,4vw,56px); }
+#main .schools-page .school-equipment-layout figure { margin: 0; border-radius: 20px; overflow: hidden; }
+#main .schools-page .school-equipment-layout figure img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+#main .schools-page .school-equipment-copy > h3 { margin-top: 0; font: 800 1.5rem/1.3 "Nunito",Arial,sans-serif; color: #031b4e; }
+#main .schools-page .school-diagnostic-steps { list-style: none; counter-reset: diagnostic; padding: 0; margin: 24px 0; display: grid; gap: 20px; }
+#main .schools-page .school-diagnostic-steps li { counter-increment: diagnostic; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 5px 14px; }
+#main .schools-page .school-diagnostic-steps li::before { content: counter(diagnostic,decimal-leading-zero); grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; background: #edf3fa; border-radius: 50%; color: #0054a6; font-size: .75rem; font-weight: 700; }
+#main .schools-page .school-diagnostic-steps strong { color: #031b4e; font-size: .875rem; }
+#main .schools-page .school-diagnostic-steps span { color: #52627c; font-size: .8125rem; line-height: 1.8; }
+#main .schools-page .school-pilot-note { padding: 18px 20px; border-left: 3px solid #0054a6; background: #edf3fa; border-radius: 0 12px 12px 0; font-size: .8125rem; line-height: 1.8; color: #52627c; }
+#main .schools-page .school-equipment-copy .content-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+#main .schools-page .school-equipment-copy .text-link { font-size: .8125rem; }
+@media(max-width:900px) {
+ #main .schools-page .school-equipment-layout { grid-template-columns: 1fr; }
+ #main .schools-page .school-equipment-layout figure img { aspect-ratio: 16/10; }
+}

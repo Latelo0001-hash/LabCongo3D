@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 export default function EditorialCTA({
   title = "Une place pour chaque contribution.",
-  text = "Du matériel disponible, un besoin dans une école ou une compétence à partager : commençons par en parler.",
+  text = "Du matériel, une école à aider ou une compétence à partager ? Parlons-en.",
   to = "/contact",
   label = "Échanger avec LabCongo",
 }: {

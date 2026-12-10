@@ -231,3 +231,31 @@ html:not([data-ready]) .film-hero > *, html:not([data-ready]) .film-hero .film-k
 .film-lab-video.is-current { opacity: 1; }
 /* Sortie filmée : plein écran, cadrée sur la porte puis le conteneur (`--exit-x`). */
 .film-opening .film-exit { position: absolute; inset: 0; object-position: var(--exit-x, 50%) 50%; opacity: var(--exit-opacity, 0); }
+
+/* Identification immédiate du projet, avant sa signature. */
+:is(.film-hero, .film-simple-hero) h1.film-brand-title {
+  font-size: clamp(62px, 7.5vw, 112px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: #fff;
+  text-shadow: 0 3px 24px #031b4e40;
+}
+.film-brand-promise {
+  margin: 18px 0 0;
+  font: 700 clamp(24px, 2.8vw, 40px)/1.18 var(--font-body);
+  letter-spacing: -.025em;
+  color: #fff;
+}
+.film-brand-promise em { display: block; color: var(--brand-yellow); font-style: normal; }
+@media (max-width: 760px) {
+  :is(.film-hero, .film-simple-hero) h1.film-brand-title { font-size: clamp(48px, 12vw, 76px); }
+  .film-brand-promise { font-size: clamp(21px, 5.8vw, 30px); margin-top: 12px; }
+}
+
+.film-card .film-origin-route { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 18px; margin:20px 0; border:1px solid #ffffff40; border-radius:12px; background:#031b4ecc; color:#fff; font:600 clamp(12px,1.1vw,15px)/1.5 var(--font-body); }
+.film-origin-route > span { display:inline-flex; align-items:center; gap:8px; }
+.film-origin-route > svg { color:var(--brand-yellow); flex-shrink:0; }
+
+.film-arrival-label { opacity: clamp(0, calc(1 - var(--route-draw, 1) * 4), 1); }
+.film-route-origin { font-family: "Poppins", Arial, sans-serif; }
+.film-arrival-label text { font-family: "Poppins", Arial, sans-serif; }

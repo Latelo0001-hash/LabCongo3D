@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { X } from "lucide-react";
+import { X, ChevronRight, ArrowUpRight } from "lucide-react";
 import { navigation } from "../../data/navigation";
 import { useNavigation } from "../../features/navigation";
 export default function MobileMenu() {
@@ -35,9 +35,15 @@ export default function MobileMenu() {
         </button>
       </div>
       <nav aria-label="Toutes les rubriques">
-        {navigation.map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={() => setOpen(false)}>{item.label}</NavLink>
-        ))}
+        {[
+          { title: "Le projet", paths: ["/", "/notre-vision"] },
+          { title: "Nos actions", paths: ["/labcongo-dans-les-ecoles", "/sciences-jeunes", "/impact"] },
+          { title: "Participer", paths: ["/nous-soutenir", "/contact"] },
+        ].map(group => <div className="mobile-link-group" key={group.title}><p className="mobile-group-title">{group.title}</p>{group.paths.map(path => {
+          const item = navigation.find(link => link.to === path)!;
+          if (item.to === "/nous-soutenir") return <NavLink key={item.to} to={item.to} className="mobile-support-link" onClick={() => setOpen(false)}>Nous soutenir <ArrowUpRight size={18} aria-hidden="true" /></NavLink>;
+          return <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) => isActive || item.also?.includes(pathname) ? "active" : undefined} onClick={() => setOpen(false)}><span>{item.to === "/contact" ? "Nous contacter" : item.label}</span><ChevronRight size={17} aria-hidden="true" /></NavLink>;
+        })}</div>)}
       </nav>
     </dialog>
   );

@@ -27,7 +27,7 @@ export default function SchoolDetails() {
           Elle n’a pas encore été publiée ou le lien ne correspond à aucune
           école.
         </p>
-        <Link className="button" to="/activites-realisations">
+        <Link className="button" to="/labcongo-dans-les-ecoles">
           <ArrowLeft size={18} aria-hidden="true" /> Voir les écoles
         </Link>
       </section>
@@ -92,7 +92,7 @@ export default function SchoolDetails() {
           ) : (
             <p>Aucun équipement reçu n’est renseigné sur cette fiche.</p>
           )}
-          <Link to="/faire-un-don" className="button">
+          <Link to="/nous-soutenir" className="button">
             Proposer du matériel ↗
           </Link>
         </aside>
@@ -123,7 +123,7 @@ export default function SchoolDetails() {
         </section>
       )}
       <Link
-        to={`/ecoles?province=${encodeURIComponent(school.provinceCode)}`}
+        to={`/labcongo-dans-les-ecoles?province=${encodeURIComponent(school.provinceCode)}`}
         className="text-link"
       >
         Voir les écoles de cette province ↗

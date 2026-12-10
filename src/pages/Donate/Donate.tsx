@@ -1,74 +1,43 @@
-import PartnershipContent from "./sections/PartnershipContent";
 import { Link } from "react-router-dom";
 import PageIntro from "../../components/common/PageIntro";
+import { site } from "../../config/site";
 import DonationForm from "../../components/forms/DonationForm";
-import { PackageCheck, Wrench, HeartHandshake, Check, ArrowUpRight } from "lucide-react";
+import { PackageCheck, Wrench, HeartHandshake, ArrowUpRight } from "lucide-react";
 import { supportOptions } from "../../data/editorialContent";
 import "./donate.css";
 const icons = [PackageCheck, HeartHandshake, Wrench];
+const contributionAnchors = ["donner-materiel", "faire-un-don", "benevole"];
+
+// Deux temps : choisir sa contribution, puis présenter son matériel. Les partenariats, l'expertise et le soutien financier
+// passent par le contact (cartes et note sous les cartes) ; #partenaires et #devenir-partenaire restent des ancres valides.
 export default function Donate() {
-  return (
-    <div className="donate-page">
-      <PageIntro
-        className="donate-intro"
-        eyebrow="Nous soutenir"
-        title="Plusieurs façons de contribuer."
-        description="Donner du matériel, soutenir un établissement ou partager une expertise : chaque contribution peut aider à créer des conditions durables pour apprendre et expérimenter."
-        sections={[{id: "contribuer", label: "Les façons de contribuer"}, {id: "preparer", label: "Préparer un don"}, {id: "proposer", label: "Proposer un équipement"}, {id: "partenaires", label: "Les partenariats"}, {id: "devenir-partenaire", label: "Devenir partenaire"}]} >
-        <figure className="donate-intro-visual"><img src="/media/parcours/ecole-labo.jpg" alt="Illustration d’un laboratoire scolaire avec du matériel scientifique" width="1920" height="1080" /><figcaption><HeartHandshake size={24} aria-hidden="true" /><span>Du matériel aux savoirs.<small>Contribuer à la pratique des sciences.</small></span></figcaption></figure>
-      </PageIntro>
-      <div className="container editorial-page">
-        <section id="contribuer" aria-labelledby="contribuer-title" className="donate-contributions">
-          <div className="donate-heading"><p className="eyebrow">01 — Choisir sa contribution</p><h2 id="contribuer-title">Chaque engagement a sa place.</h2></div>
-          <div className="editorial-columns support-options">
-          {supportOptions.map((item, index) => { const Icon = icons[index]; return (
-            <article key={item.title}>
-              <div className="donate-card-top"><Icon size={28} strokeWidth={1.5} aria-hidden="true" /><span aria-hidden="true">0{index + 1}</span></div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <Link className="text-link" to={item.to}>
-                {item.label} <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </article>
-          ); })}
-          </div>
-        </section>
-        <section id="preparer" className="editorial-split editorial-band">
-          <div><p className="eyebrow">02 — Préparer un don</p><h2>Avant de déplacer le matériel.</h2><ul className="donate-checklist">{["Nature et références des équipements", "Quantité, état et accessoires disponibles", "Photos et lieu de stockage"].map(item => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul></div>
-          <div>
-            <p>
-              Transmettez une description, les références, l’état de
-              fonctionnement, les accessoires disponibles, la quantité et le
-              lieu de stockage. Des photos aident à examiner la proposition.
-            </p>
-            <p>
-              Attendez un échange avec l’équipe pour convenir de la prise en
-              charge. L’adéquation aux besoins, la sécurité, l’entretien et les
-              possibilités de transport doivent être vérifiés.
-            </p>
-            <Link className="text-link" to="/equipements">
-              Voir les familles de matériel ↗
-            </Link>
-          </div>
-        </section>
-        <section id="proposer" className="form-layout">
-          <div>
-            <p className="eyebrow">03 — Proposer un don matériel</p>
-            <h2>Présentez-nous vos équipements.</h2>
-            <p>
-              Ce premier message permet d’étudier votre proposition. Il
-              n’organise pas automatiquement une collecte.
-            </p>
-            <p className="donate-contact-note">
-              Les modalités d’un éventuel soutien financier sont à discuter
-              directement avec l’équipe ; aucun paiement n’est effectué sur
-              cette page.
-            </p>
-          </div>
-          <DonationForm />
-        </section>
-        <PartnershipContent />
-      </div>
+  return <div className="donate-page donate-page-streamlined">
+    <PageIntro className="donate-intro" eyebrow="Nous soutenir" title="Choisissez comment aider." description="Donnez du matériel, soutenez une école ou partagez vos compétences.">
+      <figure className="donate-intro-visual"><img src="/media/parcours/ecole-labo.jpg" alt="Illustration d’un laboratoire scolaire avec du matériel scientifique" width="1920" height="1080" /></figure>
+    </PageIntro>
+    <div className="container editorial-page">
+      <section id="contribuer" aria-labelledby="contribuer-title" className="donate-contributions">
+        <span id="partenaires" className="donate-anchor" aria-hidden="true" />
+        <div className="donate-heading"><p className="eyebrow">01 — Comment aider</p><h2 id="contribuer-title">Trois façons d’agir.</h2></div>
+        <div className="editorial-columns support-options">{supportOptions.map((item, index) => {
+          const Icon = icons[index];
+          return <article key={item.title} id={contributionAnchors[index]}>
+            {index === 1 && <span id="equiper-ecole" className="donate-anchor" aria-hidden="true" />}
+            <div className="donate-card-top"><Icon size={28} strokeWidth={1.5} aria-hidden="true" /><span aria-hidden="true">0{index + 1}</span></div>
+            <h3>{item.title}</h3><p>{item.text}</p>
+            <Link className="text-link" to={item.to}>{item.label} <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </article>;
+        })}</div>
+        <p className="donate-financial-note">Vous représentez une organisation ? <Link id="devenir-partenaire" to="/contact?objet=partenariat">Devenir partenaire</Link>. Pour un don financier, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> : aucun paiement ne se fait sur cette page.</p>
+      </section>
+      <section id="proposer" className="form-layout" aria-labelledby="donate-material-title">
+        <div>
+          <p className="eyebrow">02 — Proposer du matériel</p>
+          <h2 id="donate-material-title">Présentez vos équipements.</h2>
+          <p>Décrivez votre matériel : l’équipe vérifie son état, son utilité et son transport. Attendez sa réponse avant de l’envoyer. <Link to="/equipements">Voir les familles de matériel utiles</Link>.</p>
+        </div>
+        <DonationForm />
+      </section>
     </div>
-  );
+  </div>;
 }

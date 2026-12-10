@@ -41,10 +41,8 @@ export default function Equipment() {
           <em>Des savoirs à transmettre.</em>
         </h1>
         <p>
-          Découvrez les usages et les exemples de matériel qui peuvent
-          accompagner un laboratoire scolaire. Ces familles présentent la
-          démarche de collecte ; elles ne constituent pas un inventaire de
-          matériel déjà reçu.
+          Voici les types de matériel utiles dans un laboratoire scolaire.
+          Ce n’est pas un inventaire du matériel déjà reçu.
         </p>
       </header>
       <fieldset className="equipment-filters">
@@ -83,7 +81,7 @@ export default function Equipment() {
             aideront à examiner votre proposition.
           </p>
         </div>
-        <Link className="button" to="/faire-un-don">
+        <Link className="button" to="/nous-soutenir#proposer">
           Proposer du matériel ↗
         </Link>
       </aside>

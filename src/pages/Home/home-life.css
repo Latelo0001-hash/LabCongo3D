@@ -1,0 +1,68 @@
+/* Les trois blocs de fin de page : dossiers, rencontres et équipe. */
+#main .home-reference .home-journal > .container,
+#main .home-reference #rencontres.container,
+#main .home-reference #equipe.container { width: min(1440px, calc(100% - 2 * var(--site-side-margin))); }
+#main .home-reference :is(.home-journal, .home-encounters) { font-family: "Poppins", Arial, sans-serif; color: var(--ink); }
+#main .home-reference .home-journal { padding-block: 80px 60px; background: #f7f6f2 url('/images/textures/paper-grain-v2.jpg') repeat 0 0 / 1100px auto; }
+#main .home-reference .home-encounters { padding-block: 72px 40px; }
+#main .home-reference .home-life-heading { max-width: 800px; margin-bottom: 34px; }
+#main .home-reference .home-life-heading .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--brand-blue); font: 800 .875rem/1.5 "Nunito", Arial, sans-serif; text-transform: none; letter-spacing: .01em; }
+#main .home-reference .home-life-heading .eyebrow::before { display: none; }
+#main .home-reference .home-life-heading h2 { margin: 12px 0 16px; font: 800 clamp(1.9rem, 3.1vw, 2.75rem)/1.2 "Nunito", Arial, sans-serif; letter-spacing: -.025em; color: var(--ink); }
+#main .home-reference .home-life-heading h2 em { color: var(--brand-blue); font: inherit; }
+#main .home-reference .home-life-heading > p:last-child { max-width: 65ch; color: var(--muted); font-size: .875rem; line-height: 1.8; }
+#main .home-reference .home-card-track { display: flex; gap: 28px; list-style: none; padding: 12px 3px 26px; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.home-card-track::-webkit-scrollbar { display: none; }
+#main .home-reference .home-card-track > li { display: flex; min-width: 0; flex: 0 0 calc((100% - 84px) / 4); scroll-snap-align: start; }
+#main .home-reference :is(.home-journal-card, .home-event-card) { display: flex; flex-direction: column; width: 100%; overflow: hidden; border: 1px solid #031b4e09; border-radius: 9px; padding: 9px; background: #fff; box-shadow: 0 10px 25px #031b4e09; transition: box-shadow .25s ease; }
+#main .home-reference :is(.home-journal-card, .home-event-card):hover { box-shadow: 0 14px 32px #031b4e16; }
+.home-life-photo { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 5px; background: #eaf0f7; }
+.home-life-photo img { display: block; height: 100%; width: 100%; object-fit: cover; transition: transform .5s ease; }
+.home-life-photo:hover img { transform: scale(1.045); }
+#main .home-reference .home-life-photo > span { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); border-radius: 999px; background: var(--brand-yellow); color: var(--ink); padding: 7px 11px; font: 700 .6875rem/1.4 "Nunito", Arial, sans-serif; }
+#main .home-reference .home-life-card-copy { display: flex; flex-direction: column; flex: 1; padding: 24px 18px 0; }
+#main .home-reference .home-life-card-copy h3 { margin: 0 0 12px; font: 800 1.15rem/1.35 "Nunito", Arial, sans-serif; color: var(--ink); }
+.home-life-card-copy h3 a { color: inherit; }
+.home-life-card-copy h3 a:hover { color: var(--brand-blue); }
+#main .home-reference .home-life-card-copy > p { margin: 0 0 20px; color: var(--muted); font-size: .75rem; line-height: 1.9; }
+#main .home-reference .home-life-card-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: auto -18px 0; padding: 16px 18px; border-radius: 5px; background: #edf3fa; font-size: .625rem; }
+.home-life-card-footer :is(a, span) { display: inline-flex; align-items: center; gap: 5px; }
+.home-life-card-footer a { color: var(--brand-blue); font-weight: 700; min-height: 30px; }
+#main .home-reference .home-event-card .home-life-photo > .home-event-date { top: auto; bottom: 12px; display: flex; align-items: center; gap: 8px; background: #0054a6e8; color: #fff; border-radius: 6px; }
+#main .home-reference .home-event-card .home-event-audience { display: flex; gap: 6px; align-items: start; color: var(--brand-blue); font-size: .6875rem; margin-bottom: 12px; }
+.home-event-audience svg { flex-shrink: 0; margin-top: 3px; }
+#main .home-reference .home-card-controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 0 8px; }
+#main .home-reference .home-card-controls button { display: grid; place-items: center; padding: 0; width: 40px; height: 40px; border: 0; border-radius: 5px; background: var(--brand-blue); color: #fff; cursor: pointer; }
+#main .home-reference .home-card-controls button:disabled { opacity: .3; cursor: default; }
+#main .home-reference .home-card-controls > span { width: 24px; height: 4px; background: var(--brand-blue); border-radius: 4px; }
+#main .home-reference .home-card-track:focus-visible, #main .home-reference .home-card-controls button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 4px; }
+/* Portraits existants, mêmes cadrages ; présentation du modèle adaptée aux trois membres. */
+#main .home-reference #equipe { padding-block: 72px 64px; }
+#main .home-reference #equipe .home-summary-heading { display: block; text-align: center; margin-bottom: 28px; }
+#main .home-reference #equipe .home-summary-heading .eyebrow { justify-content: center; }
+#main .home-reference #equipe .home-summary-heading .text-link { display: inline-flex; margin-top: 18px; }
+#main .home-reference #equipe .home-team-portraits { display: block; margin: 0; }
+#main .home-reference #equipe .home-card-track > li { flex-basis: calc((100% - 56px) / 3); }
+#main .home-reference #equipe .team-member { width: 100%; padding: 9px; border: 1px solid #031b4e09; border-radius: 9px; box-shadow: 0 10px 25px #031b4e09; }
+#main .home-reference #equipe .team-member-photo-frame { aspect-ratio: 1; border: 0; border-radius: 5px; }
+#main .home-reference #equipe .team-member-caption { position: relative; padding: 20px 16px 16px; background: #edf3fa; margin-top: 8px; border-radius: 5px; }
+#main .home-reference #equipe .team-member-caption h3 { font-size: 1.25rem; }
+#main .home-reference #equipe .team-member-role { font-size: .8125rem; }
+#main .home-reference #equipe .team-member-open { margin-top: 18px; padding: 8px 16px; min-height: 40px; font-size: .6875rem; }
+@media (max-width: 1100px) {
+ #main .home-reference .home-card-track > li { flex-basis: calc((100% - 56px) / 3); }
+}
+@media (max-width: 760px) {
+ #main .home-reference :is(.home-journal, .home-encounters, #equipe) { padding-block: 48px 32px; }
+ #main .home-reference .home-card-track > li, #main .home-reference #equipe .home-card-track > li { flex-basis: 78%; }
+ #main .home-reference .home-life-heading { margin-bottom: 22px; }
+ #main .home-reference .home-card-track { gap: 16px; }
+ #main .home-reference .home-life-card-copy h3 { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .home-life-photo img, #main .home-reference :is(.home-journal-card, .home-event-card) { transition: none; } .home-life-photo:hover img { transform: none; } }
+
+/* Les quatre activités restent dans une grille, sans défilement horizontal. */
+#main .home-reference #rencontres .home-activities-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+#main .home-reference #rencontres .home-life-photo { aspect-ratio: 5 / 4; }
+@media (max-width: 1100px) { #main .home-reference #rencontres .home-activities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (max-width: 640px) { #main .home-reference #rencontres .home-activities-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -2,22 +2,22 @@ export const impactMeasures = [
   {
     title: "Écoles équipées",
     detail:
-      "Une installation réceptionnée, testée et documentée dans chaque établissement.",
+      "Chaque installation est reçue, testée et documentée.",
   },
   {
     title: "Matériel en service",
     detail:
-      "Un inventaire des instruments installés et un suivi de leur état de fonctionnement.",
+      "L’inventaire des instruments installés et de leur état.",
   },
   {
     title: "Élèves concernés",
     detail:
-      "Des effectifs rattachés aux classes et à une période de référence, sans double comptage.",
+      "Le nombre d’élèves par classe et par période, sans double comptage.",
   },
   {
     title: "Pratique pédagogique",
     detail:
-      "Des séances réalisées, des enseignants accompagnés et leurs retours d’utilisation.",
+      "Les séances réalisées, les enseignants accompagnés et leurs retours.",
   },
 ];
 export const partnerRoles = [

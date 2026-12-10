@@ -68,13 +68,13 @@ const thread = { path: "M42 100C50 88 56 78 64 70S80 56 86 42", end: { x: 86, y:
 type Texture = "dots" | "lattice" | "hero";
 
 // `bleed` étend le cadre à toute la largeur de l'écran, pour les sections limitées à la largeur du contenu.
-export function MotifField({ set, texture, drift = true, route = false, bleed = false }: { set?: keyof typeof sets; texture?: Texture; drift?: boolean; route?: boolean; bleed?: boolean }) {
-  const placements: Placement[] = set ? sets[set] : [];
+export function MotifField({ set, texture, drift = true, route = false, bleed = false, exclude = [] }: { set?: keyof typeof sets; texture?: Texture; drift?: boolean; route?: boolean; bleed?: boolean; exclude?: readonly (keyof typeof instruments)[] }) {
+  const placements: Placement[] = (set ? sets[set] : []).filter(item => !exclude.includes(item.name));
   return (
     <div className={`motif-field${set ? ` is-${set}` : ""}${drift ? " is-drifting" : ""}${bleed ? " is-bleed" : ""}`} aria-hidden="true">
       {texture && <div className={`motif-texture is-${texture}`} />}
       {/* Au passage de la souris, le réseau moléculaire s'allume autour du curseur ; la trame de points reste fixe. */}
-      {texture === "lattice" && <CursorGrid color="255 242 0" />}
+      {texture === "lattice" && <CursorGrid color="0 84 166" />}
       {route && (
         <>
           <svg className="motif-thread" viewBox="0 0 100 100" preserveAspectRatio="none"><path d={thread.path} /></svg>

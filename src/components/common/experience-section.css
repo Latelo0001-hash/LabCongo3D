@@ -1,0 +1,71 @@
+#main .experience-feature { padding-block:64px; font-family:"Poppins",Arial,sans-serif; }
+#main .experience-feature .experience-grid { display:grid; grid-template-columns:1fr 1fr; }
+#main .experience-feature h2 { font:800 clamp(2rem,3.5vw,3.15rem)/1.16 "Nunito",Arial,sans-serif; margin:16px 0; letter-spacing:-.025em; }
+#main .experience-feature p { font-size:.875rem; line-height:1.85; }
+#main .experience-feature .home-activity-previews { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+#main .experience-feature .home-activity-previews figure { position:relative; overflow:hidden; margin:0; }
+#main .experience-feature .home-activity-previews a { display:block; position:relative; }
+#main .experience-feature .home-activity-previews img { display:block; width:100%; height:auto; object-fit:cover; }
+#main .experience-feature .home-activity-previews figcaption { position:absolute; inset:auto 0 0; color:#fff; background:linear-gradient(transparent,#031b4ef0); }
+#main .experience-feature .experience-details { margin-top:20px; color:#edf3ff; }
+#main .experience-feature .experience-details summary { cursor:pointer; color:#fff200; }
+#main .architecture-impact .experience-feature { border-radius:20px; padding:32px; }
+@media(max-width:760px) { #main .experience-feature .experience-grid { grid-template-columns:1fr; } #main .experience-feature .home-activity-previews { grid-template-columns:1fr; } #main .architecture-impact .experience-feature { padding:22px; } }
+/* La photo couvre toute la section ; le contenu conserve les marges du site. */
+#main .experience-feature {
+  background: linear-gradient(90deg, #031b4ee8, #031b4e99), url("/images/backgrounds/learning-1600.jpg") center 42% / cover no-repeat;
+  color: #fff;
+}
+#main .experience-feature :is(h2, h2 em, .eyebrow, .text-link) { color: #fff; }
+#main .experience-feature .experience-grid p { color: #edf3ff; }
+#main .experience-feature .experience-chain > span { background: #031b4eb3; border-color: #ffffff40; color: #fff; }
+#main .experience-feature .experience-chain svg { color: #fff200; }
+@media (max-width: 760px) {
+  #main .experience-feature { background-image: linear-gradient(90deg, #031b4ee8, #031b4eb3), url("/images/backgrounds/learning-768.jpg"); }
+}
+
+/* Expérience : récit lisible, images plus ouvertes et étapes structurées. */
+#main .experience-feature {
+  background-image: linear-gradient(180deg, #031b4e9c 0%, #031b4ed9 55%, #031b4ef5 100%), url("/images/backgrounds/learning-1600.jpg");
+  background-position: center, center 30%;
+}
+#main .experience-feature .experience-grid { align-items: center; gap: clamp(28px, 5vw, 80px); }
+#main .experience-feature .experience-grid h2 { max-width: 18ch; line-height: 1.16; }
+#main .experience-feature h2 em { color: #fff200; }
+#main .experience-feature .experience-story { padding: clamp(22px, 3vw, 38px); background: #031b4e99; border: 1px solid #ffffff26; border-radius: 20px; box-shadow: 0 20px 50px #00000014; }
+#main .experience-feature .experience-story p:first-child { margin-top: 0; }
+#main .experience-feature .experience-story .text-link { display: inline-flex; align-items: center; gap: 12px; color: #fff200; font-size: .8125rem; }
+#main .experience-feature .home-activity-previews { gap: clamp(18px, 2vw, 28px); margin-top: 40px; }
+#main .experience-feature .home-activity-previews figure { border: 1px solid #ffffff30; border-radius: 18px; box-shadow: 0 16px 40px #00000026; }
+#main .experience-feature .home-activity-previews img { aspect-ratio: 6 / 5; }
+#main .experience-feature .home-activity-previews figcaption { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 60px 22px 22px; font-family: "Nunito", Arial, sans-serif; font-size: 1.1rem; line-height: 1.4; }
+#main .experience-feature .home-activity-previews figcaption svg { flex-shrink: 0; color: #fff200; }
+#main .experience-feature .home-activity-previews a:focus-visible { outline: 3px solid #fff200; outline-offset: -5px; border-radius: 18px; }
+#main .experience-feature .experience-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; background: transparent; padding: 0; border: 0; }
+#main .experience-feature .experience-chain > span { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: center; padding: 22px; border: 1px solid #ffffff26; background: #ffffff0d; border-radius: 16px; font-size: .8125rem; line-height: 1.5; }
+#main .experience-feature .experience-chain .experience-step-icon { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; background: #ffffff0f; border-radius: 12px; }
+#main .experience-feature .experience-chain small { color: #fff200; font-size: .6875rem; letter-spacing: .12em; }
+@media (max-width: 760px) {
+  #main .experience-feature { background-image: linear-gradient(180deg, #031b4e99, #031b4eed 55%, #031b4ef7), url("/images/backgrounds/learning-768.jpg"); }
+  #main .experience-feature .experience-grid h2 { max-width: 22ch; }
+  #main .experience-feature .home-activity-previews { margin-top: 28px; }
+  #main .experience-feature .home-activity-previews img { aspect-ratio: 4 / 3; }
+  #main .experience-feature .experience-chain { grid-template-columns: 1fr; gap: 12px; }
+  #main .experience-feature .experience-chain > span { padding: 16px 20px; }
+}
+
+/* Le contenu défile devant la photographie fixe de la section expérience. */
+#main .experience-feature {
+  background-attachment: scroll, fixed;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main .experience-feature { background-attachment: scroll; }
+}
+
+
+#main .editorial-page #dialyse.experience-feature :is(h2, .eyebrow) { color: #fff; }
+#main .editorial-page #dialyse.experience-feature h2 em { color: #fff200; font-style: normal; }
+#main .experience-feature .home-activity-previews .experience-photo-step {
+  display: block; margin-bottom: 8px; color: #fff200;
+  font: 800 .75rem/1.2 "Nunito", Arial, sans-serif; letter-spacing: .08em;
+}

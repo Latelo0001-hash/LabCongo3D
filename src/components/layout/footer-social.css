@@ -1,0 +1,4 @@
+.site-footer .footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.site-footer .footer-grid .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 42px; min-height: 42px; padding: 0; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff0c; color: #fff; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.site-footer .footer-grid .footer-social a:is(:hover, :focus-visible) { background: var(--brand-yellow); border-color: var(--brand-yellow); color: #031b4e; }
+@media (prefers-reduced-motion: reduce) { .site-footer .footer-grid .footer-social a { transition: none; } }

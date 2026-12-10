@@ -1,3 +1,4 @@
+import MiningEducationContext from "../../../components/common/MiningEducationContext";
 import "./territories.css";
 import { useState } from "react";
 import { MapPin, RotateCcw } from "lucide-react";
@@ -7,7 +8,7 @@ import ProvinceDetails from "../../../components/maps/ProvinceDetails";
 import { getPublishedSchools } from "../../../features/schools/services/catalog";
 import { provinces } from "../../../data/provinces";
 import { isMiningProvince } from "../../../data/educationStatistics";
-export default function MapSection() {
+export default function MapSection({ eyebrow = "Les territoires et les établissements" }: { eyebrow?: string }) {
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const selectedProvince = provinces.find(
     (province) => province.code === selectedCode,
@@ -24,20 +25,19 @@ export default function MapSection() {
       <FadeIn>
         <div className="map-heading">
           <div>
-            <p className="eyebrow">05 — Les territoires et les établissements</p>
+            <p className="eyebrow">{eyebrow}</p>
             <h2 id="map-title">
-              Chaque école a son contexte.
+              Des territoires riches en minerais.
               <br />
-              <em>Chaque besoin mérite d’être compris.</em>
+              <em>Des compétences à développer.</em>
             </h2>
           </div>
           <p>
-            Explorez les provinces de la RDC pour situer les territoires du projet.
-            Les fiches d’écoles et les informations sur les interventions seront
-            ajoutées à mesure de leur validation.
+            Explorez les provinces minières et les conditions du secondaire. Le diagnostic de chaque école précisera ses besoins en laboratoire, en matériel et en accompagnement.
           </p>
         </div>
       </FadeIn>
+      <MiningEducationContext />
       <div className="map-grid">
         <div className="map-surface">
           <div className="map-surface-heading"><span><MapPin size={17} aria-hidden="true" /> RDC · 26 provinces à explorer</span><span className="map-view-label">{selectedProvince?.name ?? "Vue d’ensemble"}</span></div>

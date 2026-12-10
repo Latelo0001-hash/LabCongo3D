@@ -9,6 +9,8 @@ const Home = lazy(() => import("../pages/Home/Home"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
 const MemberProfile = lazy(() => import("../pages/Team/MemberProfile"));
 const About = lazy(() => import("../pages/About/About"));
+const Science = lazy(() => import("../pages/Science/Science"));
+const Impact = lazy(() => import("../pages/Impact/Impact"));
 const Pilot = lazy(() => import("../pages/Pilot/Pilot"));
 const Information = lazy(() => import("../pages/Information/Information"));
 const Process = lazy(() => import("../pages/Process/Process"));
@@ -37,7 +39,13 @@ function LegacyProcess() {
 }
 function LegacyActivities() {
   const { search, hash } = useLocation();
-  return <Navigate to={`/activites-realisations${search}${hash}`} replace />;
+  const impactAnchors: Record<string, string> = { "#realisations": "#dialyse", "#activites-en-images": "#stories", "#avant-apres": "#avant-apres" };
+  const schoolAnchors: Record<string, string> = { "#activites": "#equiper", "#school-results": "#ecoles" };
+  return <Navigate to={`${impactAnchors[hash] ? "/impact" : "/labcongo-dans-les-ecoles"}${search}${impactAnchors[hash] ?? schoolAnchors[hash] ?? hash}`} replace />;
+}
+function LegacyVision() {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${hash === "#experience" ? "/impact" : "/notre-vision"}${search}${hash === "#experience" ? "#dialyse" : hash}`} replace />;
 }
 function LegacySupport() {
   const { hash, search } = useLocation();
@@ -54,30 +62,33 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: deferred(<Home />) },
       { path: "experience", element: deferred(<Experience />) },
-      { path: "a-propos", element: deferred(<About />) },
+      { path: "notre-vision", element: deferred(<About />) },
+      { path: "a-propos", element: <LegacyVision /> },
+      { path: "labcongo-dans-les-ecoles", element: deferred(<Schools />) },
+      { path: "sciences-jeunes", element: deferred(<Science />) },
       { path: "equipe/:slug", element: deferred(<MemberProfile />) },
-      { path: "mission", element: <Navigate to="/a-propos#mission" replace /> },
+      { path: "mission", element: <Navigate to="/notre-vision#mission" replace /> },
       { path: "notre-demarche", element: <LegacyProcess /> },
       { path: "notre-approche", element: deferred(<Process />) },
       { path: "projet-pilote", element: deferred(<Pilot />) },
-      { path: "activites-realisations", element: deferred(<Schools />) },
+      { path: "activites-realisations", element: <LegacyActivities /> },
       { path: "ecoles", element: <LegacyActivities /> },
       { path: "ecoles/:slug", element: deferred(<SchoolDetails />) },
-      { path: "projets", element: <RelocatedPage to="/activites-realisations" anchor="#school-results" /> },
+      { path: "projets", element: <RelocatedPage to="/impact" anchor="#resultats" /> },
       {
         path: "realisations",
-        element: <Navigate to="/activites-realisations?statut=equipped#avant-apres" replace />,
+        element: <Navigate to="/impact#avant-apres" replace />,
       },
       { path: "projets/:slug", element: deferred(<ProjectDetails />) },
       { path: "equipements", element: deferred(<Equipment />) },
       { path: "equipements/:slug", element: deferred(<EquipmentDetails />) },
-      { path: "impact", element: <RelocatedPage to="/projet-pilote" anchor="#impact" /> },
+      { path: "impact", element: deferred(<Impact />) },
       { path: "partenaires", element: <RelocatedPage to="/nous-soutenir" anchor="#partenaires" /> },
       { path: "faire-un-don", element: <LegacySupport /> },
       { path: "nous-soutenir", element: deferred(<Donate />) },
       { path: "confidentialite", element: deferred(<Information privacy />) },
       { path: "mentions-legales", element: deferred(<Information />) },
-      { path: "actualites", element: <RelocatedPage to="/" anchor="#actualites" /> },
+      { path: "actualites", element: <RelocatedPage to="/impact" anchor="#actualites" /> },
       { path: "actualites/:slug", element: deferred(<Article />) },
       { path: "contact", element: deferred(<Contact />) },
       { path: "*", element: deferred(<NotFound />) },

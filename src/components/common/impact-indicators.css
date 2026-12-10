@@ -1,0 +1,19 @@
+/* Nos résultats : même composition photo et texte que les cartes Notre approche. */
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo article { position: relative; isolation: isolate; display: flex; align-items: stretch; min-height: 400px; padding: 28px; border: 0; border-radius: 18px; overflow: hidden; background: #031b4e; }
+.indicator-grid.is-photo .indicator-background { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.indicator-grid.is-photo article::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #031b4e99, #031b4e88 35%, #031b4ecc 70%, #031b4ef2); }
+.indicator-grid.is-photo article:hover .indicator-background { transform: scale(1.04); }
+.indicator-grid.is-photo .indicator-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; width: 100%; min-width: 0; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo .indicator-step { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-yellow); color: #031b4e; font: 800 .8125rem/1 "Nunito", Arial, sans-serif; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo h3 { margin: 0; color: #fff; font: 800 1.45rem/1.3 "Nunito", Arial, sans-serif; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo p { margin: 0; color: #edf3ff; font-size: .875rem; line-height: 1.85; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo p.indicator-status { font-size: .6875rem; color: #d4e1f5; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo p.indicator-value { color: var(--brand-yellow); font: 800 2.5rem/1.2 "Nunito", Arial, sans-serif; }
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo small { color: #d4e1f5; font-size: .75rem; }
+@media (max-width: 1100px) { #main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo { grid-template-columns: minmax(0, 1fr); gap: 20px; } #main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo article { min-height: 360px; padding: 26px; } }
+@media (prefers-reduced-motion: reduce) { .indicator-grid.is-photo .indicator-background { transition: none; } .indicator-grid.is-photo article:hover .indicator-background { transform: none; } }
+
+
+#main .editorial-page :is(#resultats, #suivi) .public-indicators.indicator-grid.is-photo h3 { color: #fff; }

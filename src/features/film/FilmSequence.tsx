@@ -27,7 +27,7 @@ class CanvasBoundary extends Component<PropsWithChildren<{ onFailure: () => void
 // Laboratoire : photo d'ouverture, même photo paillasse vidée (`-vide`) et salle avec ses caisses (`-caisses`, lecture simple).
 const media = { lab: '/media/parcours/labo', port: '/media/parcours/port-grues', deck: '/media/parcours/navire-pont', sea: '/media/parcours/navire-mer' };
 // Tracé schématique depuis le nord, jusqu'à l'embouchure : ni port, ni durée, ni itinéraire réel.
-const route = 'M-300 -180C-260 60-60 360 76 374';
+const route = 'M-150 -120C-195 85-100 310 100 380';
 const ghosts = [
   { word: 'Acheminer', from: 4, to: 5.62, tone: 'dark' },
 ] as const;
@@ -35,8 +35,9 @@ const ghosts = [
 // Message d'accueil : qui est LabCongo, ce qu'elle fait, et les deux actions principales.
 function HeroCopy() {
   return <>
-    <p className="film-kicker">LabCongo · Initiative éducative basée à Kinshasa</p>
-    <h1><span>Le savoir mérite</span> <em>un autre horizon.</em></h1>
+    <p className="film-kicker">Initiative éducative basée à Kinshasa</p>
+    <h1 className="film-brand-title">LabCongo</h1>
+    <p className="film-brand-promise">Le savoir mérite <em>un autre horizon.</em></p>
     <p className="film-hero-text">{approach.title}.</p>
     <div className="film-hero-actions">
       <a href="#decouvrir" className="film-hero-primary">Découvrir le projet <ArrowDown size={18} aria-hidden="true" /></a>
@@ -431,8 +432,10 @@ export default function FilmSequence() {
       <div className="film-map" aria-hidden="true">
         <ProvinceLayer shapes={provinces} />
         <svg viewBox="0 0 720 650">
-          <path className="film-route" d={route} pathLength={1} />
-          <circle className="film-arrival" cx="76" cy="374" r="9" />
+          <defs><marker id="film-matadi-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff200" /></marker></defs>
+          <g className="film-route-origin"><rect x="-225" y="-165" width="170" height="40" rx="10" fill="#031b4e" /><text x="-140" y="-139" textAnchor="middle" fill="#fff" fontSize="20" fontWeight="700">EUROPE</text></g>
+          <path className="film-route" d={route} pathLength={1} markerEnd="url(#film-matadi-arrow)" />
+          <g className="film-arrival-label"><circle className="film-arrival" cx="100" cy="380" r="8" /><rect x="119" y="356" width="211" height="62" rx="10" fill="#031b4e" /><text x="134" y="382" fill="#fff200" fontSize="20" fontWeight="700">PORT DE MATADI</text><text x="134" y="403" fill="#fff" fontSize="14">RDC · Arrivée du matériel</text></g>
         </svg>
       </div>
       {/* Voiles derrière les textes : le message d'accueil, puis chaque chapitre, du côté de son texte. */}
@@ -449,6 +452,7 @@ export default function FilmSequence() {
             <p className="film-kicker">{card.kicker}</p>
             <ChapterTitle card={card} />
             {card.text && <p className="film-text">{card.text}</p>}
+            {card.id === 'arrivee' && <p className="film-origin-route"><span><span aria-hidden="true">🇪🇺</span> Collecté en Europe</span><ArrowUpRight size={20} aria-hidden="true" /><span><span aria-hidden="true">🇨🇩</span> Destination RDC</span></p>}
             {card.id === 'arrivee' && <a href="#decouvrir" className="film-link">Découvrir le projet <ArrowUpRight size={18} aria-hidden="true" /></a>}
           </div>;
         })}

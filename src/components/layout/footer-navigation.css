@@ -1,0 +1,9 @@
+.site-footer .footer-grid > nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; }
+.site-footer .footer-grid > nav .eyebrow { margin: 0 0 6px; }
+.site-footer .footer-grid > nav a { display: flex; align-items: center; min-height: 28px; max-width: 100%; padding-block: 2px; line-height: 1.5; }
+@media(max-width:760px) {
+  .site-footer .footer-grid { gap: 16px 20px; }
+  .site-footer .footer-grid > nav:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .site-footer .footer-grid > nav:last-child .eyebrow { margin: 0 0 6px; }
+  .site-footer .footer-grid > nav a { min-height: 32px; }
+}

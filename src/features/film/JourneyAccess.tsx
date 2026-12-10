@@ -25,7 +25,7 @@ export default function JourneyAccess() {
           <p className="journey-access-lead">{association.lead}</p>
           <p className="journey-access-ambition">{association.ambition}</p>
           <div className="journey-access-actions">
-            <Link className="journey-support" to="/a-propos">À propos de LabCongo <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link className="journey-support" to="/notre-vision">À propos de LabCongo <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <a className="journey-access-action" href="#agir">Contribuer au projet <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
         </div>

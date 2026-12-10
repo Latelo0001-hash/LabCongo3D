@@ -15,7 +15,7 @@
   background: #fff;
   color: var(--ink);
 }
-.home-content .container { width: min(1240px, 88%); }
+.home-content .container { width: min(1320px, calc(100% - 2 * var(--site-side-margin))); }
 .home-content section[id], .home-content #decouvrir, .home-content #enjeux, .home-content #mission { scroll-margin-top: 28px; }
 .home-content h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4.25rem); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .home-content h3 { text-wrap: balance; }
@@ -254,7 +254,7 @@
   .home-content .partners-section .editorial-columns { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .home-content .container { width: 88%; }
+  .home-content .container { width: calc(100% - 2 * var(--site-side-margin)); }
   .home-content .eyebrow { gap: 9px; }
   .home-content h2 { font-size: clamp(2.125rem, 1.2rem + 4.5vw, 3rem); }
   .home-content .journey-access-intro, .home-content .mission-layout { grid-template-columns: 1fr; gap: 38px; }

@@ -120,7 +120,7 @@ export default function StoryExperience() {
                     height="382"
                     alt="LabCongo"
                   />
-                  <Link className="button" to="/faire-un-don">
+                  <Link className="button" to="/nous-soutenir#proposer">
                     Prendre part au voyage <ArrowUpRight size={16} />
                   </Link>
                 </>
@@ -162,10 +162,9 @@ export default function StoryExperience() {
         <p className="eyebrow">Le parcours en douze scènes</p>
         <h2 id="story-transcript-title">Une seconde vie, étape après étape.</h2>
         <p>
-          Ces photographies d’illustration accompagnent le parcours prévu du
-          matériel. Elles ne documentent pas des interventions de LabCongo. Les
-          reportages du projet viendront les remplacer au fil des activités
-          documentées.
+          Ces photos illustrent le parcours prévu du matériel. Elles ne
+          montrent pas des actions de LabCongo et seront remplacées par des
+          reportages du projet.
         </p>
         <ol>
           {storyChapters.map((item, i) => (
@@ -200,7 +199,7 @@ export default function StoryExperience() {
             </li>
           ))}
         </ol>
-        <Link className="button" to="/notre-demarche">
+        <Link className="button" to="/notre-approche">
           Découvrir la démarche de LabCongo ↗
         </Link>
       </section>

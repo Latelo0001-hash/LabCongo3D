@@ -35,7 +35,7 @@ export default function StoryMap() {
           ? `${schools.length} école${schools.length > 1 ? "s" : ""} publiée${schools.length > 1 ? "s" : ""}`
           : "Les écoles seront situées après validation."}
       </span>
-      <Link to="/#carte-rdc">Explorer la carte ↗</Link>
+      <Link to="/labcongo-dans-les-ecoles#carte-rdc">Explorer la carte ↗</Link>
       <small>geoBoundaries / OpenStreetMap · ODbL</small>
     </aside>
   );

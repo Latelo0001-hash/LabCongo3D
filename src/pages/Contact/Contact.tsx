@@ -10,17 +10,17 @@ export default function Contact() {
     <>
       <PageIntro
         eyebrow="Contact"
-        title="Parlons de votre contribution au projet."
-        description="Proposer du matériel, un partenariat, une expertise ou un établissement, soutenir une école, demander une information ou contacter l’équipe pour la presse : choisissez l’objet de votre demande."
+        title="Contactez l’équipe."
+        description="Matériel, partenariat, expertise, école, information ou presse : choisissez l’objet de votre message."
       />
       <div className="container editorial-page">
         <section className="form-layout">
           <div>
             <p className="eyebrow">Commençons la conversation</p>
-            <h2>Quelle contribution souhaitez-vous construire ?</h2>
+            <h2>Écrivez-nous.</h2>
             <p>
-              Expliquez votre situation et votre lien avec le projet. La nature
-              de votre demande nous aidera à préparer un échange utile.
+              Dites-nous qui vous êtes et ce que vous souhaitez : l’équipe
+              pourra mieux vous répondre.
             </p>
             <a className="contact-email" href={`mailto:${site.email}`}>
               {site.email}
@@ -28,9 +28,9 @@ export default function Contact() {
             <div className="contact-note">
               <h3>Une école à présenter ?</h3>
               <p>
-                Précisez son nom, sa ville, les niveaux d’enseignement et les
-                besoins prioritaires. La présentation d’un établissement ouvre
-                un échange ; elle ne vaut pas confirmation d’équipement.
+                Indiquez son nom, sa ville, ses niveaux d’enseignement et ses
+                besoins. Présenter une école ouvre un échange, pas un engagement
+                d’équipement.
               </p>
             </div>
           </div>

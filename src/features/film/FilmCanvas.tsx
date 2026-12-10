@@ -378,13 +378,15 @@ function LabGrade() {
 }
 
 function Convoy() {
-  const [truckFile, chassisFile, containerFile] = useGLTF(sceneLoads.convoy, false, true);
+  const [truckFile, chassisFile] = useGLTF(sceneLoads.convoy, false, true);
+  const assets = useSceneAssets();
   const truck = useMemo(() => prepareTruck(truckFile.scene), [truckFile.scene]);
   const trailer = useMemo(() => {
     const scene = shade(chassisFile.scene.clone(true));
     return { scene, axles: ['AxleFront', 'AxleRear'].map((name) => scene.getObjectByName(name)).filter((axle): axle is Object3D => Boolean(axle)) };
   }, [chassisFile.scene]);
-  const container = useMemo(() => shade(containerFile.scene.clone(true)), [containerFile.scene]);
+  // Même conteneur marqué que pendant le chargement, conservé sur le camion.
+  const container = useMemo(() => assets.container.clone(true), [assets.container]);
   const surface = useMemo(() => roadGeometry(), []);
   const markings = useMemo(() => roadMarkings(), []);
   const joints = useRef<{ wheels: Object3D[]; axle: Vector3; axles: Object3D[] }>({ wheels: [], axle: new Vector3(), axles: [] });

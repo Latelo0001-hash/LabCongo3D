@@ -3,9 +3,10 @@ import FadeIn from "../../../components/animations/FadeIn";
 import { pilot } from "../../../data/editorialContent";
 import { homeSchoolPhotos } from "../../../data/homeSchoolPhotos";
 import { PhotoImage } from "../../../components/common/Photo";
+import { MotifField } from "../../../components/motifs/LabMotifs";
 export default function PilotSection() {
-  return <section id="pilote" className="pilot-section has-section-background background-dna section-background-light" aria-labelledby="pilot-title"><div className="container">
-    <FadeIn><div className="media-section-heading"><div><p className="eyebrow">03 — Le projet pilote</p><h2 id="pilot-title">Commencer à petite échelle <em>pour construire un modèle durable.</em></h2></div><p>{pilot.lead}</p></div></FadeIn>
+  return <section id="pilote" className="pilot-section has-motifs" aria-labelledby="pilot-title"><MotifField set="mission" texture="lattice" drift={false} exclude={["balance"]} /><div className="container">
+    <FadeIn><div className="media-section-heading"><div><p className="eyebrow">04 — Le projet pilote</p><h2 id="pilot-title">Commencer petit <em>pour construire un modèle durable.</em></h2></div><p>{pilot.lead}</p></div></FadeIn>
     <div className="home-pilot-visual">
       <figure><PhotoImage photo={homeSchoolPhotos.microscope} sizes="(max-width: 760px) 90vw, 45vw" /></figure>
       <div><p className="eyebrow">Équiper · Former · Pérenniser</p><p className="home-pilot-summary">{pilot.text}</p><Link className="text-link" to="/projet-pilote#diagnostic">Comprendre le diagnostic ↗</Link></div>

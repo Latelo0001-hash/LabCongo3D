@@ -1,0 +1,98 @@
+/* Habillage propre à Sciences & jeunes, sans effet sur les autres pages. */
+.public-content .science-page > .container { width: min(1320px, calc(100% - 2 * var(--site-side-margin))); }
+.public-content .science-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 7%; padding-block: 58px 64px; }
+.public-content .science-intro > .eyebrow { grid-column: 1; grid-row: 1; align-self: end; margin: 24px 0 0; }
+.public-content .science-intro > h1 { grid-column: 1; grid-row: 2; align-self: center; font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 1.08; letter-spacing: -.035em; margin: 0; max-width: 12ch; text-wrap: balance; }
+.public-content .science-intro > .page-intro-description { grid-column: 1; grid-row: 3; align-self: start; margin: 0 0 28px; font-size: 1.125rem; line-height: 1.85; }
+.science-intro > .motif-field { opacity: .5; }
+.science-intro-photo { position: relative; grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; }
+.science-intro-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 55% 50%; border-radius: 28px 28px 100px 28px; box-shadow: 0 24px 50px #031b4e14; }
+.science-photo-mark { position: absolute; bottom: 22px; left: -22px; width: 76px; height: 76px; display: grid; place-items: center; background: var(--brand-yellow); color: var(--ink); border: 7px solid #f7f9fc; border-radius: 50%; }
+.public-content .science-content { padding-top: 0; }
+.public-content .science-page h2 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.17; text-wrap: balance; }
+.public-content .science-page h2 em { font-style: normal; color: var(--brand-blue); }
+.public-content .science-page p { line-height: 1.85; }
+.public-content .science-page .science-practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10%; align-items: center; padding-block: 72px 88px; border-top: 0; }
+.science-practice-collage { position: relative; min-width: 0; padding: 0 13% 20% 0; }
+.science-practice-photo { margin: 0; overflow: hidden; border-radius: 14px; }
+.science-practice-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; }
+.science-practice-inset { position: absolute; right: -3%; bottom: 0; width: 57%; margin: 0; overflow: hidden; border: 7px solid #f7f9fc; border-radius: 16px; box-shadow: 0 16px 36px #031b4e12; }
+.science-practice-inset img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 50%; }
+.public-content .science-practice-copy h2 { font-size: clamp(2.2rem, 3.8vw, 3.45rem); margin-block: 20px 24px; }
+.public-content .science-practice-copy > p:not(.eyebrow) { font-size: 1rem; color: var(--muted); margin-block: 0 16px; }
+.science-practice-checklist { display: grid; gap: 16px; padding: 0; margin: 28px 0 34px; list-style: none; }
+.science-practice-checklist li { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: .9375rem; line-height: 1.6; }
+.science-practice-checklist svg { color: var(--brand-blue); flex-shrink: 0; }
+.science-practice-link { border-radius: 999px; gap: 14px; }
+.science-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-block: 26px 64px; }
+.public-content .science-topics > .science-topic { min-width: 0; padding: 0; margin: 0; overflow: hidden; border: 1px solid #d7e4f3; border-radius: 24px; background: #fff; }
+.science-topic-body { padding: 36px; }
+.science-topic-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.science-topic-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #e9f1fc; color: var(--brand-blue); }
+.science-topic-number { font: 400 2rem/1 var(--font-editorial); color: #8fa6c1; }
+.public-content .science-topic h2 { margin: 0 0 20px; font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.public-content .science-topic p { font-size: 1rem; color: var(--muted); }
+.public-content .science-topic .science-topic-note { border-top: 1px solid #d7e4f3; padding-top: 18px; margin-bottom: 0; font-size: .875rem; }
+.science-topic--minerais { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.science-topic-photo { margin: 0; overflow: hidden; background: #e6edf5; }
+.science-topic-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.science-topic--minerais .science-topic-photo img { height: 100%; min-height: 380px; aspect-ratio: auto; }
+.public-content .science-topics > .science-topic--materiaux { background: linear-gradient(145deg, #edf4ff, #f9fbff); }
+.public-content .science-topics > .science-topic--energie { background: radial-gradient(ellipse at 100% 0, #175f91, transparent 70%), #071e42; border-color: #173d69; }
+.public-content .science-topic--energie h2 { color: #fff; }
+.public-content .science-topic--energie p { color: #d0dff1; }
+.science-topic--energie .science-topic-icon { background: #ffffff12; color: var(--brand-yellow); }
+.science-topic--energie .science-topic-number { color: #a1bbd8; }
+.public-content .science-topic--energie .science-topic-note { border-color: #ffffff26; }
+.science-topic--metiers { grid-column: 1 / -1; }
+.science-topic--metiers, .science-topic--clubs { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.science-topic--metiers .science-topic-photo img, .science-topic--clubs .science-topic-photo img { height: 100%; min-height: 380px; aspect-ratio: auto; }
+.science-topic--metiers .content-tags { grid-column: 1 / -1; margin-bottom: 0; margin-top: 24px; }
+.public-content .science-topics > .science-topic--clubs { grid-column: 1 / -1; background: linear-gradient(110deg, #fffde2, #fffef5); border-color: #e9e4af; }
+.science-topic--clubs .science-topic-icon { background: var(--brand-yellow); color: var(--ink); }
+.science-topic--clubs .science-topic-body { max-width: 900px; }
+.science-topic--clubs .text-link { margin-top: 24px; }
+.public-content .science-topic--clubs .science-topic-note { border-color: #e3dc9d; }
+@media (max-width: 900px) {
+ .science-topic-body { padding: 28px; }
+}
+@media (max-width: 760px) {
+ .public-content .science-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 36px 44px; }
+ .public-content .science-intro > .eyebrow { margin-top: 0; }
+ .public-content .science-intro > h1 { max-width: 15ch; font-size: clamp(2.5rem, 8.7vw, 3.6rem); }
+ .public-content .science-intro > .page-intro-description { margin-bottom: 8px; font-size: 1rem; }
+ .science-intro-photo { grid-column: 1; grid-row: 4; }
+ .science-intro-photo img { aspect-ratio: 4 / 3; border-radius: 22px 22px 64px 22px; }
+ .science-photo-mark { left: 16px; bottom: -18px; width: 64px; height: 64px; border-width: 5px; }
+ .science-practice, .science-topics, .science-topic--minerais, .science-topic--metiers, .science-topic--clubs { grid-template-columns: minmax(0, 1fr); }
+ .public-content .science-page .science-practice { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 48px; }
+ .science-practice-collage { width: min(100%, 520px); justify-self: center; padding-right: 16%; }
+ .science-practice-inset { right: 0; border-width: 5px; }
+ .public-content .science-practice-copy h2 { font-size: clamp(2rem, 7vw, 2.8rem); }
+ .science-practice-link { max-width: 100%; font-size: .875rem; padding-inline: 20px; }
+ .science-topics { gap: 20px; margin-block: 20px 40px; }
+ .science-topic--minerais .science-topic-photo img, .science-topic--metiers .science-topic-photo img, .science-topic--clubs .science-topic-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+ .science-topic-body { padding: 24px; }
+ .science-topic--metiers .science-topic-body { display: block; }
+ .public-content .science-topic--metiers .science-topic-note { margin-top: 18px; }
+}
+/* Une lecture en trois temps, sans ajouter de programmes ou d’activités annoncées. */
+#main .science-page .science-topics { display: flex; flex-direction: column; gap: 28px; }
+#main .science-page .science-topic-group { min-width: 0; }
+#main .science-page .science-group-heading { padding: 32px 0 24px; max-width: 75ch; }
+#main .science-page .science-group-heading h2 { margin: 12px 0 16px; color: #031b4e; }
+#main .science-page .science-group-heading h2 em { color: #0054a6; }
+#main .science-page .science-group-heading > p:not(.eyebrow) { color: #52627c; font-size: .9375rem; }
+#main .science-page .science-topic-group > .science-topic { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); margin: 0; padding: 0; border: 1px solid #d7e4f3; border-radius: 22px; overflow: hidden; background: #fff; }
+#main .science-page .science-topic-group .science-topic-photo img { height: 100%; min-height: 340px; object-fit: cover; }
+#main .science-page .science-topic-group .science-topic-body { padding: clamp(24px,3vw,42px); }
+#main .science-page .science-topic-group .science-topic h2 { font-size: clamp(1.7rem,2.5vw,2.25rem); color: #031b4e; }
+#main .science-page .science-topic-group .science-topic p { font-size: .875rem; color: #52627c; }
+#main .science-page .science-topic-group .science-topic--energie { background: #edf3fa; }
+#main .science-page .science-topic-group .science-topic--energie .science-topic-icon { background:#0054a6; color:#fff200; }
+#main .science-page .science-topic-group .science-topic--clubs { background: #f7f6f2; }
+@media(max-width:760px) {
+ #main .science-page .science-topic-group > .science-topic { grid-template-columns: 1fr; }
+ #main .science-page .science-topic-group .science-topic-photo img { min-height:0; height:auto; aspect-ratio:16/10; }
+ #main .science-page .science-group-heading { padding-top:20px; }
+}

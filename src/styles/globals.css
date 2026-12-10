@@ -40,8 +40,10 @@ a:focus-visible {
   background: var(--ink);
   color: var(--paper);
 }
+:root { --site-side-margin: clamp(28px, 7vw, 112px); }
+@media (max-width: 760px) { :root { --site-side-margin: clamp(24px, 8vw, 48px); } }
 .container {
-  width: min(1400px, 90%);
+  width: min(1320px, calc(100% - 2 * var(--site-side-margin)));
   margin-inline: auto;
 }
 .site-header {

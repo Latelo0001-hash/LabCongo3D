@@ -45,6 +45,7 @@ export default function MessageForm({
     },
   });
   const selected = useWatch({ control, name: "subject" });
+  const located = ["ecole", "materiel"].includes(selected);
   const field = (
     name:
       | "name"
@@ -162,15 +163,14 @@ export default function MessageForm({
           selected === "ecole" ? "Nom de l’école" : "Organisation",
           ["ecole", "partenariat"].includes(selected),
         )}
+        {/* École et matériel demandent la ville et le pays : le champ « Pays » seul ferait doublon. */}
         <div className="form-row">
-          {field("country", "Pays")}
+          {located
+            ? field("location", "Ville et pays", true)
+            : field("country", "Pays")}
           {field("phone", "Téléphone")}
         </div>
-        {field(
-          "location",
-          "Ville et pays",
-          ["ecole", "materiel"].includes(selected),
-        )}
+        {!located && field("location", "Ville et pays")}
         {selected === "materiel" && (
           <fieldset className="material-fields">
             <legend>Votre proposition de matériel</legend>

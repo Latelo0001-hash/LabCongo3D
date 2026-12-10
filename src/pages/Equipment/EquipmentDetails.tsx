@@ -79,7 +79,7 @@ export default function EquipmentDetails() {
             conditions d’accueil de l’école.
           </p>
         </div>
-        <Link className="button" to="/faire-un-don">
+        <Link className="button" to="/nous-soutenir#proposer">
           Proposer du matériel ↗
         </Link>
       </section>

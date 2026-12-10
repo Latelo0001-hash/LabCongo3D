@@ -11,12 +11,12 @@ export default function MemberProfile() {
   if (!member) return <section className="container member-profile-missing">
     <Helmet><title>Membre introuvable — LabCongo</title><meta name="robots" content="noindex" /></Helmet>
     <h1>Ce profil n’est pas disponible.</h1>
-    <Link className="text-link" to="/a-propos#equipe"><ArrowLeft size={18} aria-hidden="true" /> Revenir à l’équipe</Link>
+    <Link className="text-link" to="/notre-vision#equipe"><ArrowLeft size={18} aria-hidden="true" /> Revenir à l’équipe</Link>
   </section>;
   const { name, role, biography, photo } = member;
   return <div className="member-profile container">
-    <Helmet><title>{name} — L’équipe LabCongo</title><meta name="description" content={`${name} — ${role ?? "Équipe LabCongo"}. Découvrez son profil au sein de LabCongo.`} /></Helmet>
-    <Link className="member-profile-back" to="/a-propos#equipe"><ArrowLeft size={18} aria-hidden="true" /> Revenir à l’équipe</Link>
+    <Helmet><title>{`${name} — L’équipe LabCongo`}</title><meta name="description" content={`${name} — ${role ?? "Équipe LabCongo"}. Découvrez son profil au sein de LabCongo.`} /></Helmet>
+    <Link className="member-profile-back" to="/notre-vision#equipe"><ArrowLeft size={18} aria-hidden="true" /> Revenir à l’équipe</Link>
     <section className="member-profile-layout" aria-labelledby="member-profile-title">
       <figure className="member-profile-photo">
         <img src={photo.src} srcSet={`${photo.small} ${Math.floor(photo.width / 2)}w, ${photo.src} ${photo.width}w`}

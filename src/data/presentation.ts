@@ -49,7 +49,7 @@ export const response = {
 };
 
 export const approach = {
-  title: "Des laboratoires équipés, des encadreurs formés et des jeunes accompagnés",
+  title: "Des laboratoires équipés, des enseignants formés, des jeunes accompagnés",
   steps: [
     { number: "01", title: "Équiper", text: "Aménager et doter des laboratoires adaptés aux besoins des établissements (sciences physiques, chimiques, biologiques et technologiques)." },
     { number: "02", title: "Former et accompagner", text: "Renforcer les compétences des encadreurs et organiser des travaux pratiques réguliers et structurés pour les élèves." },

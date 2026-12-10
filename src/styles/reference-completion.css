@@ -1,0 +1,84 @@
+/* Harmonisation finale : typographie et détails visuels, avec fonds clairs harmonisés.
+   Les couleurs de la carte et les animations du film restent conservées. */
+#main .home-reference :is(#approche, #ecoles, #agir),
+#main :is(.film, .film-simple, .school-film, .school-film-static) {
+  --font-body: "Poppins", Arial, sans-serif;
+  --font-editorial: "Nunito", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
+}
+#main .home-reference :is(#approche, #ecoles, #agir) :is(h2, h3, h4),
+#main :is(.film, .film-simple, .school-film, .school-film-static) :is(h1, h2, h3, h4) {
+  font-family: "Nunito", Arial, sans-serif;
+  font-weight: 800;
+}
+#main .home-reference :is(#approche, #ecoles, #agir) :is(p, li, label, select, button, a, small),
+#main :is(.film, .film-simple, .school-film, .school-film-static) :is(p, a, button) {
+  font-family: "Poppins", Arial, sans-serif;
+}
+#main .home-reference :is(#approche, #ecoles, #agir) .eyebrow {
+  font-size: .9375rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+#main .home-reference :is(#approche, #ecoles, #agir) h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+}
+#main .home-reference #ecoles .map-details-panel { border-radius: 18px; box-shadow: 0 16px 42px #020d2426; }
+#main .home-reference #ecoles :is(.province-statistics-disclosure, .province-school-state) { border-radius: 12px; }
+#main .home-reference #ecoles :is(.map-reset, .province-contact, .province-directory-link) { border-radius: 999px; }
+#main .home-reference #ecoles .province-stats :is(strong, .province-stat-value) { font-family: "Nunito", Arial, sans-serif; font-weight: 800; }
+#main .home-reference #agir :is(.home-support-options article, .home-partnerships) { border-radius: 14px; }
+#main .home-reference #agir .button,
+#main :is(.film-hero-primary, .film-hero-secondary) {
+  border-radius: 999px;
+  font-family: "Poppins", Arial, sans-serif;
+}
+#main .home-reference #agir .button {
+  transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+#main .home-reference #agir .button:is(:hover, :focus-visible) { transform: translateY(-2px); }
+/* Même famille sur la navigation de l’accueil et le footer historique ;
+   leur disposition et la carte du monde restent celles de LabCongo. */
+.site-header.home-header,
+.site-header.home-header :is(a, button, select),
+.site-footer,
+.site-footer :is(p, a) { font-family: "Poppins", Arial, sans-serif; }
+.site-footer .footer-grid .eyebrow { font-family: "Nunito", Arial, sans-serif; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  #main .home-reference #agir .button { transition: none; }
+  #main .home-reference #agir .button:is(:hover, :focus-visible) { transform: none; }
+}
+.site-header.site-header.home-header .desktop-nav a,
+.site-header.site-header.home-header :is(.header-cta, .menu-toggle, .language-select) { font-family: "Poppins", Arial, sans-serif; }
+
+/* Même papier clair texturé pour les trois sections harmonisées. */
+.home-content.home-reference {
+  --reference-paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2352627c' opacity='.035' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+#main .home-reference :is(#approche, #ecoles, #agir) {
+  background-color: #fff;
+  background-image: var(--reference-paper-texture);
+  color: var(--ink);
+}
+#main .home-reference #ecoles { border-color: #d7e4f3; }
+#main .home-reference #ecoles .map-heading :is(h2, .eyebrow) { color: var(--ink); }
+#main .home-reference #ecoles .map-heading h2 em { color: var(--brand-blue); }
+#main .home-reference #ecoles .map-heading > p { color: var(--muted); }
+#main .home-reference #ecoles .map-heading .eyebrow::before { background: var(--brand-red); }
+#main .home-reference #ecoles .map-surface { padding: 24px; border-radius: 22px; background: var(--gradient-journey); color: #fff; box-shadow: 0 12px 32px #031b4e0c; }
+#main .home-reference #ecoles .open-pit-landscape { stroke: var(--brand-blue); opacity: .1; }
+#main .home-reference #agir::before,
+#main .home-reference #agir::after { display: none; }
+#main .home-reference #agir :is(h2, h3, .eyebrow) { color: var(--ink); }
+#main .home-reference #agir h2 em { background: none; background-clip: border-box; color: var(--brand-blue); }
+#main .home-reference #agir .eyebrow::before { background: var(--brand-red); }
+#main .home-reference #agir :is(.participation-lead, .home-support-options p, .home-partnerships p) { color: var(--muted); }
+#main .home-reference #agir .home-support-options article { background: #fff; border-color: #d7e4f3; box-shadow: 0 12px 32px #031b4e08; }
+#main .home-reference #agir .home-partnerships { background: #edf4fb; border-color: #d7e4f3; }
+#main .home-reference #agir .button { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+#main .home-reference #agir .button:is(:hover, :focus-visible) { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 480px) {
+  #main .home-reference #ecoles .map-surface { padding: 18px; border-radius: 18px; }
+}

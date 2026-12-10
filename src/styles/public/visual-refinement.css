@@ -36,7 +36,7 @@
 .site-footer .footer-grid nav a { min-height: 32px; }
 .site-footer .footer-grid .eyebrow { margin: 0 0 8px; }
 .site-footer .footer-grid > div > p { margin-block: 10px 6px; }
-.public-content > .container { width: min(1240px, 90%); }
+.public-content > .container { width: min(1320px, calc(100% - 2 * var(--site-side-margin))); }
 .public-content :is(h1, h2) { font-family: var(--font-editorial); letter-spacing: -.028em; font-weight: 400; }
 .public-content h1 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); line-height: 1.1; }
 .public-content :is(.editorial-page, .school-directory) h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.16; }

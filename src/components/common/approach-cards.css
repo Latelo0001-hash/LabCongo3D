@@ -1,0 +1,13 @@
+#main .shared-approach-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-block:28px; }
+#main .shared-approach-cards article { position:relative; isolation:isolate; overflow:hidden; display:flex; min-height:420px; padding:32px; border:0; border-radius:18px; background:#031b4e; }
+#main .shared-approach-cards article > img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+#main .shared-approach-cards article::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#031b4e99,#031b4e88 35%,#031b4ecc 70%,#031b4ef2); }
+#main .shared-approach-cards article > div { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:16px; width:100%; }
+#main .shared-approach-cards article > div > span { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#fff200; color:#031b4e; font:800 .8125rem/1 "Nunito",Arial,sans-serif; }
+#main .shared-approach-cards article h3 { margin:0; color:#fff; font:800 1.65rem/1.3 "Nunito",Arial,sans-serif; }
+#main .shared-approach-cards article p { margin:0; color:#edf3ff; font:400 .875rem/1.85 "Poppins",Arial,sans-serif; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { #main .shared-approach-cards article:hover > img { transform:scale(1.04); } }
+@media(max-width:760px) { #main .shared-approach-cards { grid-template-columns:1fr; gap:20px; } #main .shared-approach-cards article { min-height:360px; padding:26px; } }
+@media(prefers-reduced-motion:reduce) { #main .shared-approach-cards article > img { transition:none; } }
+
+#main .editorial-page :is(#approche, #modele) .shared-approach-cards article h3 { color: #fff; }

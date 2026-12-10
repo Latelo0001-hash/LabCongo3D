@@ -1,0 +1,24 @@
+/* Rubriques de l’architecture publique : mêmes couleurs et composants que le site. */
+.architecture-photo { margin: 0; overflow: hidden; border-radius: 22px; background: #eaf1fa; }
+.architecture-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.architecture-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.architecture-topic { min-width: 0; padding: 32px; border: 1px solid #d7e4f3; border-radius: 22px; background: linear-gradient(140deg, #f7faff, #fff); }
+.architecture-topic > svg { color: var(--brand-blue); margin-bottom: 16px; }
+.architecture-topic h2 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+.architecture-topic p { color: var(--muted); }
+.architecture-note { padding: 24px 28px; border-left: 3px solid var(--brand-blue); background: #edf4fc; border-radius: 0 16px 16px 0; }
+.architecture-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 32px; }
+.architecture-stats article { border-top: 2px solid var(--brand-blue); padding: 28px; background: #f2f6fc; border-radius: 0 0 20px 20px; }
+.architecture-stats strong { display: block; color: var(--brand-blue); font: 400 clamp(2rem, 4vw, 3.4rem)/1.2 var(--font-editorial); margin-bottom: 14px; }
+.architecture-stats p { color: var(--muted); margin-bottom: 0; }
+.architecture-source { color: var(--muted); font-size: .8125rem; line-height: 1.8; }
+.architecture-news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.architecture-news article { padding: 28px; border: 1px solid #d7e4f3; border-radius: 18px; }
+.architecture-impact .activities-section { padding-block: 32px; }
+.home-content.home-summary .home-key-figures { padding-block: 64px; }
+.home-content.home-summary .home-key-figures h2 { font-size: clamp(2rem, 3vw, 2.8rem); }
+@media (max-width: 760px) {
+ .architecture-topics, .architecture-stats, .architecture-news { grid-template-columns: minmax(0, 1fr); }
+ .architecture-topic { padding: 24px; }
+ .home-content.home-summary .home-key-figures { padding-block: 44px; }
+}

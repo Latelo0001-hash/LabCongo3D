@@ -42,7 +42,7 @@ export default function SchoolsSection() {
                 <em>école par école.</em>
               </h2>
             </div>
-            <Link to="/activites-realisations" className="school-directory-link">
+            <Link to="/labcongo-dans-les-ecoles" className="school-directory-link">
               Écoles et avant/après <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>

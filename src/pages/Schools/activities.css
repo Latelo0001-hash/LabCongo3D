@@ -72,3 +72,55 @@
 @media (max-width: 900px) { .activities-photo-section .photo-gallery { grid-template-columns: 1fr; } }
 .activities-photo-section .gallery-item { display: flex; flex-direction: column; justify-content: flex-start; padding: 0; text-align: left; }
 .activities-photo-section .gallery-thumbnail { display: block; width: 100%; flex-shrink: 0; }
+#main .editorial-page #experiences.school-experiences-feature {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(24px,5vw,72px);
+  padding: clamp(26px,4vw,56px); min-height: 440px; border: 0; border-radius: 22px; overflow: hidden;
+  background-size: cover; background-position: center 40%; background-repeat: no-repeat; color: #fff;
+}
+#main #experiences.school-experiences-feature .eyebrow { color: #edf3ff; }
+#main #experiences.school-experiences-feature h2 { margin: 16px 0 0; color: #fff; font: 800 clamp(2rem,3vw,2.8rem)/1.2 "Nunito",Arial,sans-serif; }
+#main #experiences.school-experiences-feature h2 em { display: block; color: #fff200; font-style: normal; }
+#main #experiences.school-experiences-feature .school-experiences-copy { padding: 26px; border: 1px solid #ffffff33; border-radius: 16px; background: #031b4e99; }
+#main #experiences.school-experiences-feature p:not(.eyebrow) { color: #edf3ff; font-size: .875rem; line-height: 1.85; }
+#main #experiences.school-experiences-feature .school-experiences-copy > p:first-child { margin-top: 0; }
+#main #experiences.school-experiences-feature .content-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 24px; }
+#main #experiences.school-experiences-feature .school-experiences-action { display: inline-flex; padding: 12px 20px; border-radius: 30px; background: #fff; color: #0054a6; font: 600 .8125rem/1.5 "Poppins",Arial,sans-serif; text-decoration: none; }
+#main #experiences.school-experiences-feature .text-link { color: #fff; font-size: .8125rem; line-height: 1.6; }
+#main #experiences.school-experiences-feature a:focus-visible { outline: 3px solid #fff200; outline-offset: 4px; }
+@media(max-width:900px) { #main .editorial-page #experiences.school-experiences-feature { grid-template-columns:1fr; min-height:0; gap:24px; } }
+@media(max-width:480px) { #main #experiences.school-experiences-feature .school-experiences-copy { padding:20px; } }
+
+/* Fond pleine largeur ; le contenu suit les marges communes du site. */
+#main.public-content.indran-public #experiences.school-experiences-feature {
+  display: block; width: 100%; margin-inline: 0; padding: 72px 0;
+  border: 0; border-radius: 0; overflow: hidden;
+  background-size: cover; background-position: center 40%; background-repeat: no-repeat;
+  color: #fff;
+}
+#main #experiences .school-experiences-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(28px,5vw,72px); min-height: 320px; }
+#main.public-content.indran-public #experiences .eyebrow { color: #fff; }
+#main.public-content.indran-public #experiences h2 { color: #fff; text-shadow: 0 2px 14px #031b4e50; }
+#main.public-content.indran-public #experiences h2 em { color: #fff200; }
+#main.public-content.indran-public #experiences .school-experiences-copy > p { color: #fff; }
+#main.public-content.indran-public #experiences .text-link { color: #fff; }
+#main.public-content.indran-public #experiences .school-experiences-action { background: #fff; color: #0054a6; }
+@media(max-width:900px) { #main #experiences .school-experiences-layout { grid-template-columns:1fr; min-height:0; } }
+@media(max-width:760px) { #main.public-content.indran-public #experiences.school-experiences-feature { padding-block:44px; } }
+
+/* Même comportement que l’expérience de l’accueil : photo fixe, contenu défilant. */
+#main.public-content.indran-public #experiences.school-experiences-feature {
+  padding-block: 64px;
+  background-attachment: scroll, fixed;
+  background-position: center, center 30%;
+}
+#main #experiences .school-experiences-layout { gap: clamp(28px,5vw,80px); }
+#main.public-content.indran-public #experiences .school-experiences-copy {
+  padding: clamp(22px,3vw,38px); border: 1px solid #ffffff26;
+  border-radius: 20px; background: #031b4e99; box-shadow: 0 20px 50px #00000014;
+}
+@media(max-width:760px) {
+  #main.public-content.indran-public #experiences.school-experiences-feature { padding-block:44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #main.public-content.indran-public #experiences.school-experiences-feature { background-attachment:scroll; }
+}

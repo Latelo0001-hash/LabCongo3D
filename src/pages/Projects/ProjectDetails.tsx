@@ -16,7 +16,7 @@ export default function ProjectDetails() {
     return (
       <UnavailableContent
         title="Ce projet n’est pas disponible."
-        to="/activites-realisations#school-results"
+        to="/labcongo-dans-les-ecoles#school-results"
         label="Voir les projets"
       />
     );

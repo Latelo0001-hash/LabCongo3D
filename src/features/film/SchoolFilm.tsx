@@ -21,7 +21,7 @@ const screens = 3.5;
 type Shot = { name: string; small?: boolean; src: string; poster: string; from: number; play: readonly [number, number]; pan?: readonly (readonly [number, number])[]; position: string };
 const shots: Shot[] = [
   { name: 'portes', src: `${media}-portes.mp4`, poster: `${media}-portes.jpg`, from: 0, play: [.02, 1.4], position: '52% 50%' },
-  { name: 'installation', small: true, src: `${media}-installation.mp4`, poster: `${media}-installation.jpg`, from: 1.2, play: [1.32, 2.4], pan: [[0, 50], [.14, 50], [.4, 4], [.48, 4], [.96, 100]], position: '50% 50%' },
+  { name: 'installation', small: true, src: `${media}-installation-labels-v2.mp4`, poster: `${media}-installation-labels-v2.png`, from: 1.2, play: [1.32, 2.4], pan: [[0, 50], [.14, 50], [.4, 4], [.48, 4], [.96, 100]], position: '50% 50%' },
   { name: 'lecon', src: `${media}-lecon.mp4`, poster: `${media}-lecon.jpg`, from: 2.45, play: [2.5, 3.2], position: '50% 50%' },
 ];
 const reveal = .22;
@@ -41,13 +41,13 @@ const along = (keys: readonly (readonly [number, number])[], t: number) => {
 type Text = { from: number; to: number; kicker: string; title: string; accent?: string; text: string };
 // Les textes reprennent le parcours décrit sur le site (`journeySteps`, `process`).
 const chapters: Text[] = [
-  { from: .1, to: .75, kicker: '07 / L’arrivée · L’école', title: 'Réceptionner et vérifier.', accent: 'et vérifier.', text: 'À l’arrivée, le matériel est contrôlé et rapproché de son inventaire, puis orienté vers l’établissement bénéficiaire.' },
-  { from: 1.38, to: 1.9, kicker: '08 / L’installation · Le laboratoire', title: 'Donner vie au laboratoire.', accent: 'au laboratoire.', text: 'L’installation et les essais précèdent la prise en main.' },
-  { from: 2.52, to: screens + 1, kicker: '09 / L’utilisation · Les élèves', title: 'Observer, manipuler et apprendre ensemble.', accent: 'apprendre ensemble.', text: 'Enseignants et élèves sont accompagnés dans la prise en main du matériel et les pratiques de sécurité.' },
+  { from: .1, to: .75, kicker: '07 / L’arrivée · L’école', title: 'Réceptionner et vérifier.', accent: 'et vérifier.', text: 'À l’arrivée, le matériel est contrôlé, comparé à l’inventaire, puis envoyé à l’école.' },
+  { from: 1.38, to: 1.9, kicker: '08 / L’installation · Le laboratoire', title: 'Donner vie au laboratoire.', accent: 'au laboratoire.', text: 'On installe et on teste avant les premiers cours.' },
+  { from: 2.52, to: screens + 1, kicker: '09 / L’utilisation · Les élèves', title: 'Observer, manipuler et apprendre ensemble.', accent: 'apprendre ensemble.', text: 'Enseignants et élèves apprennent à utiliser le matériel en sécurité.' },
 ];
 const captions: Text[] = [
-  { from: .8, to: 1.2, kicker: 'Contrôler', title: 'Chaque caisse est vérifiée.', text: 'Son contenu est rapproché de l’inventaire établi avant le départ.' },
-  { from: 1.95, to: 2.45, kicker: 'Installer et tester', title: 'Chaque appareil trouve sa place.', text: 'Les équipements sont installés et testés dans un espace adapté aux activités scientifiques de l’établissement.' },
+  { from: .8, to: 1.2, kicker: 'Contrôler', title: 'Chaque caisse est vérifiée.', text: 'Son contenu est comparé à l’inventaire fait avant le départ.' },
+  { from: 1.95, to: 2.45, kicker: 'Installer et tester', title: 'Chaque appareil trouve sa place.', text: 'Les équipements sont installés et testés dans une salle adaptée.' },
 ];
 // Version fixe (mouvements réduits, petit écran en paysage) : un plan par chapitre.
 const stills = [

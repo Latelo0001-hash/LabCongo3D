@@ -25,7 +25,7 @@ export const process = [
     number: "04",
     title: "Équiper",
     location: "Dans les écoles",
-    text: "Installer et tester les équipements dans un espace adapté aux activités scientifiques de l’établissement.",
+    text: "Installer et tester les équipements dans une salle adaptée aux sciences.",
     photo: narrativePhotos.laboratoire,
   },
   {

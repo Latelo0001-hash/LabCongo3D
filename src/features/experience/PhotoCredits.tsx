@@ -9,10 +9,9 @@ export default function PhotoCredits() {
       <p className="eyebrow">Les images du récit</p>
       <h2 id="photo-credits-title">Photographies & crédits</h2>
       <p>
-        Des lieux, des instruments et des personnes photographiés pour illustrer
-        la démarche. Ces images ne représentent ni les équipes ni les écoles
-        bénéficiaires de LabCongo. Les cadrages s’adaptent à l’écran ; les
-        personnes et les lieux n’ont pas été modifiés.
+        Ces photos illustrent la démarche. Elles ne montrent ni les équipes ni
+        les écoles de LabCongo. Seul le cadrage s’adapte à l’écran : les images
+        ne sont pas retouchées.
       </p>
       <ul>
         {Object.entries(narrativePhotos).map(([key, photo]) => (

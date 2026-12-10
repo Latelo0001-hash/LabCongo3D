@@ -3,9 +3,9 @@ import { gsap } from "../lib/gsap";
 import { useMediaQuery } from "./useMediaQuery";
 export function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const disableEntrance = useMediaQuery("(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce)");
   useEffect(() => {
-    if (reduced || !ref.current) return;
+    if (disableEntrance || !ref.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
@@ -20,6 +20,6 @@ export function useScrollAnimation() {
       );
     }, ref);
     return () => ctx.revert();
-  }, [reduced]);
+  }, [disableEntrance]);
   return ref;
 }

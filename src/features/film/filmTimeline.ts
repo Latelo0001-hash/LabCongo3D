@@ -49,12 +49,12 @@ export function travelAt(x: number) {
 export const cards = [
   // Le texte de la collecte apparaît pendant la fin du recul, juste avant l'arrivée sur la photo ; il s'efface avant que le
   // matériel ne traverse sa zone (voir `collect.clear`).
-  { id: 'collecte', from: -.05, to: 1.05, place: 'top-left', tone: 'light', kicker: '01 / Europe · La collecte', title: 'Tout commence en Europe.', accent: 'en Europe.', text: 'Dans les laboratoires d’Europe, du matériel scientifique encore fonctionnel est repéré, vérifié, puis protégé dans des caisses pour une seconde vie.' },
-  { id: 'conteneur', from: 2.95, to: 4.1, place: 'top-left', tone: 'light', kicker: '02 / Le chargement · Le départ', title: 'Collecter en Europe. Préparer pour une nouvelle destination.', accent: 'une nouvelle destination.', text: '' },
+  { id: 'collecte', from: -.05, to: 1.05, place: 'top-left', tone: 'light', kicker: '01 / Europe · La collecte', title: 'Tout commence en Europe.', accent: 'en Europe.', text: 'En Europe, du matériel scientifique en état de marche est repéré, vérifié, puis mis en caisses pour une seconde vie.' },
+  { id: 'conteneur', from: 2.95, to: 4.1, place: 'top-left', tone: 'light', kicker: '02 / Le chargement · Le départ', title: 'Collecter en Europe, préparer le départ.', accent: 'préparer le départ.', text: '' },
   { id: 'route', from: 4.55, to: 5.45, place: 'top-left', tone: 'light', kicker: '03 / La route · Le transfert', title: 'Prendre la route du port.', accent: 'du port.', text: 'Le conteneur rejoint sa remorque. Un camion l’achemine jusqu’au port d’embarquement.' },
-  { id: 'navire', from: 6.52, to: 7.25, place: 'center', tone: 'light', kicker: '04 / La traversée · Le navire', title: 'Acheminer là où le matériel peut faire la différence.', accent: 'peut faire la différence.', text: '' },
+  { id: 'navire', from: 6.52, to: 7.25, place: 'center', tone: 'light', kicker: '04 / La traversée · Le navire', title: 'Acheminer le matériel là où il servira.', accent: 'là où il servira.', text: '' },
   { id: 'ocean', from: 7.37, to: 8.67, place: 'bottom-left', tone: 'light', kicker: '05 / Europe → Afrique → RDC', title: 'Traverser pour transmettre.', accent: 'pour transmettre.', text: 'Le conteneur embarque pour un long voyage, jusqu’à la République démocratique du Congo.' },
-  { id: 'arrivee', from: 8.87, to: 10.97, place: 'left', tone: 'light', kicker: '06 / L’arrivée · La RDC', title: 'Une nouvelle étape commence.', accent: 'commence.', text: 'Le matériel arrive en RDC. Il peut désormais rejoindre les écoles.' },
+  { id: 'arrivee', from: 8.87, to: 10.97, place: 'left', tone: 'light', kicker: '06 / Europe → RDC · L’arrivée', title: 'Une nouvelle étape commence.', accent: 'commence.', text: 'Préparé en Europe, le matériel arrive en RDC et rejoint les écoles.' },
 ] as const;
 
 // Ouverture : la salle de laboratoire de la photo (image générée de 1672 × 941), avec son matériel sur la paillasse

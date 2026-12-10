@@ -70,8 +70,8 @@ export default function ProvinceDetails({ province, collapsibleStats = false }: 
           <>
             <p>
               {province
-                ? "Les fiches des écoles de cette province seront ajoutées après validation de leurs informations."
-                : "LabCongo vise à équiper progressivement des écoles, avec une attention particulière portée aux provinces minières."}
+                ? "Les fiches des écoles de cette province seront ajoutées une fois leurs informations vérifiées."
+                : "LabCongo veut équiper des écoles, en priorité dans les provinces minières."}
             </p>
             <span className="province-data-status">
               Informations sur les écoles à venir
@@ -82,8 +82,8 @@ export default function ProvinceDetails({ province, collapsibleStats = false }: 
           className="province-directory-link"
           to={
             province
-              ? `/ecoles?province=${encodeURIComponent(province.code)}`
-              : "/activites-realisations"
+              ? `/labcongo-dans-les-ecoles?province=${encodeURIComponent(province.code)}`
+              : "/labcongo-dans-les-ecoles"
           }
         >
           {province
@@ -96,8 +96,8 @@ export default function ProvinceDetails({ province, collapsibleStats = false }: 
         Présenter une école <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
       <p className="province-context">
-        Une école à proposer ou un partenaire local à mobiliser ? Échangeons sur
-        les besoins et les possibilités d’accompagnement.
+        Une école à proposer ou un partenaire local à présenter ? Parlons de
+        ses besoins.
       </p>
     </aside>
   );

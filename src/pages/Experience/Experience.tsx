@@ -19,8 +19,8 @@ export default function Experience() {
             <em>De nouvelles possibilités.</em>
           </h1>
           <p>
-            De la rencontre dans un laboratoire aux premiers gestes en classe,
-            suivez le parcours du matériel scientifique en douze scènes.
+            Du laboratoire en Europe à la classe en RDC : le parcours du
+            matériel en douze scènes.
           </p>
           <a href="#voyage-immersif" className="button">
             Entrer dans le voyage ↓
