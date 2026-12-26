@@ -7,8 +7,8 @@ export const context = {
     "Le matériel et les enseignants formés manquent dans de nombreuses écoles. LabCongo veut changer cela.",
   ],
   findings: [
-    { title: "Peu de laboratoires", text: "Sans laboratoire ni matériel, les travaux pratiques restent rares." },
-    { title: "Peu de compétences spécialisées", text: "Pour apprendre les sciences, les élèves ont besoin de pratique et d’enseignants accompagnés." },
+    { title: "Peu de laboratoires équipés", text: "Sans laboratoire ni matériel, les travaux pratiques restent rares." },
+    { title: "Peu d’enseignants formés à la pratique", text: "Pour apprendre les sciences, les élèves ont besoin de pratique et d’enseignants accompagnés." },
     { title: "Un pays riche, des compétences rares", text: "La RDC a d’immenses ressources naturelles, mais manque encore de compétences scientifiques et techniques." },
   ],
 };
@@ -22,7 +22,7 @@ export const nationalChallenge = {
 };
 export const association = {
   title: "Former les jeunes aux sciences et aux techniques",
-  lead: "LabCongo est une initiative basée à Kinshasa. Son but : aider les jeunes Congolais à apprendre les sciences et les techniques.",
+  lead: "LabCongo est une initiative basée en RDC. Son but : aider les jeunes Congolais à apprendre les sciences et les techniques.",
   ambition: "Que les élèves apprennent en observant, en manipulant et en expérimentant.",
   response: "LabCongo crée ou rénove des laboratoires scolaires, fournit le matériel, forme les enseignants et suit leur utilisation dans la durée.",
   mission: "Donner aux jeunes le goût des sciences et les préparer aux métiers clés de la RDC.",
@@ -87,10 +87,8 @@ export const diagnosis = {
   ],
 };
 export const hospitalExperience = {
-  title: "Une expérience qui montre que le modèle est possible",
-  lead: "Avant LabCongo, l’équipe a déjà collecté du matériel en Europe et l’a acheminé en RDC pour équiper un hôpital.",
-  capacities: ["Trouver du matériel", "Le collecter", "Préparer le transport", "L’acheminer en RDC", "Le remettre au bénéficiaire"],
-  conclusion: "LabCongo met aujourd’hui cette expérience au service des écoles.",
+  lead: "À Kintambo, une salle de soins intensifs a été réhabilitée et équipée avec du mobilier récupéré au CHU d’Amiens. Les archives documentent son acheminement jusqu’à Kinshasa via Matadi.",
+  conclusion: "Ce parcours de collecte, de transport et d’installation éclaire la démarche que LabCongo développe pour les écoles.",
 };
 export const impactLevels = [
   { number: "01", label: "Impact immédiat", title: "Des laboratoires qui fonctionnent", text: "Des salles adaptées aux travaux pratiques et aux expériences." },

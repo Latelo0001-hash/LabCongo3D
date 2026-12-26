@@ -96,6 +96,11 @@
   border: 0; border-radius: 0; overflow: hidden;
   background-size: cover; background-position: center 40%; background-repeat: no-repeat;
   color: #fff;
+  /* Copie allégée et autorisée à la publication (public/images/backgrounds/README.md), pas l'original de src/assets/img. */
+  background-image: linear-gradient(180deg, #031b4e9c 0%, #031b4ed9 55%, #031b4ef5 100%), url("/images/backgrounds/pupil-1600.jpg");
+}
+@media (max-width: 760px) {
+  #main.public-content.indran-public #experiences.school-experiences-feature { background-image: linear-gradient(180deg, #031b4e9c 0%, #031b4ed9 55%, #031b4ef5 100%), url("/images/backgrounds/pupil-768.jpg"); }
 }
 #main #experiences .school-experiences-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(28px,5vw,72px); min-height: 320px; }
 #main.public-content.indran-public #experiences .eyebrow { color: #fff; }

@@ -31,7 +31,7 @@
 #main .home-reference #ecoles .province-stats :is(strong, .province-stat-value) { font-family: "Nunito", Arial, sans-serif; font-weight: 800; }
 #main .home-reference #agir :is(.home-support-options article, .home-partnerships) { border-radius: 14px; }
 #main .home-reference #agir .button,
-#main :is(.film-hero-primary, .film-hero-secondary) {
+#main .film-hero-secondary {
   border-radius: 999px;
   font-family: "Poppins", Arial, sans-serif;
 }
@@ -53,11 +53,11 @@
 .site-header.site-header.home-header .desktop-nav a,
 .site-header.site-header.home-header :is(.header-cta, .menu-toggle, .language-select) { font-family: "Poppins", Arial, sans-serif; }
 
-/* Même papier clair texturé pour les trois sections harmonisées. */
+/* Papier clair texturé pour les territoires et le soutien. */
 .home-content.home-reference {
   --reference-paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2352627c' opacity='.035' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
-#main .home-reference :is(#approche, #ecoles, #agir) {
+#main .home-reference :is(#ecoles, #agir) {
   background-color: #fff;
   background-image: var(--reference-paper-texture);
   color: var(--ink);

@@ -9,9 +9,9 @@ export default function TerritoriesTeaser() {
     <section className="container" aria-labelledby="home-territories-title">
       <div className="home-summary-heading">
         <div>
-          <p className="eyebrow">05 — Les territoires et les établissements</p>
+          <p className="eyebrow">05 — Les provinces minières</p>
           <h2 id="home-territories-title">Des territoires riches en minerais. <em>Des compétences à développer.</em></h2>
-          <p className="home-section-lead">LabCongo veut faire pratiquer les sciences aux jeunes des provinces minières. La carte montre les conditions d’enseignement dans chaque province.</p>
+          <p className="home-section-lead">LabCongo veut agir en priorité dans les provinces minières. Pratiquer les sciences y prépare les jeunes aux métiers clés du pays.</p>
         </div>
       </div>
       <MiningEducationContext />

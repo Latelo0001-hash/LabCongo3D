@@ -1,3 +1,8 @@
+export const schoolMethodIntro = {
+  title: "De l’école au laboratoire vivant.",
+  description: "Cinq étapes pour construire la réponse avec l’établissement, préparer les équipements et accompagner leur utilisation dans la durée.",
+};
+
 // Les étapes de la méthode, distinctes des phases de validation du projet pilote.
 export const schoolMethod = [
   { id: "diagnostic", number: "01", title: "Comprendre les besoins", tagline: "Avec l’établissement.", text: "Examiner les locaux, inventorier le matériel et échanger avec les enseignants pour définir les priorités et les conditions d’utilisation." },

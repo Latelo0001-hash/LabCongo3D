@@ -1,0 +1,23 @@
+/* Liens : couleur au survol, jamais de soulignement décoratif. */
+a, a:hover, a:focus-visible, a:hover :is(span, strong), a:focus-visible :is(span, strong) { text-decoration: none !important; }
+.text-link, .desktop-nav a, .desktop-nav a:is(:hover,:focus-visible,.active),
+#main .text-link:is(:hover,:focus-visible) { border-bottom: 0 !important; }
+@media(hover:hover) {
+  #main a:not(:is(.button,.home-reference-button,.impact-intro-action,.school-experiences-action,.science-contribution-link,.film-hero-secondary,.hover-reveal-card,.notched-project-card,.province-shape)):hover { color:#c01824 !important; }
+  .site-header .desktop-nav a:hover { color:#0054a6 !important; }
+  .site-header.home-header .desktop-nav a:hover,
+  .site-footer a:hover,
+  #main .home-approach-film :is(.text-link, .progression-nav a):hover,
+  #main :is(.experience-feature,.approach-journey,.school-experiences-feature,.film,.school-film) .text-link:hover { color:#fff200 !important; }
+}
+a:focus-visible { outline-offset:4px; }
+
+/* Navigation : même repère pour le survol, le focus et la rubrique active. */
+.site-header .desktop-nav a { text-decoration:none !important; border-bottom:0 !important; }
+.site-header .desktop-nav a:is(:hover,:focus-visible,.active) { color:#0054a6 !important; }
+.site-header.home-header .desktop-nav a:is(:hover,:focus-visible,.active) { color:#fff200 !important; }
+.mobile-menu nav a:not(.mobile-support-link):is(:hover,:focus-visible,.active) { color:#0054a6 !important; background:transparent; border-color:transparent; text-decoration:none; }
+.mobile-menu nav a:not(.mobile-support-link):is(:hover,:focus-visible,.active) svg { opacity:1; }
+@media(prefers-reduced-motion:no-preference) {
+ .site-header .desktop-nav a, .mobile-menu nav a:not(.mobile-support-link) { transition:color .25s ease; }
+}

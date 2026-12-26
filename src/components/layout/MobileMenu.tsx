@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { X, ChevronRight, ArrowUpRight } from "lucide-react";
 import { navigation } from "../../data/navigation";
@@ -10,10 +10,18 @@ export default function MobileMenu() {
   useEffect(() => {
     setOpen(false);
   }, [pathname, setOpen]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = dialog.current;
-    if (open) el?.showModal();
-    else el?.close();
+    if (!el) return;
+    if (!open) {
+      el.close();
+      el.style.removeProperty("--menu-top");
+      return;
+    }
+    el.showModal();
+    // Garder le centrage initial lorsque les barres du navigateur changent de taille.
+    const centeredTop = (window.innerHeight - el.getBoundingClientRect().height) / 2;
+    el.style.setProperty("--menu-top", `${Math.max(12, centeredTop)}px`);
   }, [open]);
   return (
     <dialog

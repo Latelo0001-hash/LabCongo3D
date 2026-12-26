@@ -10,9 +10,11 @@
 .public-content .diagnosis-grid > article,
 .public-content .learning-path > li,
 .public-content .editorial-columns > article,
-.public-content .indicator-grid > article,
-.public-content .editorial-navigation > a {
+.public-content .indicator-grid > article {
   background: var(--gradient-card);
+}
+@media (min-width: 761px) {
+  .public-content .editorial-navigation > a { background: var(--gradient-card); }
 }
 .public-content .pilot-phases > li:first-child,
 .public-content .impact-levels > article:nth-child(2),

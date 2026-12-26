@@ -90,12 +90,7 @@
 .mobile-menu nav a.active { background: #0054a610; color: #073b78; border-color: #0054a626; }
 .indran-public .editorial-navigation { border-color: #d7e4f3; }
 .indran-public .editorial-navigation strong { color: #031b4e; font-family: "Nunito", Arial, sans-serif; }
-/* Apparition progressive et survol des visuels, avec prise en charge du mouvement réduit. */
-.reference-reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.65,.3,1); }
-.reference-reveal.reference-visible { opacity: 1; transform: translateY(0); }
-@media (max-width: 760px), (pointer: coarse) {
- .reference-reveal { opacity: 1; transform: none; transition: none; }
-}
+/* Survol des visuels, avec prise en charge du mouvement réduit. */
 :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.science-topic-photo, .architecture-photo, .home-activity-previews figure, .team-member-photo-frame) { overflow: hidden; }
 :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.science-topic-photo, .architecture-photo, .home-activity-previews figure, .team-member-photo-frame) img { transition: transform .65s ease; }
 :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.science-topic-photo, .architecture-photo, .home-activity-previews figure):hover img { transform: scale(1.035); }
@@ -113,7 +108,6 @@
  .site-header:not(.home-header) .brand-logo { width: 108px; }
 }
 @media (prefers-reduced-motion: reduce) {
- .reference-reveal { opacity: 1; transform: none; transition: none; }
  :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.button, .home-reference-button, .team-member-open), :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.button, .home-reference-button, .team-member-open)::before,
  :is(#main.public-content.indran-public, #main .home-content.home-reference > #decouvrir, #main .home-content.home-reference > #chiffres, #main .home-content.home-reference > #pilote, #main .home-content.home-reference > #experience, #main .home-content.home-reference > #equipe) :is(.science-topic-photo, .architecture-photo, .home-activity-previews figure, .team-member-photo-frame) img { transition: none; transform: none; }
 }

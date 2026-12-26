@@ -6,7 +6,7 @@ import { activityIllustrations } from "../../data/activityIllustrations";
 import FadeIn from "../../components/animations/FadeIn";
 const experienceSteps = ["Collecter & préparer", "Acheminer & réceptionner", "Remettre au bénéficiaire"];
 
-export default function ExperienceSection({ id = "experience", eyebrow = "Une expérience antérieure de l’équipe", contained = false, details = false, compact = false }: { id?: string; eyebrow?: string; contained?: boolean; details?: boolean; compact?: boolean }) {
+export default function ExperienceSection({ id = "experience", eyebrow = "Une expérience documentée", contained = false, compact = false }: { id?: string; eyebrow?: string; contained?: boolean; compact?: boolean }) {
   return (
     <section
       id={id}
@@ -27,10 +27,9 @@ export default function ExperienceSection({ id = "experience", eyebrow = "Une ex
           <div className="experience-story">
             <p>{hospitalExperience.lead}</p>
             <p>{hospitalExperience.conclusion}</p>
-            {!details && <Link className="text-link" to="/impact#dialyse">
-              Le projet de dialyse en détail <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>}
-            {details && <details className="experience-details"><summary>Les précisions sur le volet dialyse</summary><p>La présentation détaillée du volet dialyse, de ses bénéficiaires et de ses résultats sera complétée avec les éléments validés par l’équipe.</p></details>}
+            <Link className="text-link" to="/impact#projets-realises">
+              Voir les réalisations documentées <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </FadeIn>

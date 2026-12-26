@@ -4,6 +4,13 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
+  # Toujours passer en https (le certificat SSL doit être actif dans cPanel avant la mise en ligne).
+  # Le dossier .well-known reste accessible en http pour le renouvellement automatique du certificat.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # Conserver les fichiers et dossiers physiques accessibles normalement.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -18,6 +25,7 @@ Options -MultiViews
   AddType image/avif .avif
   AddType image/webp .webp
   AddType video/mp4 .mp4
+  AddType font/ttf .ttf
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -31,12 +39,13 @@ Options -MultiViews
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 year"
   ExpiresByType model/gltf-binary "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|avif|webp|png|jpe?g|svg|woff2|mp4|glb)$">
+  <FilesMatch "\.(css|js|avif|webp|png|jpe?g|svg|woff2|ttf|mp4|glb)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "^(index\.html)?$">
@@ -44,4 +53,20 @@ Options -MultiViews
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Sécurité (15 décembre 2026).
+  # HSTS : le navigateur revient toujours en https pendant un an. Sans includeSubDomains, pour ne pas gêner
+  # la messagerie et les autres sous-domaines de WHC.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Le site ne peut pas être affiché dans le cadre d'un autre site.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Le site n'utilise ni caméra, ni micro, ni position, ni paiement.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Le navigateur ne charge que ce qui vient du site lui-même. Exceptions nécessaires et testées :
+  # - 'wasm-unsafe-eval' : décompression du camion 3D (WebAssembly) ;
+  # - 'unsafe-inline' pour les styles : positions et animations calculées par React ;
+  # - data: et blob: : icône de chargement intégrée et textures des modèles 3D ;
+  # - mailto: : les formulaires ouvrent la messagerie.
+  # En cas de problème après un ajout (vidéo YouTube, outil externe…), c'est cette ligne qu'il faut adapter.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>

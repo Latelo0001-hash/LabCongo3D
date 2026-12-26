@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages publiques indexables. Les mentions légales et la confidentialité (noindex), les anciennes adresses redirigées
+     et les fiches vides (écoles, projets, actualités) n'y figurent pas. À compléter quand une fiche est publiée. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://labcongo.org/</loc></url>
+  <url><loc>https://labcongo.org/notre-vision</loc></url>
+  <url><loc>https://labcongo.org/labcongo-dans-les-ecoles</loc></url>
+  <url><loc>https://labcongo.org/notre-approche</loc></url>
+  <url><loc>https://labcongo.org/projet-pilote</loc></url>
+  <url><loc>https://labcongo.org/sciences-jeunes</loc></url>
+  <url><loc>https://labcongo.org/impact</loc></url>
+  <url><loc>https://labcongo.org/projets/complexe-scolaire-kimbuta</loc></url>
+  <url><loc>https://labcongo.org/projets/centre-dialyse-mama-yemo</loc></url>
+  <url><loc>https://labcongo.org/projets/hopital-kintambo</loc></url>
+  <url><loc>https://labcongo.org/equipements</loc></url>
+  <url><loc>https://labcongo.org/equipements/microscopes-et-optique</loc></url>
+  <url><loc>https://labcongo.org/equipements/verrerie-de-laboratoire</loc></url>
+  <url><loc>https://labcongo.org/equipements/balances-et-mesure</loc></url>
+  <url><loc>https://labcongo.org/equipements/supports-et-accessoires</loc></url>
+  <url><loc>https://labcongo.org/equipe/kethia-bakaato</loc></url>
+  <url><loc>https://labcongo.org/equipe/benjamin-itamba</loc></url>
+  <url><loc>https://labcongo.org/equipe/lombi-evy</loc></url>
+  <url><loc>https://labcongo.org/experience</loc></url>
+  <url><loc>https://labcongo.org/nous-soutenir</loc></url>
+  <url><loc>https://labcongo.org/contact</loc></url>
+</urlset>

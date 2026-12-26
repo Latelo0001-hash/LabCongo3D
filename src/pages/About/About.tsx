@@ -94,13 +94,13 @@ export default function About() {
     </div>
     <div className="container editorial-page about-body">
 
-      <section id="approche" className="editorial-split editorial-band" aria-labelledby="vision-approach-title"><div><p className="eyebrow">04 — Notre approche</p><h2 id="vision-approach-title">Équiper. Former. Pérenniser.</h2></div><div><p>Trois piliers : équiper des laboratoires, former les enseignants, et ouvrir aux jeunes la voie des études et des métiers scientifiques.</p><div className="content-actions"><Link className="text-link" to="/notre-approche">Notre approche en détail ↗</Link><Link className="text-link" to="/labcongo-dans-les-ecoles">Le modèle dans les écoles ↗</Link></div></div></section>
+
       <section id="equipe" className="about-team has-motifs" aria-labelledby="about-team-title">
-        <MotifField set="impact" texture="dots" drift={false} />
-        <div className="about-team-heading"><div><p className="eyebrow">05 — Notre équipe</p><h2 id="about-team-title">Les personnes qui portent LabCongo.</h2></div></div>
+        <MotifField set="impact" texture="dots" drift={false} bleed />
+        <div className="about-team-heading"><div><p className="eyebrow">04 — Notre équipe</p><h2 id="about-team-title">Les personnes qui portent LabCongo.</h2></div></div>
         <TeamCards members={team} />
       </section>
-      <EditorialCTA title="Créer les conditions pour apprendre." to="/nous-soutenir" label="Nous soutenir" />
+      <EditorialCTA id="vision-construire" title="Créer les conditions pour apprendre." to="/nous-soutenir" label="Nous soutenir" />
     </div>
   </div>;
 }

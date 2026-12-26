@@ -320,6 +320,28 @@
 .lightbox-image {
   height: min(64dvh, 680px);
 }
+.lightbox-zoom {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lightbox-zoom button {
+  border-radius: 24px;
+}
+.lightbox-zoom button:nth-child(2) {
+  width: 84px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.lightbox-zoomable {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.lightbox-zoomable > div {
+  height: 100%;
+}
 .lightbox-image img {
   display: block;
   width: 100%;
@@ -647,6 +669,9 @@
   }
   .lightbox-image {
     height: 52dvh;
+  }
+  .lightbox-zoomable {
+    height: 44dvh;
   }
   .comparison-error {
     flex-direction: column;

@@ -11,13 +11,27 @@
 .site-header .header-cta:is(:hover, :focus-visible) { background: #106437; border-color: #106437; color: #fff; }
 .site-header.home-header .header-cta { border-color: #168047; }
 .site-header.home-header .header-cta:is(:hover, :focus-visible) { border-color: #106437; }
-.site-header .header-cta { position: relative; overflow: hidden; isolation: isolate; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.site-header .header-cta, .mobile-menu .mobile-support-link { position: relative; overflow: hidden; isolation: isolate; }
+.site-header .header-cta { transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .site-header .header-cta svg { transition: transform .2s ease; }
 .site-header .header-cta:is(:hover, :focus-visible) { transform: translateY(-2px); }
 .site-header .header-cta:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
-@keyframes support-shine {
-  0%, 65% { transform: translateX(-180%) skewX(-20deg); }
-  95%, 100% { transform: translateX(350%) skewX(-20deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .header-cta::before,
+  .mobile-menu .mobile-support-link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, #ffffff59, transparent);
+    pointer-events: none;
+    animation: support-shine 6s ease-in-out infinite;
+  }
+  @keyframes support-shine {
+    0%, 65% { transform: translateX(-180%) skewX(-20deg); }
+    95%, 100% { transform: translateX(350%) skewX(-20deg); }
+  }
 }
 .site-header .menu-toggle { display: none; }
 .site-header .language-selector { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; height: 42px; color: var(--ink); border: 1px solid #dce6f0; border-radius: 24px; background: transparent; }
@@ -31,7 +45,16 @@
 .home-header .language-selector { color: #fff; border-color: #ffffff50; background: #031b4e26; }
 .home-header .language-selector:focus-within { background: #ffffff18; }
 .home-header .language-select:focus-visible { outline-color: #fff; }
-.mobile-menu[open] { width: min(420px, calc(100% - 24px)); max-width: 420px; padding: 24px; max-height: calc(100dvh - 24px); background: #f8fafc; }
+.mobile-menu[open] {
+  width: min(420px, calc(100% - 24px));
+  max-width: 420px;
+  padding: 24px;
+  background: #f8fafc;
+  --menu-offset: min(var(--menu-top, 12px), 25dvh);
+  max-height: calc(100dvh - var(--menu-offset) - 12px);
+  inset: var(--menu-offset) 0 auto;
+  margin: 0 auto;
+}
 .mobile-menu .menu-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: sticky; top: -24px; z-index: 1; background: #f8fafc; padding-block: 12px 18px; margin-top: -12px; border-bottom: 1px solid var(--line); }
 .mobile-menu .menu-header h2 { margin: 0; font: 700 1.125rem/1.4 "Manrope", Arial, sans-serif; letter-spacing: 0; }
 .mobile-menu .menu-header > button { margin: 0; flex-shrink: 0; border-radius: 50%; background: #eaf0f7; }
@@ -66,7 +89,6 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header .desktop-nav a, .mobile-menu nav a { transition: none; }
   .site-header .header-cta, .site-header .header-cta svg { animation: none; transition: none; }
-  .site-header .header-cta::before { display: none; animation: none; }
   .site-header .header-cta:is(:hover, :focus-visible), .site-header .header-cta:is(:hover, :focus-visible) svg { transform: none; }
 }
 
@@ -92,6 +114,3 @@
 @media(max-height:650px) { .mobile-menu .mobile-link-group + .mobile-link-group { margin-top:6px; padding-top:6px; } .mobile-menu .mobile-group-title { margin-bottom:2px; } }
 .mobile-menu nav .mobile-link-group a.mobile-support-link { background: #168047; border-color: #168047; color: #fff; padding-inline: 18px; margin-bottom: 5px; border-radius: 12px; }
 .mobile-menu nav .mobile-link-group a.mobile-support-link:is(:hover, :focus-visible) { background: #106437; border-color: #106437; color: #fff; }
-
-/* Aucun reflet lumineux traversant les boutons. */
-.site-header .header-cta::before { display: none; animation: none; }

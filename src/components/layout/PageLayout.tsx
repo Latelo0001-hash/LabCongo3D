@@ -9,6 +9,8 @@ import ReferenceMotion from "../animations/ReferenceMotion";
 import "../../styles/reference-theme.css";
 import "../../styles/site-motion.css";
 import "../../styles/reference-completion.css";
+import "../../styles/section-buttons.css";
+import "../../styles/link-interactions.css";
 export default function PageLayout() {
   const { pathname } = useLocation();
   const immersive = pathname === "/";

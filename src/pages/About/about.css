@@ -228,3 +228,23 @@
 #main .about-page .about-vision-copy .about-vision-action { padding: 14px 18px; border-left: 3px solid var(--brand-yellow); background: #edf3fa; border-radius: 0 10px 10px 0; }
 #main .about-page #enjeu-national.about-national-complete { margin-top: 0; }
 #main .about-page #enjeu-national + .about-body #constat { padding-top: 0; border-top: 0; }
+
+/* Dégradé réservé au bloc Construire ensemble de Notre vision. */
+#main.public-content.indran-public .about-page #vision-construire.editorial-cta {
+  background: linear-gradient(110deg, #0054a6 0%, #00458a 28%, #031b4e 58%, #000 100%);
+  border-color: #163b65;
+}
+#main.public-content.indran-public .about-page #vision-construire.editorial-cta h2 { color: #fff; }
+#main.public-content.indran-public .about-page #vision-construire.editorial-cta p:not(.eyebrow) { color: #e2ebf7; }
+#main.public-content.indran-public .about-page #vision-construire.editorial-cta .eyebrow { color: #fff200; }
+/* Contraste de tous les contenus sur la carte sombre de Notre mission. */
+#main.public-content.indran-public .about-page #mission .about-mission-panel :is(p, li, strong, span) { color:#edf3ff; }
+#main.public-content.indran-public .about-page #mission .about-mission-panel .about-mission-statement { color:#fff; }
+#main.public-content.indran-public .about-page #mission .about-mission-panel .eyebrow,
+#main.public-content.indran-public .about-page #mission .about-mission-panel .text-link { color:#fff200; }
+#main.public-content.indran-public .about-page #mission .about-mission-panel .editorial-list { border-top-color:#ffffff33; }
+#main.public-content.indran-public .about-page #mission .about-mission-panel .editorial-list li::before { color:#fff200; }
+#main .about-page #mission .about-mission-panel .text-link:focus-visible { outline:3px solid #fff200; outline-offset:4px; }
+/* Les motifs débordent du contenu sans créer de défilement horizontal. */
+#main .about-page { overflow-x: clip; }
+#main .about-page #equipe > .motif-field.is-bleed { inset-inline: calc(50% - 50vw); }

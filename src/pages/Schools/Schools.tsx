@@ -1,4 +1,3 @@
-import scienceClassroom from "../../assets/img/science-day-celebration-with-kids-learning-laboratory (1).jpg";
 import ApproachCards from "../../components/common/ApproachCards";
 import { Link } from "react-router-dom";
 import PageIntro from "../../components/common/PageIntro";
@@ -25,7 +24,7 @@ export default function Schools() {
         <div className="school-equipment-layout"><figure className="architecture-photo"><PhotoImage photo={homeSchoolPhotos.laboratory} sizes="(max-width: 760px) 90vw, 45vw" /></figure><div className="school-equipment-copy"><h3>Un diagnostic avant l’installation.</h3><ol className="school-diagnostic-steps"><li><strong>Les espaces et les conditions</strong><span>Examiner les salles, l’accès à l’eau et à l’électricité, et les conditions de sécurité.</span></li><li><strong>Le matériel et les usages</strong><span>Inventorier les équipements et vérifier leur fonctionnement et leur utilité pédagogique.</span></li><li><strong>L’équipe et l’accompagnement</strong><span>Identifier les besoins des enseignants, la formation et les conditions d’entretien du laboratoire.</span></li></ol><p className="school-pilot-note">{pilot.text}</p><div className="content-actions"><Link className="text-link" to="/projet-pilote#diagnostic">Découvrir le diagnostic du projet pilote ↗</Link><Link className="text-link" to="/notre-approche#parcours">Suivre le parcours des équipements ↗</Link></div></div></div>
       </section>
     </div>
-      <section id="experiences" className="school-experiences-feature" aria-labelledby="experiences-title" style={{ backgroundImage: `linear-gradient(180deg, #031b4e9c 0%, #031b4ed9 55%, #031b4ef5 100%), url("${scienceClassroom}")` }}>
+      <section id="experiences" className="school-experiences-feature" aria-labelledby="experiences-title">
         <div className="container school-experiences-layout">
         <div className="school-experiences-heading"><p className="eyebrow">03 — Expériences scientifiques</p><h2 id="experiences-title">Observer, manipuler <em>et comprendre.</em></h2></div>
         <div className="school-experiences-copy"><p>Le laboratoire permet de relier les notions enseignées à des gestes concrets : observer, manipuler et expérimenter.</p><p>Les enseignants choisissent les activités selon le matériel disponible et les règles de sécurité.</p><div className="content-actions"><Link className="school-experiences-action" to="/sciences-jeunes#experimentation">Explorer Sciences & jeunes ↗</Link><Link className="text-link" to="/#ecole">Le parcours en RDC, de l’arrivée à la leçon ↗</Link></div></div>

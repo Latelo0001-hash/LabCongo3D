@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { site } from "../../config/site";
+
+// Pas de compilation à la volée : la politique de sécurité du site (CSP, public/.htaccess) interdit eval,
+// et Zod le testerait à chaque visite avant de passer à son mode normal.
+z.config({ jitless: true });
 export const subjects = {
   materiel: "Proposer du matériel",
   partenariat: "Proposer un partenariat",

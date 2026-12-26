@@ -96,3 +96,146 @@
  #main .science-page .science-topic-group .science-topic-photo img { min-height:0; height:auto; aspect-ratio:16/10; }
  #main .science-page .science-group-heading { padding-top:20px; }
 }
+
+/* Explorer : un sujet principal, puis deux thèmes complémentaires côte à côte. */
+#main .science-page .science-topics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+#main .science-page .science-topic-group { grid-column: 1 / -1; }
+#main .science-page .science-topic-group:nth-child(2),
+#main .science-page .science-topic-group:nth-child(3) { grid-column: auto; }
+#main .science-page .science-topic-group:first-child .science-group-heading { max-width: none; padding: 30px 0; border-top: 1px solid #d7e4f3; }
+#main .science-page .science-topic-group:first-child .science-group-heading h2 { max-width: 23ch; font-size: clamp(2rem,3.8vw,3.2rem); line-height: 1.15; }
+#main .science-page .science-topic-group:first-child .science-group-heading .eyebrow { color:#0054a6; }
+#main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { box-shadow:0 12px 36px #031b4e0a; border-radius:22px; }
+#main .science-page .science-topic-group #minerais { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); background:linear-gradient(135deg,#f7f6f2,#edf3fa); }
+#main .science-page #minerais .science-topic-photo { position:relative; }
+#main .science-page #minerais .science-topic-photo img { min-height:420px; object-position:45% center; }
+#main .science-page #minerais .science-topic-body { display:flex; flex-direction:column; justify-content:center; }
+#main .science-page :is(#materiaux,#energie) { grid-template-columns:1fr; height:100%; }
+#main .science-page :is(#materiaux,#energie) .science-topic-photo img { min-height:0; height:260px; aspect-ratio:auto; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-top { margin-bottom:20px; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-number { color:#0054a6; font:800 .8125rem/1 "Nunito",Arial,sans-serif; letter-spacing:.08em; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-icon { width:48px; height:48px; border-radius:14px; background:#0054a6; color:#fff; }
+#main .science-page :is(#minerais,#materiaux,#energie) h2 { margin-bottom:16px; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-note { margin-top:24px; padding:16px 18px; border:0; border-left:3px solid #0054a6; border-radius:0 12px 12px 0; background:#e8f0fa; font-size:.8125rem; line-height:1.8; }
+#main .science-page .science-topic-group #energie { background:linear-gradient(135deg,#0054a6,#031b4e); border-color:#0054a6; }
+#main.public-content.indran-public .science-page #energie h2 { color:#fff; }
+#main .science-page #energie p { color:#edf3ff; }
+#main .science-page #energie .science-topic-number { color:#fff200; }
+#main .science-page #energie .science-topic-icon { background:#ffffff1a; color:#fff200; }
+#main .science-page #energie .science-topic-note { color:#edf3ff; background:#ffffff0d; border-left-color:#fff200; }
+@media(max-width:760px) {
+ #main .science-page .science-topics { grid-template-columns:1fr; gap:22px; }
+ #main .science-page .science-topic-group #minerais { grid-template-columns:1fr; }
+ #main .science-page #minerais .science-topic-photo img,
+ #main .science-page :is(#materiaux,#energie) .science-topic-photo img { min-height:0; height:auto; aspect-ratio:16/10; }
+}
+
+/* Explorer : trois chapitres alternés, sans grille de cartes. */
+#main .science-page .science-topics { display:flex; flex-direction:column; gap:36px; }
+#main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center; height:auto; gap:clamp(24px,5vw,64px);
+  padding:0 0 36px; border:0; border-bottom:1px solid #d7e4f3;
+  border-radius:0; background:transparent; box-shadow:none; overflow:visible;
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-photo {
+  width:100%; min-width:0; border-radius:20px; overflow:hidden;
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-photo img {
+  display:block; width:100%; height:auto; min-height:0; aspect-ratio:5/4; object-fit:cover;
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-body { padding:16px 0; }
+#main .science-page #materiaux .science-topic-photo { grid-column:2; grid-row:1; }
+#main .science-page #materiaux .science-topic-body { grid-column:1; grid-row:1; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-top { justify-content:flex-start; gap:16px; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-number { font-size:.875rem; color:#0054a6; }
+#main.public-content.indran-public .science-page :is(#minerais,#materiaux,#energie) h2 { color:#031b4e; font-size:clamp(1.9rem,3vw,2.65rem); }
+#main .science-page :is(#minerais,#materiaux,#energie) p { color:#52627c; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-icon { background:#edf3fa; color:#0054a6; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-note {
+  background:#edf3fa; color:#52627c; border-left-color:#0054a6; margin-bottom:0;
+}
+@media(max-width:760px) {
+ #main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { grid-template-columns:1fr; gap:18px; padding-bottom:28px; }
+ #main .science-page #materiaux .science-topic-photo,
+ #main .science-page #materiaux .science-topic-body { grid-column:auto; grid-row:auto; }
+ #main .science-page :is(#minerais,#materiaux,#energie) .science-topic-photo img { aspect-ratio:16/10; }
+}
+
+/* Explorer : panneaux photographiques avec lecture directement sur l’image. */
+#main .science-page .science-topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+#main .science-page .science-topic-group { grid-column:1 / -1; }
+#main .science-page .science-topic-group:nth-child(-n+3) { grid-column:auto; }
+#main .science-page .science-topic-group:first-child { display:contents; }
+#main .science-page .science-topic-group:first-child > .science-group-heading { grid-column:1 / -1; padding-bottom:4px; }
+#main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) {
+  display:flex; position:relative; isolation:isolate; flex-direction:column; justify-content:flex-end;
+  min-width:0; min-height:540px; height:100%; padding:28px; gap:0;
+  overflow:hidden; border:0; border-radius:20px; background:#031b4e;
+}
+#main .science-page :is(#minerais,#materiaux,#energie)::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#031b4e22,#031b4ebd 35%,#031b4ef5 100%);
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-photo {
+  position:absolute; inset:0; z-index:-2; width:100%; height:100%; border-radius:0;
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-photo img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-body { display:flex; flex-direction:column; justify-content:flex-end; padding:0; min-width:0; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-top { justify-content:space-between; margin-bottom:28px; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-icon { background:#ffffff1a; color:#fff200; border:1px solid #ffffff40; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-number { color:#fff200; }
+#main.public-content.indran-public .science-page :is(#minerais,#materiaux,#energie) h2 { color:#fff; font-size:clamp(1.5rem,2.2vw,2rem); line-height:1.2; }
+#main .science-page :is(#minerais,#materiaux,#energie) p { color:#edf3ff; font-size:.8125rem; line-height:1.8; }
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-note { color:#edf3ff; background:transparent; border:0; border-top:1px solid #ffffff40; border-radius:0; padding:16px 0 0; margin-top:18px; font-size:.75rem; }
+@media(max-width:1000px) { #main .science-page .science-topics { grid-template-columns:1fr; } #main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { min-height:440px; padding:32px; } }
+@media(max-width:480px) { #main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { padding:24px; min-height:480px; } }
+
+/* Trois panneaux de mêmes dimensions dans une seule rangée. */
+#main .science-page .science-topics { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
+#main .science-page .science-topic-group:nth-child(2),
+#main .science-page .science-topic-group:nth-child(3) { display:flex; min-width:0; }
+#main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) {
+  width:100%; box-sizing:border-box; height:100%; min-height:560px;
+}
+@media(min-width:761px) {
+ #main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { padding:clamp(18px,2vw,28px); }
+}
+@media(max-width:760px) {
+ #main .science-page .science-topics { grid-template-columns:1fr; }
+ #main .science-page .science-topic-group > :is(#minerais,#materiaux,#energie) { min-height:480px; }
+}
+#main .science-page .science-topics #minerais { grid-column:auto; }
+/* Voile uniforme sur toute la photographie, sous les textes. */
+#main .science-page :is(#minerais,#materiaux,#energie)::after {
+  inset: 0;
+  background: rgba(3, 27, 78, .68);
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-icon {
+  color: #fff200;
+  background: #031b4eb3;
+  border: 1px solid #fff20066;
+}
+#main .science-page :is(#minerais,#materiaux,#energie) .science-topic-icon svg {
+  color: #fff200;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+#main .science-page .science-perspectives-heading { position:relative; isolation:isolate; max-width:none; padding:36px 120px 28px 0; }
+#main .science-perspectives-heading > .motif-field { opacity:.55; --motif-opacity:.18; }
+#main .science-perspectives-heading .motif-texture { opacity:.28; }
+#main .science-perspectives-heading .motif.is-accent { color:#0054a6; }
+@media(max-width:760px) {
+ #main .science-page .science-perspectives-heading { padding:28px 0; }
+ #main .science-perspectives-heading > .motif-field { opacity:.35; }
+}
+#main.public-content.indran-public .science-page #clubs .science-contribution-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  box-sizing:border-box; max-width:100%; min-height:48px; margin-top:24px; padding:12px 20px;
+  border:1px solid #0054a6; border-radius:30px; background:#0054a6; color:#fff;
+  font:600 .8125rem/1.5 "Poppins",Arial,sans-serif; text-decoration:none; white-space:normal;
+}
+#main #clubs .science-contribution-link span { min-width:0; }
+#main #clubs .science-contribution-link svg { flex-shrink:0; }
+#main.public-content.indran-public .science-page #clubs .science-contribution-link:hover { background:#031b4e; border-color:#031b4e; }
+#main #clubs .science-contribution-link:focus-visible { outline:3px solid #0054a6; outline-offset:4px; }

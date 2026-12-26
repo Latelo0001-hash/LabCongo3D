@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { provinces } from "../data/provinces";
+
+// Pas de compilation à la volée : la politique de sécurité du site (CSP, public/.htaccess) interdit eval,
+// et Zod le testerait à chaque visite avant de passer à son mode normal.
+z.config({ jitless: true });
 const shapeSchema = z.array(
   z.object({ code: z.string(), path: z.string().min(1) }),
 );

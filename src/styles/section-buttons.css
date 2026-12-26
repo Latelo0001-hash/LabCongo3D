@@ -1,0 +1,30 @@
+/* Une seule apparence pour les actions principales, même dans les sections photo. */
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px !important;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px !important;
+  padding: 13px 24px !important;
+  border: 1px solid #0054a6 !important;
+  border-radius: 30px !important;
+  background: #0054a6 !important;
+  color: #fff !important;
+  font: 600 .8125rem/1.5 "Poppins", Arial, sans-serif !important;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: normal;
+  box-shadow: none !important;
+}
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link)::before,
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link)::after { display: none !important; }
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link):hover {
+  background: #031b4e !important; border-color: #031b4e !important; color: #fff !important;
+}
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link):focus-visible { outline: 3px solid #0054a6; outline-offset: 4px; }
+#main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link) svg { flex-shrink: 0; width: 18px; height: 18px; color: inherit; }
+#main .impact-intro-action .impact-action-icon { display: inline-flex; width: auto; height: auto; background: transparent; border: 0; }
+@media(prefers-reduced-motion:no-preference) { #main :is(.button:not(.button-secondary), .home-reference-button, .impact-intro-action, .school-experiences-action, .science-contribution-link) { transition: background .25s ease, border-color .25s ease !important; } }

@@ -88,6 +88,19 @@
 .publication-detail .publication-lead {
   font-size: 17px;
 }
+.publication-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.publication-detail .publication-attribution {
+  margin-top: 24px;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--brand-blue);
+  color: var(--muted);
+  font-size: .875rem;
+}
 .publication-date {
   font-size: 12px !important;
 }
@@ -110,6 +123,19 @@
 }
 .publication-body p {
   white-space: pre-line;
+}
+.project-archive-sources {
+  padding-inline: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f3f7fc;
+}
+.project-archive-sources ul {
+  margin-bottom: 0;
+  padding-inline-start: 20px;
+}
+.project-archive-sources li + li {
+  margin-top: 8px;
 }
 .school-project-links {
   padding-left: 18px;

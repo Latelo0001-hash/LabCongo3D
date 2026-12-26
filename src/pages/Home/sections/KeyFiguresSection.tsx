@@ -12,7 +12,7 @@ function FigureBackground({ photo }: { photo: NarrativePhoto }) {
 const number = new Intl.NumberFormat("fr-FR");
 export default function KeyFiguresSection() {
   return <section id="chiffres" className="container home-key-figures" aria-labelledby="home-figures-title">
-    <div className="figures-heading"><div><p className="eyebrow">02 — Chiffres clés · Le contexte en RDC</p><h2 id="home-figures-title">Comprendre l’échelle <em>des besoins.</em></h2></div><span className="figures-period"><CalendarDays size={17} aria-hidden="true" />Année scolaire 2023–2024</span></div>
+    <div className="figures-heading"><div><p className="eyebrow">02 — Les chiffres en RDC</p><h2 id="home-figures-title">Des besoins <em>à l’échelle du pays.</em></h2></div><span className="figures-period"><CalendarDays size={17} aria-hidden="true" />Année scolaire 2023–2024</span></div>
     <div className="architecture-stats">
       <article><FigureBackground photo={homeSchoolPhotos.laboratory} /><span className="figures-icon"><School size={24} aria-hidden="true" /></span><strong>{number.format(nationalSecondaryStats.schools)}</strong><h3>Écoles secondaires recensées</h3><p>Écoles ayant répondu au recensement national.</p></article>
       <article><FigureBackground photo={homeSchoolPhotos.practical} /><span className="figures-icon"><Users size={24} aria-hidden="true" /></span><strong>{number.format(nationalSecondaryStats.pupils)}</strong><h3>Élèves du secondaire</h3><p>Élèves déclarés par les écoles recensées.</p></article>

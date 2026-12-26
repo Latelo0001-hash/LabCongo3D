@@ -78,19 +78,22 @@ export default function ProvinceDetails({ province, collapsibleStats = false }: 
             </span>
           </>
         )}
-        <Link
-          className="province-directory-link"
-          to={
-            province
-              ? `/labcongo-dans-les-ecoles?province=${encodeURIComponent(province.code)}`
-              : "/labcongo-dans-les-ecoles"
-          }
-        >
-          {province
-            ? "Voir les écoles de cette province"
-            : "Consulter les écoles"}{" "}
-          ↗
-        </Link>
+        {/* Pas de lien vers la liste tant qu'aucune fiche d'école n'est publiée : il mènerait à une zone vide. */}
+        {schools.length > 0 && (
+          <Link
+            className="province-directory-link"
+            to={
+              province
+                ? `/labcongo-dans-les-ecoles?province=${encodeURIComponent(province.code)}`
+                : "/labcongo-dans-les-ecoles"
+            }
+          >
+            {province
+              ? "Voir les écoles de cette province"
+              : "Consulter les écoles"}{" "}
+            ↗
+          </Link>
+        )}
       </div>
       <Link to="/contact?objet=ecole" className="province-contact">
         Présenter une école <ArrowUpRight size={18} aria-hidden="true" />

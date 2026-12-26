@@ -13,7 +13,7 @@ export default function ProjectOverviewSection() {
     </div>
     <div className="home-overview-heading" id="enjeux">
       <div><p className="eyebrow">01 — Le besoin et notre mission</p><h2 id="home-overview-title">Les sciences s’apprennent <em>par la pratique.</em></h2><p>{context.paragraphs[0]}</p></div>
-      <div className="home-overview-response" id="mission"><p className="eyebrow">LabCongo · Kinshasa</p><h3>Observer. Manipuler. Expérimenter.</h3><p>{association.response}</p></div>
+      <div className="home-overview-response" id="mission"><p className="eyebrow">La réponse de LabCongo</p><h3>Observer. Manipuler. Expérimenter.</h3><p>{association.response}</p></div>
       <ul className="home-overview-needs">{context.findings.map(item => <li key={item.title}><CircleCheck size={20} strokeWidth={1.5} aria-hidden="true" />{item.title}</li>)}</ul>
       <Link className="text-link home-reference-button" to="/notre-vision">Découvrir LabCongo <ArrowUpRight size={18} aria-hidden="true" /></Link>
     </div>

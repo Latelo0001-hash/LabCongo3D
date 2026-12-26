@@ -17,7 +17,7 @@ export default function CTASection() {
         <figure className="home-support-photo"><PhotoImage photo={sciencePhotos.experimentation} sizes="(max-width: 760px) 90vw, 45vw" /></figure>
         <figure className="home-support-photo-round"><img src={activityIllustrations[0].src} alt={activityIllustrations[0].alt} width={1536} height={1024} loading="lazy" decoding="async" /></figure>
       </div>
-      <div className="home-support-copy"><FadeIn><p className="eyebrow">09 — Soutenir LabCongo</p><p className="home-support-tagline"><HeartHandshake size={23} strokeWidth={1.6} aria-hidden="true" />Votre soutien fait grandir les possibilités.</p><h2 id="cta-title">Construire LabCongo, <em>ensemble.</em></h2><p className="participation-lead">Du matériel, un don, une expertise ou un partenariat : choisissez comment aider.</p></FadeIn><SupportPledgeForm /></div>
+      <div className="home-support-copy"><FadeIn><p className="eyebrow">09 — Soutenir LabCongo</p><p className="home-support-tagline"><HeartHandshake size={23} strokeWidth={1.6} aria-hidden="true" />Votre aide compte, quelle que soit sa forme.</p><h2 id="cta-title">Construire LabCongo, <em>ensemble.</em></h2><p className="participation-lead">Du matériel, un don, une expertise ou un partenariat : choisissez comment aider.</p></FadeIn><SupportPledgeForm /></div>
     </div>
     </div><SupportImageCarousel /><div className="container">
     <div id="partenaires" className="home-partnerships" role="group" aria-labelledby="participation-partners-title">

@@ -39,7 +39,7 @@ function LegacyProcess() {
 }
 function LegacyActivities() {
   const { search, hash } = useLocation();
-  const impactAnchors: Record<string, string> = { "#realisations": "#dialyse", "#activites-en-images": "#stories", "#avant-apres": "#avant-apres" };
+  const impactAnchors: Record<string, string> = { "#realisations": "#projets-realises", "#activites-en-images": "#stories", "#avant-apres": "#avant-apres" };
   const schoolAnchors: Record<string, string> = { "#activites": "#equiper", "#school-results": "#ecoles" };
   return <Navigate to={`${impactAnchors[hash] ? "/impact" : "/labcongo-dans-les-ecoles"}${search}${impactAnchors[hash] ?? schoolAnchors[hash] ?? hash}`} replace />;
 }
@@ -74,10 +74,10 @@ export const router = createBrowserRouter([
       { path: "activites-realisations", element: <LegacyActivities /> },
       { path: "ecoles", element: <LegacyActivities /> },
       { path: "ecoles/:slug", element: deferred(<SchoolDetails />) },
-      { path: "projets", element: <RelocatedPage to="/impact" anchor="#resultats" /> },
+      { path: "projets", element: <RelocatedPage to="/impact" anchor="#projets-realises" /> },
       {
         path: "realisations",
-        element: <Navigate to="/impact#avant-apres" replace />,
+        element: <RelocatedPage to="/impact" anchor="#projets-realises" />,
       },
       { path: "projets/:slug", element: deferred(<ProjectDetails />) },
       { path: "equipements", element: deferred(<Equipment />) },
