@@ -1,13 +1,15 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
-import { AlwaysStencilFunc, Box3, BoxGeometry, BufferGeometry, CustomBlending, DirectionalLight, DoubleSide, DstAlphaFactor, EqualStencilFunc, ExtrudeGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, OneFactor, OneMinusSrcAlphaFactor, Quaternion, ReplaceStencilOp, Shape, Vector3, ZeroFactor } from 'three';
-import type { MeshPhysicalMaterial, Object3D, PerspectiveCamera, ShaderMaterial, ShadowMaterial } from 'three';
+import { AlwaysStencilFunc, Box3, BufferGeometry, DirectionalLight, DoubleSide, EqualStencilFunc, Group, Matrix4, Mesh, MeshStandardMaterial, ReplaceStencilOp, Vector3 } from 'three';
+import type { MeshPhysicalMaterial, Object3D, PerspectiveCamera } from 'three';
 import { useRoomEnvironment } from './useRoomEnvironment';
 import { sceneLoads, useSceneAssets } from './sceneAssets';
 import { crateBody, fadeReflection, photoCamera, prepareBenchMaterials } from './photoScene';
 import { useFilm } from './useFilm';
-import { at, clamp, collect, exitCovers, fov, framing, lab, labFrame, labPitch, laneOffset, mix, openingMask, road, roadLength, roadPoint, sceneShown, seg, travel, yard } from './filmTimeline';
+import { at, clamp, collect, departAt, fov, framing, lab, labFrame, labPitch, laneOffset, mix, roadPoint, sceneMark, sceneShown, seg, travel, yard } from './filmTimeline';
+import ReachStacker, { type ReachStackerPose } from './ReachStacker';
+import RoadLandscape from './RoadLandscape';
 
 const up = new Vector3(0, 1, 0);
 
@@ -17,8 +19,40 @@ const truckModel = { scale: .18, wheelRadius: .536, forward: new Vector3(-17.96,
 
 // Laboratoire de la photo, placé dans le monde : ses caisses se posent juste devant la cour de chargement,
 // où le conteneur (porte vers +Z) vient les chercher.
-const labOrigin = new Vector3(yard.x - .2, 0, 2.3);
-const containerZ = -4.7;
+const labOrigin = new Vector3(yard.x - .2, 0, 7);
+const lift = { approach: 3.74, align: 4.04, start: 4.15, raised: 4.37, aboveTrailer: 4.75, settle: 4.94, release: 5.05, height: 3.2 } as const;
+const containerRoof = 2.8;
+const trailerDeck = 1.25;
+const trailerLoadX = -2.2;
+const loadedYaw = -Math.PI / 2;
+const loadingBayX = yard.truckX + trailerLoadX;
+
+function yardLoad(scene: number) {
+  const carry = seg(scene, lift.raised, lift.aboveTrailer);
+  return {
+    x: mix(yard.x, loadingBayX, carry),
+    y: lift.height * seg(scene, lift.start, lift.raised) - (lift.height - trailerDeck) * seg(scene, lift.aboveTrailer, lift.settle),
+    yaw: loadedYaw * seg(scene, lift.start, 4.51),
+  };
+}
+
+function stackerPose(scene: number): ReachStackerPose | null {
+  if (scene < lift.approach || scene >= 5.55) return null;
+  const load = yardLoad(scene);
+  const reach = 6.05;
+  const approach = 7.8 * (1 - seg(scene, lift.approach, lift.align));
+  const reverse = 3.1 * seg(scene, lift.release, 5.36);
+  const clearance = .92 * (1 - seg(scene, lift.align, lift.start)) + .65 * seg(scene, lift.settle, lift.release);
+  // Le bras suit la charge pendant sa translation, puis le chariot libère la voie.
+  return {
+    x: load.x - reach - approach - reverse,
+    z: 0,
+    reach,
+    roof: load.y + containerRoof + clearance,
+    yaw: load.yaw,
+    travel: load.x - yard.x - approach - reverse,
+  };
+}
 
 // Calage sur la photo du laboratoire (voir photoScene.ts) : point d'un plan horizontal vu en un pixel, matériel et caisses
 // mis à la taille relevée sur la photo.
@@ -94,8 +128,8 @@ const crateSpots = [
   { u: 1255, v: 712, h: 197, yaw: -.35, lid: 1 },
 ] as const;
 // Caisses alignées devant le conteneur, puis rangées du fond vers la porte.
-const lineup = (k: number) => new Vector3(yard.x + (k - 1) * 1.7, 0, -.4);
-const stowed = (k: number) => new Vector3(yard.x, 0, containerZ - 1.35 + k * 1.35);
+const lineup = (k: number) => new Vector3(yard.x + (k - 1) * 1.7, 0, 4.3);
+const stowed = (k: number) => new Vector3(yard.x, 0, -1.35 + k * 1.35);
 const crateLoaded = .7;
 
 function shade(scene: Object3D) {
@@ -142,50 +176,10 @@ function prepareTruck(source: Object3D) {
   return { root, wheels, axle: new Vector3(truckModel.forward.z, 0, -truckModel.forward.x) };
 }
 
-function roadGeometry() {
-  const left: [number, number][] = [];
-  const right: [number, number][] = [];
-  for (let s = -10; s <= roadLength + 40; s += 1) {
-    const a = roadPoint(s), b = roadPoint(s + .5);
-    const length = Math.hypot(b.x - a.x, b.z - a.z) || 1;
-    const nx = -(b.z - a.z) / length, nz = (b.x - a.x) / length;
-    left.push([a.x + nx * road.width / 2, a.z + nz * road.width / 2]);
-    right.push([a.x - nx * road.width / 2, a.z - nz * road.width / 2]);
-  }
-  const shape = new Shape();
-  shape.moveTo(...left[0]);
-  for (const point of [...left.slice(1), ...right.reverse()]) shape.lineTo(...point);
-  shape.closePath();
-  // Extrudée vers le bas : sa face avant forme le bandeau noir de la vue de profil.
-  return new ExtrudeGeometry(shape, { depth: road.depth, bevelEnabled: false, curveSegments: 1 });
-}
-
-function roadMarkings() {
-  const matrices: Matrix4[] = [];
-  for (let s = -8; s < roadLength + 30; s += 7) {
-    const a = roadPoint(s), b = roadPoint(s + 3.4);
-    const rotation = new Quaternion().setFromAxisAngle(up, -Math.atan2(b.z - a.z, b.x - a.x));
-    matrices.push(new Matrix4().compose(new Vector3((a.x + b.x) / 2, .012, (a.z + b.z) / 2), rotation, new Vector3(1, 1, 1)));
-  }
-  const mesh = new InstancedMesh(new BoxGeometry(3.4, .02, .22), new MeshStandardMaterial({ color: '#cfcdc6', roughness: .85 }), matrices.length);
-  matrices.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
-  return mesh;
-}
-
-function Spreader({ length, width, cable }: { length: number; width: number; cable: number }) {
-  return <>
-    <mesh castShadow><boxGeometry args={[length, .22, width]} /><meshStandardMaterial color="#e2b22c" roughness={.55} metalness={.35} /></mesh>
-    {[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([x, z]) => <mesh key={`${x}${z}`} position={[x * (length / 2 - .3), cable / 2, z * (width / 2 - .2)]}>
-      <cylinderGeometry args={[.025, .025, cable, 6]} /><meshStandardMaterial color="#2a2d31" roughness={.6} metalness={.6} />
-    </mesh>)}
-  </>;
-}
-
 // Collecte puis chargement : le matériel 3D prend la place de celui de la photo et s'envole dans les caisses posées
 // dans l'allée, dont les couvercles se ferment ; les caisses rejoignent ensuite la cour, entrent dans le conteneur,
-// qui se ferme puis est hissé hors champ.
-function Collection() {
-  const assets = useSceneAssets();
+// qui se ferme avant le levage.
+function Collection({ crateModel }: { crateModel: Object3D }) {
   const benchFile = useGLTF(sceneLoads.bench[0], false, true);
   const items = useMemo(() => {
     const root = prepareBenchMaterials(benchFile.scene.clone(true));
@@ -229,33 +223,27 @@ function Collection() {
     // puis les trois prennent la même en rejoignant la cour.
     return crateSpots.map((spot, k) => {
       const { point, back, height } = crateOnLab(spot.u, spot.v, spot.h);
-      const root = assets.crate.clone(true);
+      const root = crateModel.clone(true);
       const scale = height / crateBody.height;
       const at = point.clone().addScaledVector(back, crateBody.depth * scale / 2);
       // Elles arrivent de derrière le spectateur, glissées au sol jusqu'à leur place.
       const from = labOrigin.clone().addScaledVector(back, -.3);
       return { spot, root, lid: root.getObjectByName('CrateLid'), at, from, scale, lineup: lineup(k), stowed: stowed(k) };
     });
-  }, [assets.crate]);
+  }, [crateModel]);
   // Ombres portées sur la paillasse de la photo : un plan à sa hauteur, limité à son plateau (éventail de triangles).
   const benchShadow = useMemo(() => new BufferGeometry().setFromPoints(
     Object.values(tables).flatMap(({ top }) => top.slice(1, -1).flatMap((corner, i) => [top[0], corner, top[i + 2]])).map(([u, v]) => onLab(u, v, lab.bench + .002).point),
   ), []);
   useEffect(() => () => benchShadow.dispose(), [benchShadow]);
-  const doors = useMemo(() => ({ left: assets.container.getObjectByName('DoorLeft'), right: assets.container.getObjectByName('DoorRight') }), [assets.container]);
-  const container = useRef<Group>(null);
-  const spreader = useRef<Group>(null);
   const benchPlane = useRef<Mesh>(null);
-  const floor = useRef<ShadowMaterial>(null);
-  const probe = useMemo(() => ({ slot: new Vector3(), above: new Vector3(), lifted: new Vector3(), front: new Vector3(yard.x, 0, -1.8) }), []);
+  const probe = useMemo(() => ({ slot: new Vector3(), above: new Vector3(), lifted: new Vector3(), front: new Vector3(yard.x, 0, 2.9) }), []);
 
   useFrame(() => {
-    if (!container.current || !spreader.current || !benchPlane.current || !floor.current) return;
-    const x = at(useFilm.getState().progress);
+    if (!benchPlane.current) return;
+    const x = sceneMark(at(useFilm.getState().progress));
     const leave = seg(x, collect.leave[0], collect.leave[1]);
     benchPlane.current.visible = x < collect.fade[1];
-    // Sur la photo, les caisses posent au sol par une ombre courte et nette ; dans la cour, elle s'adoucit.
-    floor.current.opacity = mix(.34, .18, leave);
 
     // Caisses : elles glissent jusqu'à l'allée, se ferment, rejoignent la cour en grandissant, puis entrent dans le conteneur.
     crates.forEach((crate, k) => {
@@ -305,17 +293,6 @@ function Collection() {
       item.tints.forEach((tint) => { tint.opacity = .42 * shine; });
     });
 
-    // Le conteneur arrive par la droite, avale les caisses, se ferme, puis est hissé hors champ.
-    const hoist = seg(x, 4.15, 4.45);
-    container.current.visible = x > 2.45 && x < 4.5;
-    container.current.position.set(yard.x + 12 * (1 - seg(x, 2.5, 2.9)), 16 * hoist, containerZ);
-    container.current.rotation.y = -Math.PI / 2 * hoist;
-    const open = Math.PI * .56 * (seg(x, 2.75, 3) - seg(x, 3.7, 4));
-    doors.left?.rotation.set(0, -open, 0);
-    doors.right?.rotation.set(0, open, 0);
-    spreader.current.visible = x > 3.95 && x < 4.5;
-    spreader.current.position.set(yard.x, 2.9 + 16 * hoist + 12 * (1 - seg(x, 4, 4.15)), containerZ);
-    spreader.current.rotation.y = -Math.PI / 2 * hoist;
   });
 
   return <>
@@ -325,88 +302,29 @@ function Collection() {
     <mesh ref={benchPlane} geometry={benchShadow} receiveShadow renderOrder={1}>
       <shadowMaterial transparent opacity={.22} depthWrite={false} side={DoubleSide} stencilWrite stencilRef={1} stencilFunc={AlwaysStencilFunc} stencilZPass={ReplaceStencilOp} />
     </mesh>
-    <group ref={container}><primitive object={assets.container} dispose={null} /></group>
-    <group ref={spreader}><Spreader length={2.5} width={5.2} cable={26} /></group>
-    <mesh position={[yard.x, .002, containerZ / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <planeGeometry args={[40, 40]} /><shadowMaterial ref={floor} transparent opacity={.18} depthWrite={false} />
-    </mesh>
   </>;
 }
 
-// Masque marine de la photo (film.css, `.film-opening::after`), reporté sur la 3D posée dessus : sans lui, le matériel
-// resterait clair là où la photo s'assombrit, côté texte. Il ne fait qu'assombrir ce que la scène a déjà dessiné, sans
-// toucher à sa transparence : la photo, sous le canevas, garde son propre masque.
-const gradeShader = {
-  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-  fragmentShader: `
-    uniform float strength; uniform float narrow; varying vec2 vUv;
-    float stops(float t, vec4 at, vec4 alpha) {
-      if (t <= at.x) return alpha.x;
-      if (t <= at.y) return mix(alpha.x, alpha.y, (t - at.x) / (at.y - at.x));
-      if (t <= at.z) return mix(alpha.y, alpha.z, (t - at.y) / (at.z - at.y));
-      if (t <= at.w) return mix(alpha.z, alpha.w, (t - at.z) / (at.w - at.z));
-      return alpha.w;
-    }
-    void main() {
-      float side = stops(vUv.x, vec4(0., .28, .48, .68), vec4(.949, .702, .251, 0.));
-      float bottom = stops(vUv.y, vec4(0., .32, 1., 1.), vec4(.8, 0., 0., 0.));
-      float wide = 1. - (1. - side) * (1. - bottom);
-      float top = 1. - vUv.y;
-      float tall = top < .38 ? stops(top, vec4(0., .2, .38, .38), vec4(.8, .2, 0., 0.)) : stops(top, vec4(.38, .58, 1., 1.), vec4(0., .6, .96, .96));
-      float shade = mix(wide, tall, narrow) * strength;
-      gl_FragColor = vec4(vec3(3., 27., 78.) / 255. * shade, shade);
-    }`,
-};
-function LabGrade() {
-  const shade = useRef<ShaderMaterial>(null);
-  const quad = useRef<Mesh>(null);
-  const shader = useMemo(() => ({ ...gradeShader, uniforms: { strength: { value: 0 }, narrow: { value: 0 } } }), []);
-  useFrame(({ size }) => {
-    if (!quad.current || !shade.current) return;
-    const x = at(useFilm.getState().progress);
-    const strength = openingMask(x, size.width / size.height) * (1 - seg(x, ...collect.fade));
-    quad.current.visible = strength > .001;
-    shade.current.uniforms.strength.value = strength;
-    // Même seuil que la feuille de style : sous 1000 px, le masque devient vertical.
-    shade.current.uniforms.narrow.value = size.width < 1000 ? 1 : 0;
-  });
-  return <mesh ref={quad} frustumCulled={false} renderOrder={1000}>
-    <planeGeometry args={[2, 2]} />
-    <shaderMaterial ref={shade} args={[shader]} transparent depthTest={false} depthWrite={false}
-      blending={CustomBlending} blendSrc={DstAlphaFactor} blendDst={OneMinusSrcAlphaFactor} blendSrcAlpha={ZeroFactor} blendDstAlpha={OneFactor} />
-  </mesh>;
-}
-
-function Convoy() {
+function Convoy({ container }: { container: Object3D }) {
   const [truckFile, chassisFile] = useGLTF(sceneLoads.convoy, false, true);
-  const assets = useSceneAssets();
   const truck = useMemo(() => prepareTruck(truckFile.scene), [truckFile.scene]);
   const trailer = useMemo(() => {
     const scene = shade(chassisFile.scene.clone(true));
     return { scene, axles: ['AxleFront', 'AxleRear'].map((name) => scene.getObjectByName(name)).filter((axle): axle is Object3D => Boolean(axle)) };
   }, [chassisFile.scene]);
-  // Même conteneur marqué que pendant le chargement, conservé sur le camion.
-  const container = useMemo(() => assets.container.clone(true), [assets.container]);
-  const surface = useMemo(() => roadGeometry(), []);
-  const markings = useMemo(() => roadMarkings(), []);
+  const doors = useMemo(() => ({ left: container.getObjectByName('DoorLeft'), right: container.getObjectByName('DoorRight') }), [container]);
   const joints = useRef<{ wheels: Object3D[]; axle: Vector3; axles: Object3D[] }>({ wheels: [], axle: new Vector3(), axles: [] });
   const rig = useRef<Group>(null);
   const towed = useRef<Group>(null);
   const load = useRef<Group>(null);
-  const spreader = useRef<Group>(null);
 
   useEffect(() => {
     joints.current = { wheels: truck.wheels, axle: truck.axle, axles: trailer.axles };
   }, [truck, trailer]);
-  useEffect(() => () => {
-    surface.dispose();
-    markings.geometry.dispose();
-    (markings.material as MeshStandardMaterial).dispose();
-  }, [surface, markings]);
 
   useFrame(() => {
-    if (!rig.current || !towed.current || !load.current || !spreader.current) return;
-    const x = at(useFilm.getState().progress);
+    if (!rig.current || !towed.current || !load.current) return;
+    const x = sceneMark(at(useFilm.getState().progress));
     const s = travel(x);
     // Le tracteur suit la route devant la sellette, la remorque pivote derrière elle.
     const king = roadPoint(s), front = roadPoint(s + 3.75), back = roadPoint(s - 4);
@@ -415,26 +333,35 @@ function Convoy() {
     towed.current.position.set(king.x, 0, king.z);
     towed.current.rotation.y = -Math.atan2(king.z - back.z, king.x - back.x);
     const { wheels, axle, axles } = joints.current;
-    for (const pivot of wheels) pivot.quaternion.setFromAxisAngle(axle, s / truckModel.wheelRadius);
-    for (const trailerAxle of axles) trailerAxle.rotation.set(0, 0, -s / .5);
-    // Le conteneur hissé dans l'atelier redescend sur la remorque quand la caméra arrive, puis le palonnier remonte.
-    const drop = (1 - seg(x, 4.4, 4.7)) * 12;
-    load.current.position.set(-2.2, 1.25 + drop, 0);
-    spreader.current.position.set(-2.2, 4.11 + drop + seg(x, 4.7, 4.89) * 16, 0);
-    spreader.current.visible = x < 4.92;
+    const driven = s - travel(0);
+    for (const pivot of wheels) pivot.quaternion.setFromAxisAngle(axle, driven / truckModel.wheelRadius);
+    for (const trailerAxle of axles) trailerAxle.rotation.set(0, 0, -driven / .5);
+
+    // Le camion attend dans la cour. Le même conteneur rejoint sa place sur la remorque avant le départ.
+    const position = yardLoad(x);
+    load.current.position.set(x < lift.settle ? position.x - king.x : trailerLoadX, position.y, 0);
+    load.current.rotation.y = position.yaw;
+    const open = Math.PI * .56 * (seg(x, 2.75, 3) - seg(x, 3.7, 4));
+    doors.left?.rotation.set(0, -open, 0);
+    doors.right?.rotation.set(0, open, 0);
   });
 
   return <>
-    <mesh geometry={surface} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
-      <meshStandardMaterial color="#0c0e11" roughness={.92} />
-    </mesh>
-    <primitive object={markings} />
-    <group ref={rig}><primitive object={truck.root} dispose={null} /></group>
-    <group ref={towed}>
+    <group ref={rig} name="TransportTruck"><primitive object={truck.root} dispose={null} /></group>
+    <group ref={towed} name="ContainerTrailer">
       <primitive object={trailer.scene} dispose={null} />
-      <group ref={load} rotation={[0, -Math.PI / 2, 0]}><primitive object={container} dispose={null} /></group>
-      <group ref={spreader}><Spreader length={5.2} width={2.5} cable={26} /></group>
+      <group ref={load} name="TransportContainer"><primitive object={container} dispose={null} /></group>
     </group>
+  </>;
+}
+
+function TransportScene() {
+  const { crate, container } = useSceneAssets();
+  return <>
+    <Collection crateModel={crate} />
+    <ReachStacker poseAt={stackerPose} />
+    <RoadLandscape />
+    <Convoy container={container} />
   </>;
 }
 
@@ -453,17 +380,20 @@ function CameraRig() {
   const { invalidate } = useThree();
   useEffect(() => useFilm.subscribe((state) => {
     const x = at(state.progress);
-    if (sceneShown(x) && !(state.exitReady && exitCovers(x))) invalidate();
+    if (sceneShown(x)) invalidate();
   }), [invalidate]);
 
   useFrame(({ camera, size }) => {
     if (!key.current || !rim.current) return;
-    const x = at(useFilm.getState().progress);
+    const x = sceneMark(at(useFilm.getState().progress));
     const aspect = size.width / size.height;
     const frame = framing(aspect);
     const wide = aspect > 1;
     const king = roadPoint(travel(x));
-    const shift = (wide ? 4 + 3 * seg(x, 4.81, 5.24) : 0) * (1 - seg(x, 5.29, 5.95));
+    const driving = seg(x, departAt, 5.42);
+    // Le camion reste à droite de l'image tant que le texte du chapitre 3 est affiché (jusqu'à 5,95), puis se recentre
+    // pendant que la caméra monte vers la vue du ciel.
+    const shift = (wide ? mix(2.75, 3.65, driving) : 0) * (1 - seg(x, 5.7, 6.17));
     const leave = seg(x, collect.leave[0], collect.leave[1]);
     // Photo : la caméra est à hauteur d'œil au-dessus du laboratoire, inclinée comme la photo ; sa cible est 3 m devant.
     const photo: Shot = { x: labOrigin.x, y: lab.eye - 3 * Math.sin(labPitch), z: labOrigin.z - 3 * Math.cos(labPitch), distance: 3, elevation: labPitch, azimuth: 0 };
@@ -472,17 +402,29 @@ function CameraRig() {
     // bas ; elle s'avance pendant que les caisses entrent, puis recule quand les portes se ferment.
     const turn = seg(x, 2.6, 4.1);
     const around = mix(1.05, .42, turn);
-    const aside = wide ? mix(.8, 1.3, turn) : 0;
+    const aside = wide ? mix(1.02, 1.45, turn) : 0;
     const loading: Shot = {
-      x: yard.x - aside * Math.cos(around), y: 1.4, z: containerZ / 2 + aside * Math.sin(around),
+      x: yard.x - aside * Math.cos(around), y: 1.4, z: 2.35 + aside * Math.sin(around),
       distance: frame.loading * mix(1.18, .92, seg(x, 2.9, 3.7)) * mix(1, 1.1, seg(x, 3.7, 4.1)),
       elevation: mix(.36, .15, seg(x, 2.7, 4)), azimuth: around,
     };
-    const side: Shot = { x: king.x - shift, y: 2, z: king.z, distance: frame.side, elevation: .04, azimuth: 0 };
+    const carried = seg(x, lift.raised, lift.aboveTrailer);
+    const load = yardLoad(x);
+    const lifting: Shot = {
+      x: mix(yard.x - 3, loadingBayX - 1, carried) + king.x - yard.truckX,
+      y: 2.15 + .29 * load.y, z: .12,
+      distance: frame.loading * mix(1.84, 2.18, carried), elevation: .13, azimuth: mix(.27, .08, carried),
+    };
+    const side: Shot = {
+      x: king.x - shift, y: 2, z: king.z,
+      distance: frame.side * (1 + driving * .12),
+      elevation: .04 + driving * .075, azimuth: -.28 * driving,
+    };
     // Vue du ciel, la route se place dans le couloir du navire filmé (voir deckLane).
     const top: Shot = { x: king.x + laneOffset(aspect), y: 0, z: king.z, distance: frame.top, elevation: Math.PI / 2, azimuth: 0 };
-    // La caméra part vers la route pendant que le conteneur monte encore : pas de temps mort sur un décor vide.
-    const shot = blend(blend(blend(photo, loading, leave), side, seg(x, 4.18, 4.65)), top, seg(x, 5.35, 6.17));
+    const yardShot = blend(loading, lifting, seg(x, lift.approach, lift.start));
+    const departureShot = blend(yardShot, side, seg(x, departAt, 5.36));
+    const shot = blend(blend(photo, departureShot, leave), top, seg(x, 5.35, 6.17));
     const { distance, elevation, azimuth } = shot;
     target.set(shot.x, shot.y, shot.z);
     camera.position.set(
@@ -508,7 +450,10 @@ function CameraRig() {
     lens.updateProjectionMatrix();
 
     // Au laboratoire, le soleil entre haut par les fenêtres de gauche : ombres courtes, qui restent dans l'allée de la photo ;
-    // dehors, la lumière vient de l'avant gauche.
+    // sur la route, le ciel couvert adoucit la lumière.
+    const outside = seg(king.x, yard.gateX - 3, yard.gateX + 8);
+    key.current.intensity = mix(2.1, 1.08, outside);
+    rim.current.intensity = mix(.9, .55, outside);
     key.current.position.set(target.x + mix(-5, -10, leave), target.y + mix(14, 18, leave), target.z + mix(-2, 14, leave));
     key.current.target.position.copy(target);
     key.current.target.updateMatrixWorld();
@@ -598,9 +543,7 @@ export default function FilmCanvas(props: { onReady: () => void; onLost: (lost: 
     <Environment />
     <CameraRig />
     <Suspense fallback={null}>
-      <Collection />
-      <LabGrade />
-      <Convoy />
+      <TransportScene />
       <Ready onReady={props.onReady} />
     </Suspense>
   </Canvas>;

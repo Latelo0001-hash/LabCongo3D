@@ -3,15 +3,12 @@ import type { RefObject } from 'react';
 import { create } from 'zustand';
 import { clamp } from './filmTimeline';
 
-// `exitReady` : le plan de sortie est chargé (voir `exitShot`) ; tant qu'il couvre l'écran, la 3D n'est pas redessinée.
-export const useFilm = create<{ progress: number; exitReady: boolean; setProgress: (progress: number) => void; setExitReady: (ready: boolean) => void }>((set) => ({
+export const useFilm = create<{ progress: number; setProgress: (progress: number) => void }>((set) => ({
   progress: 0,
-  exitReady: false,
   setProgress: (progress) => set((state) => {
     const next = clamp(progress);
     return state.progress === next ? state : { progress: next };
   }),
-  setExitReady: (exitReady) => set((state) => state.exitReady === exitReady ? state : { exitReady }),
 }));
 
 export function useFilmScroll(ref: RefObject<HTMLElement | null>, enabled: boolean) {

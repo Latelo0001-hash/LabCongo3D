@@ -120,7 +120,7 @@ Lecture simple, mouvements réduits, petit écran en paysage ou absence de WebGL
 
 ## Message d’accueil (12 octobre 2026)
 
-Le premier écran porte un message d’accueil distinct des chapitres du film (`HeroCopy` dans `FilmSequence.tsx`) : repère « LabCongo · ASBL créée à Kinshasa », titre principal de la page avec « un autre horizon » en jaune, phrase de mission reprise de la présentation, et deux actions (« Découvrir le projet », qui mène au bloc d’accès sous le film, et « Soutenir LabCongo »).
+Le premier écran porte un message d’accueil distinct des chapitres du film (`HeroCopy` dans `FilmSequence.tsx`) : repère « LabCongo · ASBL créée à Kinshasa », titre principal de la page avec « en la pratiquant » en jaune, phrase de mission reprise de la présentation, et deux actions (« Découvrir le projet », qui mène au bloc d’accès sous le film, et « Soutenir LabCongo »).
 
 - Le message s’efface à 0,34 écran (`hero.to`). Le premier chapitre prend ensuite le relais : « 01 / Europe · La collecte », titré « Tout commence en Europe. » **Ce titre est une proposition à valider.**
 - À l’ouverture, la barre des chapitres laisse la place à l’invitation « Faites défiler » ; « Lecture simple » et les crédits restent accessibles. La barre revient dès 0,12 écran (`hero.cue`).

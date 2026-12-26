@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { useMediaQuery } from '../../hooks/useMediaQuery';
-import { clamp, mix, seg } from './filmTimeline';
+import { at, clamp, crossingMap, mix, sceneMark, schoolChapters, schoolInstallation, schoolPace, schoolScreens, schoolStart, schoolTime, seg } from './filmTimeline';
+import { useFilm } from './useFilm';
 import './film.css';
 import './schoolFilm.css';
 
 // Parcours en RDC, suite du film d'ouverture et même grammaire : scène fixe pilotée par le défilement, vidéos suivies
 // image par image, fond assombri derrière chaque texte. L'équipe de l'école ouvre le conteneur, le laboratoire s'équipe,
-// puis la leçon. Repères en écrans de défilement, de 0 à `screens`.
+// puis la leçon.
 const media = '/media/parcours/ecole';
-const screens = 3.5;
+const arrival = `${media}-arrivee-v2`;
 // Chaque vidéo apparaît en fondu sur la précédente, à partir de `from` (choix de l'utilisateur, qui préfère le fondu à
 // l'ouverture depuis une fente centrale) ; une image reste toujours à l'écran. `play` : plage où une vidéo avance
 // (l'installation finit avant que la leçon n'apparaisse). L'utilisateur a retiré du film les photos du laboratoire
@@ -17,22 +17,14 @@ const screens = 3.5;
 // du film d'ouverture à l'envers (rendue à l'avance par scripts/installation : une seconde scène 3D en direct ferait
 // décrocher les téléphones). La salle s'équipe de gauche à droite ; sur un écran étroit, qui n'en montre qu'un quart, le
 // cadre suit le matériel (`pan` : repères [avancement de la vidéo, position horizontale en %]) et l'installation dure
-// `slowInstallation` fois plus longtemps, pour que ce glissement reste lent.
+// plus longtemps, pour que ce glissement reste lent.
 type Shot = { name: string; small?: boolean; src: string; poster: string; from: number; play: readonly [number, number]; pan?: readonly (readonly [number, number])[]; position: string };
 const shots: Shot[] = [
-  { name: 'portes', src: `${media}-portes.mp4`, poster: `${media}-portes.jpg`, from: 0, play: [.02, 1.4], position: '52% 50%' },
-  { name: 'installation', small: true, src: `${media}-installation-labels-v2.mp4`, poster: `${media}-installation-labels-v2.png`, from: 1.2, play: [1.32, 2.4], pan: [[0, 50], [.14, 50], [.4, 4], [.48, 4], [.96, 100]], position: '50% 50%' },
+  { name: 'portes', small: true, src: `${arrival}.mp4`, poster: `${arrival}.jpg`, from: 0, play: [.02, 1.4], position: '49% 50%' },
+  { name: 'installation', small: true, src: `${media}-installation-labels-v2.mp4`, poster: `${media}-installation-labels-v2.png`, from: 1.2, play: schoolInstallation.play, pan: [[0, 50], [.14, 50], [.4, 4], [.48, 4], [.96, 100]], position: '50% 50%' },
   { name: 'lecon', src: `${media}-lecon.mp4`, poster: `${media}-lecon.jpg`, from: 2.45, play: [2.5, 3.2], position: '50% 50%' },
 ];
 const reveal = .22;
-const slowInstallation = 1.8;
-const installation = shots[1].play;
-// Écrans de défilement → repères du film : sur écran étroit, la plage de l'installation est étirée de `slow`.
-const filmAt = (scrolled: number, slow: number) => {
-  const [from, to] = installation;
-  const end = from + (to - from) * slow;
-  return scrolled < from ? scrolled : scrolled < end ? from + (scrolled - from) / slow : scrolled - (end - to);
-};
 const along = (keys: readonly (readonly [number, number])[], t: number) => {
   const next = keys.findIndex(([at]) => t <= at);
   if (next <= 0) return keys[next < 0 ? keys.length - 1 : 0][1];
@@ -41,9 +33,9 @@ const along = (keys: readonly (readonly [number, number])[], t: number) => {
 type Text = { from: number; to: number; kicker: string; title: string; accent?: string; text: string };
 // Les textes reprennent le parcours décrit sur le site (`journeySteps`, `process`).
 const chapters: Text[] = [
-  { from: .1, to: .75, kicker: '07 / L’arrivée · L’école', title: 'Réceptionner et vérifier.', accent: 'et vérifier.', text: 'À l’arrivée, le matériel est contrôlé, comparé à l’inventaire, puis envoyé à l’école.' },
-  { from: 1.38, to: 1.9, kicker: '08 / L’installation · Le laboratoire', title: 'Donner vie au laboratoire.', accent: 'au laboratoire.', text: 'On installe et on teste avant les premiers cours.' },
-  { from: 2.52, to: screens + 1, kicker: '09 / L’utilisation · Les élèves', title: 'Observer, manipuler et apprendre ensemble.', accent: 'apprendre ensemble.', text: 'Enseignants et élèves apprennent à utiliser le matériel en sécurité.' },
+  { from: schoolChapters[0].from, to: .75, kicker: '07 / L’arrivée · L’école', title: 'Réceptionner et vérifier.', accent: 'et vérifier.', text: 'À l’arrivée, le matériel est contrôlé, comparé à l’inventaire, puis envoyé à l’école.' },
+  { from: schoolChapters[1].from, to: 1.9, kicker: '08 / L’installation · Le laboratoire', title: 'Donner vie au laboratoire.', accent: 'au laboratoire.', text: 'On installe et on teste avant les premiers cours.' },
+  { from: schoolChapters[2].from, to: schoolScreens + 1, kicker: '09 / L’utilisation · Les élèves', title: 'Observer, manipuler et apprendre ensemble.', accent: 'apprendre ensemble.', text: 'Enseignants et élèves apprennent à utiliser le matériel en sécurité.' },
 ];
 const captions: Text[] = [
   { from: .8, to: 1.2, kicker: 'Contrôler', title: 'Chaque caisse est vérifiée.', text: 'Son contenu est comparé à l’inventaire fait avant le départ.' },
@@ -51,7 +43,7 @@ const captions: Text[] = [
 ];
 // Version fixe (mouvements réduits, petit écran en paysage) : un plan par chapitre.
 const stills = [
-  { src: `${media}-cour.jpg`, alt: 'Image d’illustration générée : dans la cour d’une école secondaire de RDC, l’équipe de l’établissement attend devant un camion portant un conteneur bleu.' },
+  { src: `${arrival}.jpg`, alt: 'Image d’illustration générée : un camion portant un conteneur bleu est accueilli dans la cour d’une école, sous le drapeau de la RDC.' },
   { src: `${media}-labo-equipe.jpg`, alt: 'Image d’illustration générée : le laboratoire rénové d’une école secondaire, paillasses équipées de microscopes, de tubes à essai et de verrerie.' },
   { src: `${media}-eleves.jpg`, alt: 'Image d’illustration générée : des élèves en blouse blanche et uniforme bleu et blanc travaillent aux microscopes avec leur enseignante.' },
 ];
@@ -60,52 +52,56 @@ const Title = ({ title, accent }: { title: string; accent?: string }) => accent 
   ? <>{title.slice(0, -accent.length)}<em>{accent}</em></>
   : <>{title}</>;
 
-export default function SchoolFilm() {
-  const track = useRef<HTMLElement>(null);
+const filmLabel = 'En RDC : l’arrivée du matériel à l’école, l’installation et l’utilisation';
+const heroScene = () => sceneMark(at(useFilm.getState().progress));
+
+export function StaticSchoolFilm() {
+  return (
+    <section id="ecole" className="school-film-static" aria-labelledby="school-film-title">
+      <div className="container">
+        <p className="eyebrow" id="school-film-title">En RDC · De l’arrivée à la première expérience</p>
+        {chapters.map((chapter, i) => <article key={chapter.kicker} className="school-film-chapter">
+          <img src={stills[i].src} alt={stills[i].alt} width="1920" height="1072" loading="lazy" />
+          <div>
+            <p className="film-kicker">{chapter.kicker}</p>
+            <h2><Title title={chapter.title} accent={chapter.accent} /></h2>
+            <p className="film-text">{chapter.text}</p>
+          </div>
+        </article>)}
+      </div>
+    </section>
+  );
+}
+
+export default function SchoolFilm({ narrow }: { narrow: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
-  // Décidé au chargement, comme pour le film d'ouverture : un écran qui passe sous 500 px de haut ne change pas de version.
-  const [shortScreen] = useState(() => matchMedia('(max-height: 500px) and (max-width: 950px)').matches);
-  const live = !reduced && !shortScreen;
-  // `small` : une version 900p, plus légère, sert sous 1000 px de large.
-  const narrow = useMediaQuery('(max-width: 999px)');
-  // Le suivi de l'installation, lui, est décidé au chargement : il change la longueur du film.
-  const [follow] = useState(() => matchMedia('(max-width: 999px)').matches);
-  const slow = follow ? slowInstallation : 1;
-  const length = screens + (installation[1] - installation[0]) * (slow - 1);
   const [near, setNear] = useState(false);
 
   useEffect(() => {
-    const element = track.current;
-    if (!live || !element) return;
-    // Les médias se chargent à un écran de distance, une fois le film d'ouverture loin derrière.
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setNear(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: '100% 0px' });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [live]);
+    if (near) return;
+    const prepare = () => {
+      if (heroScene() >= crossingMap.depart - .4) setNear(true);
+    };
+    prepare();
+    return useFilm.subscribe(prepare);
+  }, [near]);
 
   useEffect(() => {
-    const element = track.current, scene = stage.current;
-    if (!live || !near || !element || !scene) return;
+    const scene = stage.current;
+    if (!near || !scene) return;
     const layers = [...scene.querySelectorAll<HTMLElement>('.school-film-shot')];
     const videos = layers.map((layer) => layer.querySelector('video'));
     const targets = shots.map(() => 0);
-    let frame = 0;
     // Les vidéos suivent le défilement image par image, dans les deux sens.
     const seek = () => videos.forEach((video, i) => {
-      if (video && video.readyState > 0 && !video.seeking && Math.abs(video.currentTime - targets[i]) > .03) video.currentTime = targets[i];
+      if (video && video.readyState > 0 && Number.isFinite(video.duration) && !video.seeking &&
+          Math.abs(video.currentTime - targets[i]) > .03) video.currentTime = targets[i];
     });
     const paint = () => {
-      frame = 0;
-      const rect = element.getBoundingClientRect();
-      const p = clamp(-rect.top / Math.max(1, element.offsetHeight - scene.offsetHeight));
-      const x = filmAt(p * length, slow);
-      scene.style.setProperty('--school-film-progress', String(p));
+      const heroPosition = heroScene();
+      const x = schoolTime(heroPosition - schoolStart, schoolPace());
+      scene.style.opacity = heroPosition >= crossingMap.fadeStart ? '1' : '0';
+      scene.setAttribute('aria-hidden', String(heroPosition < crossingMap.end));
       shots.forEach((shot, i) => {
         const layer = layers[i];
         if (!layer) return;
@@ -117,9 +113,14 @@ export default function SchoolFilm() {
         layer.style.opacity = String(entered);
         const video = videos[i];
         if (!video) return;
+        if (video.preload === 'none' && x >= shot.from - .68) {
+          video.preload = 'auto';
+          video.load();
+        }
         const played = clamp((x - shot.play[0]) / (shot.play[1] - shot.play[0]));
         targets[i] = Math.max(0, (video.duration || 8) - .05) * played;
-        if (shot.pan && follow) video.style.objectPosition = `${along(shot.pan, played).toFixed(2)}% 50%`;
+        if (shot.pan) video.style.objectPosition = narrow
+          ? `${along(shot.pan, played).toFixed(2)}% 50%` : shot.position;
       });
       seek();
       // Textes et voiles : chapitres, puis sous-titres, chacun avec son voile du côté du texte.
@@ -139,67 +140,45 @@ export default function SchoolFilm() {
       show(scene.querySelectorAll<HTMLElement>('.film-card'), chapters, 0);
       show(scene.querySelectorAll<HTMLElement>('.film-caption'), captions, chapters.length);
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
     paint();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    const unsubscribe = useFilm.subscribe(paint);
     videos.forEach((video) => {
       video?.addEventListener('seeked', seek);
-      video?.addEventListener('loadedmetadata', schedule);
+      video?.addEventListener('loadedmetadata', paint);
     });
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      unsubscribe();
       videos.forEach((video) => {
         video?.removeEventListener('seeked', seek);
-        video?.removeEventListener('loadedmetadata', schedule);
+        video?.removeEventListener('loadedmetadata', paint);
       });
     };
-  }, [live, near, follow, slow, length]);
-
-  if (!live) return (
-    <section id="ecole" className="school-film-static" aria-labelledby="school-film-title">
-      <div className="container">
-        <p className="eyebrow" id="school-film-title">En RDC · De l’arrivée à la première expérience</p>
-        {chapters.map((chapter, i) => <article key={chapter.kicker} className="school-film-chapter">
-          <img src={stills[i].src} alt={stills[i].alt} width="1920" height="1072" loading="lazy" />
-          <div>
-            <p className="film-kicker">{chapter.kicker}</p>
-            <h2><Title title={chapter.title} accent={chapter.accent} /></h2>
-            <p className="film-text">{chapter.text}</p>
-          </div>
-        </article>)}
-      </div>
-    </section>
-  );
+  }, [near, narrow]);
 
   return (
-    <section id="ecole" ref={track} className="school-film" style={{ height: `${(length + 1) * 100}svh` }} aria-label="En RDC : l’arrivée du matériel à l’école, l’installation et l’utilisation">
-      <div ref={stage} className="school-film-stage">
-        <div className="school-film-progress" aria-hidden="true" />
-        {shots.map((shot) => <div key={shot.name} className="school-film-shot" aria-hidden="true">
-          {near && <video src={shot.small && narrow ? shot.src.replace('.mp4', '-900.mp4') : shot.src} poster={shot.poster} muted playsInline preload="auto" style={{ objectPosition: shot.position }} />}
-        </div>)}
-        <div className="film-scrims" aria-hidden="true">
-          {chapters.map((chapter) => <div key={chapter.kicker} className="film-scrim is-top-left" />)}
-          {captions.map((caption) => <div key={caption.kicker} className="film-scrim is-caption" />)}
-        </div>
-        <div className="film-cards">
-          {chapters.map((chapter) => <div key={chapter.kicker} className={`film-card is-top-left is-light${chapter.title.length > 40 ? ' is-long' : ''}`} aria-hidden="true">
-            <p className="film-kicker">{chapter.kicker}</p>
-            <h2><Title title={chapter.title} accent={chapter.accent} /></h2>
-            <p className="film-text">{chapter.text}</p>
-          </div>)}
-        </div>
-        <div className="film-captions">
-          {captions.map((caption) => <div key={caption.kicker} className="film-caption" aria-hidden="true">
-            <p className="film-kicker">{caption.kicker}</p>
-            <h3>{caption.title}</h3>
-            <p className="film-text">{caption.text}</p>
-          </div>)}
-        </div>
+    <div ref={stage} className="school-film-stage" role="region" aria-label={filmLabel} aria-hidden="true">
+      {shots.map((shot) => <div key={shot.name} className="school-film-shot" aria-hidden="true">
+        {near && <video src={shot.small && narrow ? shot.src.replace('.mp4', '-900.mp4') : shot.src} poster={shot.poster}
+          muted playsInline preload={shot.name === 'portes' ? 'auto' : 'none'} style={{ objectPosition: shot.position }} />}
+      </div>)}
+      <div className="film-scrims" aria-hidden="true">
+        {chapters.map((chapter) => <div key={chapter.kicker} className="film-scrim is-top-left" />)}
+        {captions.map((caption) => <div key={caption.kicker} className="film-scrim is-caption" />)}
       </div>
-    </section>
+      <div className="film-cards">
+        {chapters.map((chapter) => <div key={chapter.kicker} className={`film-card is-top-left is-light${chapter.title.length > 40 ? ' is-long' : ''}`} aria-hidden="true">
+          <p className="film-kicker">{chapter.kicker}</p>
+          <h2><Title title={chapter.title} accent={chapter.accent} /></h2>
+          <p className="film-text">{chapter.text}</p>
+        </div>)}
+      </div>
+      <div className="film-captions">
+        {captions.map((caption) => <div key={caption.kicker} className="film-caption" aria-hidden="true">
+          <p className="film-kicker">{caption.kicker}</p>
+          <h3>{caption.title}</h3>
+          <p className="film-text">{caption.text}</p>
+        </div>)}
+      </div>
+    </div>
   );
 }

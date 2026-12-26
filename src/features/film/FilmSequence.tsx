@@ -1,14 +1,12 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { PropsWithChildren } from 'react';
-import { ArrowDown, ArrowUpRight, ChevronUp, MoveDown } from 'lucide-react';
-import { useQuery } from '@tanstack/react-query';
-import { getProvinceShapes } from '../../services/provinces.api';
+import { ArrowUpRight, ChevronUp, MoveDown } from 'lucide-react';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { scrollImmediately } from '../../lib/lenis';
-import { approach } from '../../data/presentation';
-import { at, backdrop, captionRange, captions, captionsEnd, cards, chapterAt, chapters, clamp, collect, exitCovers, exitShot, filmScreens, hero, lab, labFrame, milestones, mix, openingMask, prelude, progressAt, sceneShown, seg, setExitPace, steps, stripWidth, deckLane, travelAt, travelShots, stepStarts } from './filmTimeline';
+import { arrivalReveal, at, backdrop, captionRange, captions, cards, chapterAt, clamp, cratesShot, crossingMap, deckLane, dispatchShot, exitShot, filmChapters, filmMark, filmScreens, hero, laboratoryShots, loadingCut, milestones, mix, packingShot, prelude, progressAt, roadChapter, roadShot, sceneMark, sceneShown, schoolChapters, schoolPace, schoolReveal, schoolScroll, schoolStart, seg, setExitPace, steps, stepStarts, stripWidth } from './filmTimeline';
 import { useFilm, useFilmScroll } from './useFilm';
-import { MotifField } from '../../components/motifs/LabMotifs';
+import CrossingMap from './CrossingMap';
+import SchoolFilm, { StaticSchoolFilm } from './SchoolFilm';
 import './film.css';
 
 const FilmCanvas = lazy(() => import('./FilmCanvas'));
@@ -24,110 +22,104 @@ class CanvasBoundary extends Component<PropsWithChildren<{ onFailure: () => void
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-// Laboratoire : photo d'ouverture, même photo paillasse vidée (`-vide`) et salle avec ses caisses (`-caisses`, lecture simple).
-const media = { lab: '/media/parcours/labo', port: '/media/parcours/port-grues', deck: '/media/parcours/navire-pont', sea: '/media/parcours/navire-mer' };
-// Tracé schématique depuis le nord, jusqu'à l'embouchure : ni port, ni durée, ni itinéraire réel.
-const route = 'M-150 -120C-195 85-100 310 100 380';
+const media = { hero: '/media/parcours/hero-v2', deck: '/media/parcours/navire-pont', sea: '/media/parcours/navire-mer' };
+const heroMediaVersion = '?v=20261216';
+const packingMediaVersion = '?v=20261217';
 const ghosts = [
   { word: 'Acheminer', from: 4, to: 5.62, tone: 'dark' },
 ] as const;
 
-// Message d'accueil : qui est LabCongo, ce qu'elle fait, et les deux actions principales.
+// Message d'accueil : qui est LabCongo, ce qu'elle fait, et comment la soutenir.
 function HeroCopy() {
   return <>
-    <p className="film-kicker">Initiative éducative basée à Kinshasa</p>
+    <p className="film-kicker">Initiative éducative basée en RDC</p>
     <h1 className="film-brand-title">LabCongo</h1>
-    <p className="film-brand-promise">Le savoir mérite <em>un autre horizon.</em></p>
-    <p className="film-hero-text">{approach.title}.</p>
+    <p className="film-brand-promise">La science s’apprend <em>en la pratiquant.</em></p>
+    <p className="film-hero-text">LabCongo équipe des laboratoires dans les écoles de RDC, forme les enseignants et suit l’usage du matériel dans la durée.</p>
     <div className="film-hero-actions">
-      <a href="#decouvrir" className="film-hero-primary">Découvrir le projet <ArrowDown size={18} aria-hidden="true" /></a>
-      <a href="#agir" className="film-hero-secondary">Soutenir LabCongo <ArrowUpRight size={18} aria-hidden="true" /></a>
+      <a href="#agir" className="film-hero-secondary"><span>Soutenir LabCongo</span><ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
   </>;
 }
 
-// Même hiérarchie que le hero : texte courant, puis une expression mise en couleur.
-function ChapterTitle({ card }: { card: (typeof cards)[number] }) {
-  return <h2>{card.title.slice(0, -card.accent.length)}<em>{card.accent}</em></h2>;
-}
-
-// Provinces dessinées une seule fois dans un canevas : pendant que la carte s'agrandit, le navigateur met l'image
-// à l'échelle au lieu de redessiner les tracés à chaque image. Même calage que le SVG de la route (720 × 650, centré).
-function ProvinceLayer({ shapes }: { shapes?: { code: string; path: string }[] }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const element = canvas.current;
-    if (!element || !shapes) return;
-    const draw = () => {
-      const width = element.clientWidth, height = element.clientHeight;
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
-      element.width = Math.round(width * ratio);
-      element.height = Math.round(height * ratio);
-      const context = element.getContext('2d');
-      if (!context) return;
-      const scale = Math.min(width / 720, height / 650);
-      context.setTransform(ratio * scale, 0, 0, ratio * scale, ratio * (width - 720 * scale) / 2, ratio * (height - 650 * scale) / 2);
-      context.fillStyle = '#ffffff14';
-      context.strokeStyle = '#ffffffb3';
-      context.lineWidth = 1.2;
-      context.lineJoin = 'round';
-      for (const shape of shapes) {
-        const path = new Path2D(shape.path);
-        context.fill(path);
-        context.stroke(path);
-      }
-    };
-    const observer = new ResizeObserver(draw);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [shapes]);
-  return <canvas ref={canvas} className="film-provinces" />;
+function ChapterCopy({ card }: { card: (typeof cards)[number] }) {
+  return <>
+    <p className="film-kicker">{card.kicker}</p>
+    <h2>{card.title.slice(0, -card.accent.length)}<em>{card.accent}</em></h2>
+    {card.text && <p className="film-text">{card.text}</p>}
+    {card.id === 'arrivee' && <>
+      <p className="film-origin-route">
+        <span><span aria-hidden="true">🇪🇺</span> Collecté en Europe</span>
+        <ArrowUpRight size={20} aria-hidden="true" />
+        <span><span aria-hidden="true">🇨🇩</span> Destination RDC</span>
+      </p>
+      <a href="#decouvrir" className="film-link">Découvrir le projet <ArrowUpRight size={18} aria-hidden="true" /></a>
+    </>}
+  </>;
 }
 
 function StaticFilm({ onAnimate }: { onAnimate?: () => void }) {
   const images: Record<string, [string, string]> = {
-    collecte: [`${media.lab}-caisses`, 'une salle de laboratoire scolaire, avec trois caisses ouvertes dans l’allée.'],
-    route: [media.port, 'un navire à quai sous les grues d’un port à conteneurs, vu du ciel.'],
-    navire: [media.deck, 'le pont d’un porte-conteneurs vu du ciel.'],
-    ocean: [media.sea, 'un porte-conteneurs en pleine mer.'],
+    collecte: [`${media.hero}/conditionnement.jpg${packingMediaVersion}`, 'l’équipe prépare la mise en caisse d’un microscope dans un laboratoire scolaire.'],
+    conteneur: [`${media.hero}/quai.jpg${heroMediaVersion}`, 'des caisses et une équipe qui prépare leur départ près du quai.'],
+    route: [`${media.hero}/route.jpg${heroMediaVersion}`, 'un camion transportant un conteneur marqué Europe vers RDC.'],
+    navire: [`${media.deck}.jpg${heroMediaVersion}`, 'le pont d’un porte-conteneurs vu du ciel.'],
   };
+  const arrival = cards[cards.length - 1];
   return <section className="film-simple" aria-label="Le voyage du matériel scientifique, de l’Europe à la RDC">
     <header className="film-simple-hero">
-      <img className="film-simple-hero-image" src={`${media.lab}.jpg`} alt="Image d’illustration générée : une salle de laboratoire scolaire lumineuse, dont les paillasses portent microscopes et verrerie." width={lab.width} height={lab.height} fetchPriority="high" />
-      <div className="film-hero-motif" aria-hidden="true"><div className="motif-texture is-hero" /></div>
-      <div className="film-simple-hero-copy"><MotifField set="hero" drift={false} /><HeroCopy /></div>
+      <img className="film-simple-hero-image" src={`${media.hero}/laboratoire.jpg${heroMediaVersion}`} alt="Un laboratoire scolaire avec des microscopes, des tabourets verts et un drapeau européen." width={1920} height={1080} fetchPriority="high" />
+      <div className="film-simple-hero-copy"><HeroCopy /></div>
       <p className="film-simple-hero-credit">Image d’illustration générée</p>
     </header>
     <div className="film-simple-tools">
       <p>Le voyage du matériel · Europe → RDC</p>
       {onAnimate && <button type="button" onClick={onAnimate}>Activer la scène au défilement</button>}
     </div>
-    {cards.map((card, i) => <article key={card.id} className="film-simple-chapter">
-      {images[card.id] ? <img src={`${images[card.id][0]}.jpg`} alt={`Image d’illustration : ${images[card.id][1]}`} loading={i === 0 ? 'eager' : 'lazy'} width="1600" height="900" /> : <div aria-hidden="true" />}
-      <div><p className="film-kicker">{card.kicker}</p><ChapterTitle card={card} />{card.text && <p className="film-text">{card.text}</p>}</div>
-    </article>)}
+    {cards.slice(0, -1).map((card, i) => {
+      const picture = images[card.id];
+      return <article key={card.id} className="film-simple-chapter">
+        {card.id === 'ocean' ? <CrossingMap still /> : picture && (
+          <img src={picture[0]} alt={`Image d’illustration : ${picture[1]}`} loading={i === 0 ? 'eager' : 'lazy'} width="1600" height="900" />
+        )}
+        <div>
+          <ChapterCopy card={card} />
+          {card.id === 'ocean' && <div className="film-simple-arrival"><ChapterCopy card={arrival} /></div>}
+        </div>
+      </article>;
+    })}
   </section>;
+}
+
+const openingClips = [...laboratoryShots, packingShot, cratesShot, exitShot, dispatchShot];
+const filmClips = [...openingClips, roadShot];
+type VideoTarget = { progress: number } | { seconds: number };
+
+function HeroClip({ name }: { name: (typeof filmClips)[number]['name'] }) {
+  const source = `${media.hero}/${name}`;
+  const version = name === packingShot.name ? packingMediaVersion : heroMediaVersion;
+  return <video className="film-clip" data-film-clip={name} src={`${source}.mp4${version}`} poster={`${source}.jpg${version}`}
+    muted playsInline preload={name === 'laboratoire' ? 'auto' : 'none'} />;
 }
 
 export default function FilmSequence() {
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const labPhoto = useRef<HTMLDivElement>(null);
+  const arrivalCopy = useRef<HTMLDivElement>(null);
   const deck = useRef<HTMLVideoElement>(null);
-  const cameras = useRef<(HTMLVideoElement | null)[]>([]);
   const sea = useRef<HTMLVideoElement>(null);
-  const exitVideo = useRef<HTMLVideoElement>(null);
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   // Le mode se décide au chargement, puis seul le bouton le change : un écran qui passait sous 500 px de haut en cours de
   // route (rotation, barres ou outils du navigateur) remplaçait le film par la lecture simple et la page sautait
   // (« cassure » en fin de parcours sur téléphone, remarque de l'utilisateur du 21 octobre 2026). Un écran trop bas au
   // chargement ouvre la lecture simple, d'où le bouton reste disponible.
   const [shortScreen] = useState(() => matchMedia('(max-height: 500px) and (max-width: 950px)').matches);
-  // Les vidéos existent en 1080p pour les grands écrans et en 900p, plus légères, pour les téléphones.
+  // Les plans du navire ont une version plus légère pour les petits écrans.
   const narrow = useMediaQuery('(max-width: 999px)');
   const videoSize = narrow ? '-900' : '';
   // Rythme de la sortie filmée : plus lent au doigt, sur un petit écran (voir `exitPaces`).
   setExitPace(narrow ? 'narrow' : 'wide');
+  const chapters = filmChapters();
   const [supported] = useState(() => {
     try {
       const context = document.createElement('canvas').getContext('webgl2');
@@ -153,6 +145,8 @@ export default function FilmSequence() {
   // croissants (`retries`), pour laisser à une coupure passagère le temps de se rétablir. La
   // lecture simple ne s'ouvre plus que par son bouton (ou d'emblée : mouvements réduits, pas de WebGL, écran trop bas).
   const onFailure = useCallback(() => {
+    setReady(false);
+    setLost(false);
     setFailures((count) => count + 1);
     setBroken(true);
   }, []);
@@ -163,11 +157,9 @@ export default function FilmSequence() {
     }, retries[failures - 1]);
     return () => window.clearTimeout(retry);
   }, [broken, failures]);
-  // Les vidéos du navire et la carte attendent la scène 3D, sauf si elle a échoué.
-  const mediaReady = ready || failures > 0;
   const possible = supported && !reduced;
   const live = possible && !simple;
-  const active = useFilm((state) => chapterAt(at(state.progress)));
+  const active = useFilm((state) => chapterAt(sceneMark(at(state.progress)), chapters));
   useFilmScroll(track, live);
 
   // Quand la hauteur de l'écran change en cours de lecture (rotation, fenêtre, outils du navigateur), le film change de
@@ -193,7 +185,7 @@ export default function FilmSequence() {
     };
   }, [live]);
 
-  // Modèles, vidéos et carte ne se téléchargent qu'à l'approche de la séquence.
+  // Les modèles et vidéos ne se téléchargent qu'à l'approche de la séquence.
   useEffect(() => {
     const element = track.current;
     if (!live || !element) return;
@@ -207,207 +199,184 @@ export default function FilmSequence() {
     return () => observer.disconnect();
   }, [live]);
 
-  const { data: provinces } = useQuery({
-    queryKey: ['province-shapes'],
-    queryFn: ({ signal }) => getProvinceShapes(signal),
-    enabled: mediaReady,
-    staleTime: Infinity,
-    retry: 1,
-  });
-
   useEffect(() => {
     if (!live || !near || !stage.current) return;
     const element = stage.current;
-    const videos = [deck.current, sea.current, exitVideo.current];
-    const targets = [0, 0, 0];
-    // Traversée filmée : le défilement fait avancer la caméra dans la salle, plan après plan (voir `travelShots`).
-    const shots = cameras.current.filter((video): video is HTMLVideoElement => Boolean(video));
-    const travel = { index: 0, target: 0 };
-    // Le plan de sortie est prêt dès sa première image chargée, et le reste : à chaque saut, Safari repasse la vidéo aux
-    // seules métadonnées (`readyState` 1) le temps de décoder l'image visée, ce qui ne doit pas la faire disparaître.
-    let exitReady = false;
-    const scrub = () => {
-      const shot = shots[travel.index];
-      if (shot && shot.readyState > 0 && !shot.seeking && Math.abs(shot.currentTime - travel.target) > .03) shot.currentTime = travel.target;
-    };
-    // Les vidéos suivent le défilement image par image, dans les deux sens.
-    const seek = () => videos.forEach((video, i) => {
-      if (video && video.readyState > 0 && !video.seeking && Math.abs(video.currentTime - targets[i]) > .03) video.currentTime = targets[i];
+    const clips = filmClips.flatMap((shot) => {
+      const video = element.querySelector<HTMLVideoElement>(`[data-film-clip="${shot.name}"]`);
+      return video ? [{ ...shot, video }] : [];
     });
+    const deckVideo = deck.current;
+    const seaVideo = sea.current;
+    const videos = [...clips.map(({ video }) => video), deckVideo, seaVideo];
+    const targets = new Map<HTMLVideoElement, VideoTarget>();
+    const canvas = element.querySelector('.film-canvas');
+    const canShowCanvas = ready && !lost && !broken;
+    const seek = (video: HTMLVideoElement, target: VideoTarget) => {
+      if (video.readyState === 0 || video.seeking || video.error || !Number.isFinite(video.duration)) return;
+      const end = Math.max(0, video.duration - .04);
+      const time = 'progress' in target ? target.progress * end : clamp(target.seconds, 0, end);
+      if (Math.abs(video.currentTime - time) > .03) video.currentTime = time;
+    };
+    const follow = (event: Event) => {
+      const video = event.currentTarget as HTMLVideoElement;
+      const target = targets.get(video);
+      if (target !== undefined) seek(video, target);
+    };
+    const scrub = (video: HTMLVideoElement, target: VideoTarget) => {
+      targets.set(video, target);
+      if (video.preload === 'none') {
+        video.preload = 'auto';
+        video.load();
+      }
+      seek(video, target);
+    };
     const paint = () => {
       const p = useFilm.getState().progress;
       const x = at(p);
-      const aspect = element.clientWidth / Math.max(1, element.clientHeight);
+      const scene = sceneMark(x);
+      const width = element.clientWidth;
+      const height = Math.max(1, element.clientHeight);
+      const aspect = width / height;
       const set = (name: string, value: number | string) => element.style.setProperty(name, String(value));
-      element.style.backgroundColor = `rgb(${backdrop(x)})`;
+      element.style.backgroundColor = `rgb(${backdrop(scene)})`;
       set('--film-progress', p);
-      // La photo du laboratoire : la paillasse se vide quand le matériel 3D prend le relais, puis la photo s'efface.
-      // Sans la scène 3D (pas encore prête, contexte perdu, échec), la photo garde son matériel au lieu de se vider.
-      set('--lab-empty', ready && !lost && !broken ? seg(x, collect.swap[0] + .04, collect.swap[1]) : 0);
-      // Sortie filmée (voir `exitShot`) : le plan, chargé pendant la collecte, remplace en fondu la photo et les caisses
-      // 3D, puis finit sur le fond clair. S'il n'est pas encore chargé, la photo s'efface comme avant.
-      const leaving = exitVideo.current;
-      if (leaving && x > 0 && leaving.preload !== 'auto') {
-        leaving.preload = 'auto';
-        leaving.load();
-      }
-      if (leaving && leaving.readyState >= 2) exitReady = true;
-      useFilm.getState().setExitReady(exitReady);
-      const arrive = exitReady ? seg(x, exitShot.from, exitShot.from + exitShot.dissolve) : 0;
-      const cover = arrive * (1 - seg(x, exitShot.to - .06, exitShot.to + .06));
-      // La marche commence pendant le fondu ; le cadrage suit la porte ouverte, puis le conteneur (sur un écran en hauteur).
-      const start = exitShot.from + exitShot.dissolve * .4;
-      const walking = clamp((x - start) / (exitShot.to - start));
-      set('--exit-opacity', arrive);
-      set('--exit-x', `${mix(61, 42, seg(walking, 0, exitShot.walk)).toFixed(1)}%`);
-      set('--opening-opacity', exitReady ? 1 - seg(x, exitShot.to - .05, exitShot.to) : 1 - seg(x, ...collect.fade));
-      // Le masque assombrit le côté du texte ; sur téléphone, le dégradé du bas servait au message d'accueil et s'allège
-      // ensuite. Il s'efface pendant la sortie, qui finit sur la lumière.
-      set('--opening-mask', openingMask(x, aspect) * (exitReady ? 1 - seg(x, exitShot.from + .02, exitShot.to - .12) : 1));
-      if (shots.length) {
-        const { index, progress } = travelAt(x);
-        travel.index = index;
-        shots.forEach((shot, i) => shot.classList.toggle('is-current', x < 0 && i === index));
-        const shot = shots[index];
-        // Le plan suivant se charge pendant que celui-ci défile. Pendant le fondu d'un plan à l'autre, même après un
-        // défilement rapide, le plan quitté montre sa dernière image et le suivant sa première : la photo, des deux côtés.
-        const before = shots[index - 1], after = shots[index + 1];
-        if (after) {
-          after.preload = 'auto';
-          if (after.readyState > 0 && !after.seeking && after.currentTime > .03) after.currentTime = 0;
+      const canvasInView = sceneShown(x);
+      const yardVisible = canShowCanvas && x >= loadingCut;
+      set('--opening-opacity', yardVisible ? 0 : 1);
+      element.toggleAttribute('data-light-scene', yardVisible && scene < roadChapter);
+
+      // Les vidéos suivent le défilement dans les deux sens et se chargent avant leur entrée à l'écran.
+      let packingFocus = 0;
+      for (const clip of clips) {
+        if (canShowCanvas && (clip.name === dispatchShot.name || clip.name === roadShot.name)) {
+          clip.video.style.opacity = '0';
+          continue;
         }
-        if (before && before.readyState > 0 && !before.seeking && Math.abs(before.currentTime - (before.duration - .05)) > .03) before.currentTime = before.duration - .05;
-        travel.target = Math.max(0, (shot.duration || 8) - .05) * progress;
-        scrub();
+        clip.video.style.opacity = String(clip.dissolve ? seg(x, clip.from, clip.from + clip.dissolve) : 1);
+        if (x >= clip.from - .48 && x <= clip.to + .2) {
+          const progress = clamp((x - clip.from) / (clip.to - clip.from));
+          if (clip.name === packingShot.name && aspect <= 1) {
+            const placementEnd = .4;
+            const closingStart = .69;
+            const towardTechnician = seg(progress, .28, .43);
+            const towardCrate = seg(progress, closingStart, .86);
+            packingFocus = towardTechnician * (1 - towardCrate);
+            const focus = mix(44, 82, packingFocus);
+            clip.video.style.setProperty('--packing-focus', `${focus.toFixed(2)}%`);
+
+            // Laisse le temps de voir la technicienne ranger les accessoires avant le retour sur la caisse.
+            const accessories = clamp((progress - placementEnd) / (closingStart - placementEnd));
+            const closing = clamp((progress - closingStart) / (1 - closingStart));
+            const videoProgress = Math.min(progress, placementEnd) + .18 * accessories + .42 * closing;
+            scrub(clip.video, { progress: videoProgress });
+            continue;
+          }
+          const exitTime = clamp((x - exitShot.from) / (loadingCut - exitShot.from)) * exitShot.yardCutSeconds;
+          scrub(clip.video, clip.name === exitShot.name ? { seconds: exitTime } : { progress });
+        }
       }
-      // Le fond s'assombrit derrière chaque texte, au rythme de son apparition (0 : message d'accueil, puis les chapitres,
-      // puis la bande des étapes de la route, en bas).
-      const scrims = element.querySelectorAll<HTMLElement>('.film-scrim');
-      const darken = (i: number, value: number) => {
-        const scrim = scrims[i];
-        if (!scrim) return;
-        scrim.style.opacity = String(value);
-        scrim.style.visibility = value > 0 ? 'visible' : 'hidden';
-      };
+      set('--packing-caption-offset', `${(height * .4 * packingFocus).toFixed(1)}px`);
       const intro = element.querySelector<HTMLElement>('.film-hero');
       if (intro) {
         const shown = clamp((hero.to - x) / .2);
-        intro.style.opacity = String(shown);
-        darken(0, shown);
+        set('--intro-opacity', shown);
         intro.style.transform = `translateY(${(shown - 1) * 16}px)`;
-        // Les motifs autour du message glissent à des vitesses différentes pendant qu'il s'efface.
-        intro.style.setProperty('--hero-drift', String(clamp((x + prelude) / (hero.to + prelude))));
         intro.inert = shown < .05;
       }
       element.toggleAttribute('data-intro', x < hero.cue);
-      // Cadrage de la photo, partagé avec la caméra 3D (`labFrame`).
-      if (labPhoto.current) {
-        const frame = labFrame(element.clientWidth, element.clientHeight, x);
-        Object.assign(labPhoto.current.style, { width: `${frame.w}px`, height: `${frame.h}px`, left: `${frame.left}px`, top: `${frame.top}px` });
-      }
-      set('--canvas-opacity', seg(x, collect.swap[0], collect.swap[0] + .08) * (1 - seg(x, 6.52, 6.87)) * (1 - cover));
-      element.querySelector('.film-canvas')?.toggleAttribute('data-off', !sceneShown(x) || (exitReady && exitCovers(x)));
+      set('--canvas-opacity', yardVisible ? 1 - seg(scene, 6.52, 6.87) : 0);
+      set('--loading-visibility', canvasInView && x >= loadingCut ? 'visible' : 'hidden');
+      canvas?.toggleAttribute('data-off', !canShowCanvas || !canvasInView);
       element.querySelectorAll<HTMLElement>('.film-ghost').forEach((ghost, i) => {
         const { from, to } = ghosts[i];
-        ghost.style.opacity = String(seg(x, from, from + .4) * (1 - seg(x, to - .4, to)));
-        ghost.style.transform = `translateX(${mix(10, -40, seg(x, from, to))}%)`;
+        ghost.style.opacity = String(seg(scene, from, from + .4) * (1 - seg(scene, to - .4, to)));
+        ghost.style.transform = `translateX(${mix(10, -40, seg(scene, from, to))}%)`;
       });
       // Les étapes de la collecte avancent avec le matériel, jusqu'à la fermeture des caisses.
-      set('--steps-opacity', seg(x, .6, .85) * (1 - seg(x, 2.2, 2.45)));
-      element.querySelectorAll<HTMLElement>('.film-steps li').forEach((item, i) => item.classList.toggle('is-active', x >= stepStarts[i]));
-      // Sous-titres de la mise en caisses, l'un après l'autre, au-dessus du matériel en vol ; leur voile ne couvre que le
-      // haut de l'écran, pour que le matériel reste dégagé.
-      element.querySelectorAll<HTMLElement>('.film-caption').forEach((caption, i) => {
+      set('--steps-opacity', seg(scene, .6, .85) * (1 - seg(scene, 2.2, 2.45)));
+      element.querySelectorAll<HTMLElement>('.film-steps li').forEach((item, i) => item.classList.toggle('is-active', scene >= stepStarts[i]));
+      // Les sous-titres occupent le haut de l'écran et laissent le matériel visible.
+      element.querySelectorAll<HTMLElement>(':scope > .film-captions .film-caption').forEach((caption, i) => {
         const [from, to] = captionRange(captions[i].step);
-        const visible = clamp(Math.min((x - from) / .1, (to - x) / .1));
+        const visible = clamp(Math.min((scene - from) / .1, (to - scene) / .1));
         caption.style.opacity = String(visible);
         caption.style.transform = `translateY(${(1 - visible) * 12}px)`;
         caption.setAttribute('aria-hidden', String(visible < .05));
       });
-      darken(cards.length + 2, seg(x, stepStarts[1] - .05, stepStarts[1] + .1) * (1 - seg(x, captionsEnd() - .1, captionsEnd() + .02)));
-      set('--band-shift', `${mix(0, -55, seg(x, 4.45, 5.4))}%`);
-      const band = seg(x, 4.25, 4.81) * (1 - seg(x, 5.29, 5.51));
+      set('--band-shift', `${mix(0, -55, seg(scene, roadChapter, 5.72))}%`);
+      const band = seg(scene, roadChapter, 5.45) * (1 - seg(scene, 5.58, 5.85));
       set('--band-opacity', band);
-      darken(cards.length + 1, band);
       // Vue du ciel, la route s'ouvre sur le pont du navire : d'abord dans son couloir, puis plein écran.
-      const open = seg(x, 6.42, 6.77), half = stripWidth(aspect) * 50;
-      set('--reveal-clip', `inset(${mix(100, 0, seg(x, 6.17, 6.42))}% ${mix(100 - deckLane * 100 - half, 0, open)}% 0 ${mix(deckLane * 100 - half, 0, open)}%)`);
+      const open = seg(scene, 6.42, 6.77), half = stripWidth(aspect) * 50;
+      set('--reveal-clip', `inset(${mix(100, 0, seg(scene, 6.17, 6.42))}% ${mix(100 - deckLane * 100 - half, 0, open)}% 0 ${mix(deckLane * 100 - half, 0, open)}%)`);
       // Le fondu vers la mer attend que la proue soit entrée dans l'image.
       // Du port à la mer, deux plans d'angles et de navires différents. Superposés en fondu, ils faisaient cassure ; un passage
       // par le bleu nuit laissait le texte seul à l'écran, sans vidéo (remarques de l'utilisateur, 22 octobre 2026). La mer
       // s'ouvre donc depuis une fente verticale au centre, comme la route s'ouvre sur le navire, pendant que la caméra
       // avance encore sur le port : il y a toujours une image, sans surimpression.
-      const sea = seg(x, 7.2, 7.62);
-      set('--deck-scale', mix(1, 1.06, seg(x, 7.05, 7.62)));
-      set('--sea-opacity', x > 7.2 ? 1 : 0);
+      const sea = seg(scene, 7.2, 7.62);
+      set('--deck-scale', mix(1, 1.06, seg(scene, 7.05, 7.62)));
+      set('--sea-opacity', scene > 7.2 && scene < crossingMap.visible ? 1 : 0);
       set('--sea-clip', `inset(0 ${mix(50, 0, sea).toFixed(2)}% 0 ${mix(50, 0, sea).toFixed(2)}%)`);
-      set('--sea-scale', mix(1.08, 1, seg(x, 7.07, 8.87)));
-      set('--shade-opacity', seg(x, 7.27, 7.87) * .3 + seg(x, 8.57, 9.17) * .45);
-      set('--tint-opacity', seg(x, 6.42, 6.67) * .42 - seg(x, 7.27, 7.87) * .27 + seg(x, 8.57, 9.17) * .4);
-      set('--map-opacity', seg(x, 8.57, 9.07));
-      set('--map-scale', mix(.62, 1, seg(x, 8.57, 9.87)));
-      set('--route-draw', 1 - seg(x, 8.67, 9.47));
-      // Le plan du pont ne garde que sa fin (9,2 s, des grues à la proue) : 8,8 s sur 1,3 écran, soit la vitesse d'origine (13,5 s sur 2 écrans).
-      targets[0] = .35 + 8.8 * seg(x, 6.17, 7.47);
-      targets[1] = 19.5 * seg(x, 7.07, 9.17);
-      targets[2] = Math.max(0, (leaving?.duration || 8) - .05) * walking;
-      seek();
-      element.querySelectorAll<HTMLElement>('.film-card').forEach((card, i) => {
-        const { from, to } = cards[i];
-        const visible = clamp(Math.min((x - from) / .2, (to - x) / .2));
+      set('--sea-scale', mix(1.08, 1, seg(scene, 7.07, 8.87)));
+      // Le plan va des grues à la proue sur la même plage de défilement, selon la durée du fichier chargé.
+      if (deckVideo && scene >= 5.55 && scene < crossingMap.visible) scrub(deckVideo, { progress: mix(.04, 1, seg(scene, 6.17, 7.47)) });
+      if (seaVideo && scene >= 6.45 && scene < crossingMap.visible) scrub(seaVideo, { seconds: 19.5 * seg(scene, 7.07, 9.17) });
+      element.querySelectorAll<HTMLElement>(':scope > .film-cards .film-card').forEach((card, i) => {
+        const { id, from, to } = cards[i];
+        const visible = id === 'arrivee' ? arrivalReveal(scene) * (1 - schoolReveal(scene)) : clamp(Math.min((scene - from) / .2, (to - scene) / .2));
         card.style.opacity = String(visible);
         card.style.transform = `translateY(${(1 - visible) * 16}px)`;
-        darken(i + 1, visible);
         card.setAttribute('aria-hidden', String(visible < .05));
         card.inert = visible < .05;
       });
     };
+    videos.forEach((video) => {
+      video?.addEventListener('loadedmetadata', follow);
+      video?.addEventListener('seeked', follow);
+    });
     paint();
-    videos.forEach((video) => video?.addEventListener('seeked', seek));
-    videos[2]?.addEventListener('loadeddata', paint);
-    shots.forEach((shot) => shot.addEventListener('seeked', scrub));
     window.addEventListener('resize', paint);
     const unsubscribe = useFilm.subscribe(paint);
     return () => {
       unsubscribe();
       window.removeEventListener('resize', paint);
-      videos.forEach((video) => video?.removeEventListener('seeked', seek));
-      videos[2]?.removeEventListener('loadeddata', paint);
-      shots.forEach((shot) => shot.removeEventListener('seeked', scrub));
+      videos.forEach((video) => {
+        video?.removeEventListener('loadedmetadata', follow);
+        video?.removeEventListener('seeked', follow);
+      });
     };
-  }, [live, near, ready, mediaReady, lost, broken]);
+  }, [live, near, ready, lost, broken]);
 
+  const chapterDestination = (index: number) => {
+    if (index === 0) return -prelude;
+    const chapter = chapters[index];
+    if (index < cards.length) return Math.max(chapter.start, cards[index].from + .2);
+    return schoolStart + schoolScroll(schoolChapters[index - cards.length].from + .13, schoolPace());
+  };
   const seekChapter = (index: number) => {
     const element = track.current;
     const stageHeight = stage.current?.offsetHeight ?? window.innerHeight;
     if (!element) return;
     // Atteindre le texte pleinement visible, après son fondu d’entrée ; le premier chapitre ramène au message d'accueil.
-    const destination = index === 0 ? -prelude : Math.max(chapters[index].start, cards[index].from + .2);
-    scrollImmediately(window.scrollY + element.getBoundingClientRect().top + progressAt(destination) * (element.offsetHeight - stageHeight));
+    scrollImmediately(window.scrollY + element.getBoundingClientRect().top + progressAt(filmMark(chapterDestination(index))) * (element.offsetHeight - stageHeight));
     setMenu(false);
   };
   const changeMode = () => {
+    setReady(false);
+    setLost(false);
     setSimple((value) => !value);
     requestAnimationFrame(() => document.getElementById('le-voyage')?.scrollIntoView());
   };
 
-  if (!live) return <div id="le-voyage"><StaticFilm onAnimate={possible ? changeMode : undefined} /></div>;
+  if (!live) return <div id="le-voyage"><StaticFilm onAnimate={possible ? changeMode : undefined} /><StaticSchoolFilm /></div>;
   return <section id="le-voyage" ref={track} className="film" style={{ height: `${(filmScreens() + 1) * 100}svh` }} aria-label="Le voyage du matériel scientifique, de l’Europe à la RDC">
+    <span id="ecole" className="film-school-anchor" style={{ top: `${progressAt(filmMark(chapterDestination(cards.length))) * filmScreens() * 100}svh` }} aria-hidden="true" />
     <div ref={stage} className="film-stage" data-intro="">
       <div className="film-progress" aria-hidden="true" />
       <div className="film-video film-opening" aria-hidden="true">
-        {/* Photo du laboratoire, puis la même paillasse vidée, au cadrage de la caméra 3D. */}
-        <div ref={labPhoto} className="film-lab">
-          <img src={`${media.lab}.jpg`} alt="" width={lab.width} height={lab.height} fetchPriority="high" />
-          <img className="film-lab-empty" src={`${media.lab}-vide.jpg`} alt="" width={lab.width} height={lab.height} />
-          {/* Traversée filmée : la caméra recule jusqu'au cadre de la photo ; le défilement la fait avancer. */}
-          {travelShots.map((shot, i) => <video key={shot.name} ref={(video) => { cameras.current[i] = video; }} className={`film-lab-video${i === 0 ? ' is-current' : ''}`}
-            src={`${media.lab}-${shot.name}${shot.small ? videoSize : ''}.mp4`} poster={i === 0 ? `${media.lab}-${shot.name}.jpg` : undefined} muted playsInline preload={i < 2 ? 'auto' : 'none'} />)}
-        </div>
-        {/* Sortie filmée : de la porte du fond jusqu'à la cour et sa lumière ; le défilement la fait avancer. */}
-        <video ref={exitVideo} className="film-exit" src={`${media.lab}-sortie${videoSize}.mp4`} muted playsInline preload="none" />
-        {/* Texture de l'ouverture : sur tout l'écran, elle apparaît et s'efface avec la photo. */}
-        <div className="film-hero-motif"><div className="motif-texture is-hero" /></div>
+        {openingClips.map((shot) => <HeroClip key={shot.name} name={shot.name} />)}
       </div>
       {ghosts.map((ghost) => <p key={ghost.word} className={`film-ghost is-${ghost.tone}`} aria-hidden="true">{ghost.word}</p>)}
       <div className="film-canvas" aria-hidden="true" data-lost={lost || broken ? '' : undefined}>
@@ -420,40 +389,22 @@ export default function FilmSequence() {
       <ol className="film-band" aria-hidden="true">
         {milestones.map((milestone, i) => <li key={milestone}><span>0{i + 1}</span>{milestone}</li>)}
       </ol>
-      {/* Les vidéos du navire ne servent qu'à mi-parcours : elles se chargent une fois la scène prête. */}
+      <div className="film-video film-road" aria-hidden="true"><HeroClip name={roadShot.name} /></div>
+      {/* Les affiches restent visibles pendant le chargement progressif des séquences du navire. */}
       <div className="film-video film-deck" aria-hidden="true">
-        {mediaReady && <video ref={deck} src={`${media.deck}${videoSize}.mp4`} poster={`${media.deck}.jpg`} muted playsInline preload="auto" />}
+        <video ref={deck} src={`${media.deck}${videoSize}.mp4${heroMediaVersion}`} poster={`${media.deck}.jpg${heroMediaVersion}`} muted playsInline preload="none" />
       </div>
       <div className="film-video film-sea" aria-hidden="true">
-        {mediaReady && <video ref={sea} src={`${media.sea}${videoSize}.mp4`} poster={`${media.sea}.jpg`} muted playsInline preload="auto" />}
+        <video ref={sea} src={`${media.sea}${videoSize}.mp4`} poster={`${media.sea}.jpg`} muted playsInline preload="none" />
       </div>
-      <div className="film-tint" aria-hidden="true" />
-      <div className="film-shade" aria-hidden="true" />
-      <div className="film-map" aria-hidden="true">
-        <ProvinceLayer shapes={provinces} />
-        <svg viewBox="0 0 720 650">
-          <defs><marker id="film-matadi-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff200" /></marker></defs>
-          <g className="film-route-origin"><rect x="-225" y="-165" width="170" height="40" rx="10" fill="#031b4e" /><text x="-140" y="-139" textAnchor="middle" fill="#fff" fontSize="20" fontWeight="700">EUROPE</text></g>
-          <path className="film-route" d={route} pathLength={1} markerEnd="url(#film-matadi-arrow)" />
-          <g className="film-arrival-label"><circle className="film-arrival" cx="100" cy="380" r="8" /><rect x="119" y="356" width="211" height="62" rx="10" fill="#031b4e" /><text x="134" y="382" fill="#fff200" fontSize="20" fontWeight="700">PORT DE MATADI</text><text x="134" y="403" fill="#fff" fontSize="14">RDC · Arrivée du matériel</text></g>
-        </svg>
-      </div>
-      {/* Voiles derrière les textes : le message d'accueil, puis chaque chapitre, du côté de son texte. */}
-      <div className="film-scrims" aria-hidden="true">
-        <div className="film-scrim is-hero" />
-        {cards.map((card) => <div key={card.id} className={`film-scrim is-${card.place}`} />)}
-        <div className="film-scrim is-band" />
-        <div className="film-scrim is-caption" />
-      </div>
-      <div className="film-hero"><MotifField set="hero" drift={false} /><HeroCopy /><p className="film-scroll-cue" aria-hidden="true"><MoveDown size={16} />Faites défiler</p></div>
+      <SchoolFilm narrow={narrow} />
+      <CrossingMap arrivalCopy={arrivalCopy} />
+      <div className="film-hero"><HeroCopy /><p className="film-scroll-cue" aria-hidden="true"><MoveDown size={16} />Faites défiler</p></div>
       <div className="film-cards">
         {cards.map((card) => {
-          return <div key={card.id} className={`film-card is-${card.place} is-${card.tone}${card.title.length > 40 ? ' is-long' : ''}`} aria-hidden="true">
-            <p className="film-kicker">{card.kicker}</p>
-            <ChapterTitle card={card} />
-            {card.text && <p className="film-text">{card.text}</p>}
-            {card.id === 'arrivee' && <p className="film-origin-route"><span><span aria-hidden="true">🇪🇺</span> Collecté en Europe</span><ArrowUpRight size={20} aria-hidden="true" /><span><span aria-hidden="true">🇨🇩</span> Destination RDC</span></p>}
-            {card.id === 'arrivee' && <a href="#decouvrir" className="film-link">Découvrir le projet <ArrowUpRight size={18} aria-hidden="true" /></a>}
+          const isArrival = card.id === 'arrivee';
+          return <div key={card.id} ref={isArrival ? arrivalCopy : undefined} className={`film-card is-${card.place} is-${card.tone}${isArrival ? ' is-arrival' : ''}${card.title.length > 40 ? ' is-long' : ''}`} aria-hidden="true">
+            <ChapterCopy card={card} />
           </div>;
         })}
       </div>

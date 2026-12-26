@@ -2,59 +2,65 @@ export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min
 export const mix = (from: number, to: number, t: number) => from + (to - from) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 
-// Le film se mesure en écrans de défilement : le progrès 0 → 1 couvre `screens` écrans (voir `at`, après la sortie
-// filmée). Il s'ouvre sur une traversée filmée de la salle, de -`prelude` à 0 écran ; la photo du laboratoire et toute la
-// suite gardent leurs repères.
+// Le film se mesure en écrans de défilement (voir `at`). Le premier chapitre commence à 0, après le prélude.
 export const prelude = .5;
 // Avancement adouci de 0 à 1 entre deux repères, en écrans.
 export const seg = (x: number, from: number, to: number) => ease(clamp((x - from) / (to - from)));
 
-export const chapters = [
+export const departAt = 5.06;
+export const roadChapter = 5.25;
+export const crossingMap = {
+  start: 7.46, visible: 7.62, depart: 8.08, arrival: 8.78, arrivalVisible: 8.93,
+  zoomStart: 8.91, fadeStart: 9.42, end: 9.72,
+} as const;
+export const arrivalReveal = (scene: number) => seg(scene, crossingMap.arrival, crossingMap.arrivalVisible);
+export const schoolReveal = (scene: number) => seg(scene, crossingMap.fadeStart, crossingMap.end);
+
+export const schoolStart = 9.62;
+export const schoolScreens = 3.5;
+export const schoolInstallation = { play: [1.32, 2.4], narrowPace: 1.8 } as const;
+export const schoolChapters = [
+  { label: 'École', from: .1 },
+  { label: 'Installation', from: 1.38 },
+  { label: 'Leçon', from: 2.52 },
+] as const;
+// L'installation prend plus de temps sur écran étroit, en suivant le matériel d'une paillasse à l'autre.
+export function schoolTime(scrolled: number, pace: number) {
+  const [from, to] = schoolInstallation.play;
+  return scrolled - clamp(scrolled - from, 0, (to - from) * pace) * (1 - 1 / pace);
+}
+export function schoolScroll(time: number, pace: number) {
+  const [from, to] = schoolInstallation.play;
+  return time + clamp(time - from, 0, to - from) * (pace - 1);
+}
+
+const journeyChapters = [
   { label: 'Collecte', start: 0 },
   { label: 'Conteneur', start: 2.9 },
-  { label: 'Route', start: 4.55 },
+  { label: 'Route', start: roadChapter },
   { label: 'Navire', start: 6.57 },
   { label: 'Traversée', start: 7.47 },
-  { label: 'Arrivée', start: 9.07 },
+  { label: 'Arrivée', start: crossingMap.arrival },
 ] as const;
-export const chapterAt = (x: number) => chapters.reduce((current, chapter, i) => x >= chapter.start - .05 ? i : current, 0);
+export const filmChapters = () => [
+  ...journeyChapters,
+  ...schoolChapters.map(({ label, from }) => ({ label, start: schoolStart + schoolScroll(from, schoolPace()) })),
+];
+export const chapterAt = (x: number, chapters: ReturnType<typeof filmChapters>) => chapters.reduce((current, chapter, i) => {
+  const cue = i >= journeyChapters.length - 1 ? chapter.start : chapter.start - .05;
+  return x >= cue ? i : current;
+}, 0);
 
 // Message d'accueil, au-dessus du film : il s'efface à `to`, au début de la traversée filmée.
 // Jusqu'à `cue`, la barre des chapitres laisse la place à l'invitation à défiler.
 export const hero = { to: -prelude + .34, cue: -prelude + .12 } as const;
-// Traversée filmée de la salle : un plan généré à partir de la photo du laboratoire, à sens unique, que le défilement fait
-// avancer sur sa plage (`span`, en écrans). La page s'ouvre un peu à l'intérieur de la salle ; sous le message d'accueil,
-// la caméra recule doucement jusqu'au cadre exact de la photo, où la collecte commence (à 0). C'est le plan d'entrée dans
-// la salle monté à l'envers, à vitesse régulière ; sa première image sert d'affiche en attendant la vidéo.
-// `small` : une version 900p existe pour les petits écrans.
-// Retirés : les plans aller-retour (caméra, arc, orbite, hauteur, approche), qui revenaient chaque fois sur la même image
-// et donnaient l'impression de zooms répétés (16 octobre 2026) ; le gros plan sur la paillasse de gauche suivi d'un
-// recul, dont le passage faisait un zoom brusque (20 octobre 2026). La traversée tient en 0,5 écran (0,9 puis 0,6 avant) :
-// l'utilisateur trouvait trop longue l'attente du premier chapitre (remarques de l'utilisateur).
-export const travelShots = [
-  { name: 'salle', span: .5, small: true },
-] as const;
-// Plan en cours et avancement dans ce plan (0 → 1) à un repère du prélude.
-export function travelAt(x: number) {
-  let start = -prelude;
-  for (let i = 0; i < travelShots.length; i += 1) {
-    const end = start + travelShots[i].span;
-    if (x < end || i === travelShots.length - 1) return { index: i, progress: clamp((x - start) / (end - start)) };
-    start = end;
-  }
-  return { index: 0, progress: 0 };
-}
-
-// Derrière chaque texte, le fond s'assombrit (`.film-scrim`, du côté du texte) : tous les textes sont donc clairs.
 export const cards = [
-  // Le texte de la collecte apparaît pendant la fin du recul, juste avant l'arrivée sur la photo ; il s'efface avant que le
-  // matériel ne traverse sa zone (voir `collect.clear`).
   { id: 'collecte', from: -.05, to: 1.05, place: 'top-left', tone: 'light', kicker: '01 / Europe · La collecte', title: 'Tout commence en Europe.', accent: 'en Europe.', text: 'En Europe, du matériel scientifique en état de marche est repéré, vérifié, puis mis en caisses pour une seconde vie.' },
-  { id: 'conteneur', from: 2.95, to: 4.1, place: 'top-left', tone: 'light', kicker: '02 / Le chargement · Le départ', title: 'Collecter en Europe, préparer le départ.', accent: 'préparer le départ.', text: '' },
-  { id: 'route', from: 4.55, to: 5.45, place: 'top-left', tone: 'light', kicker: '03 / La route · Le transfert', title: 'Prendre la route du port.', accent: 'du port.', text: 'Le conteneur rejoint sa remorque. Un camion l’achemine jusqu’au port d’embarquement.' },
+  { id: 'conteneur', from: 2.95, to: 4.1, place: 'top-left', tone: 'light', kicker: '02 / Le chargement · Le départ', title: 'Préparer le chargement.', accent: 'le chargement.', text: 'Les caisses sont rangées dans le conteneur avant son transfert sur la remorque.' },
+  { id: 'route', from: roadChapter, to: 5.95, place: 'top-left', tone: 'light', kicker: '03 / La route · Le transfert', title: 'Prendre la route du port.', accent: 'du port.', text: 'Une fois le conteneur posé sur la remorque, le camion prend la route du port d’embarquement.' },
   { id: 'navire', from: 6.52, to: 7.25, place: 'center', tone: 'light', kicker: '04 / La traversée · Le navire', title: 'Acheminer le matériel là où il servira.', accent: 'là où il servira.', text: '' },
   { id: 'ocean', from: 7.37, to: 8.67, place: 'bottom-left', tone: 'light', kicker: '05 / Europe → Afrique → RDC', title: 'Traverser pour transmettre.', accent: 'pour transmettre.', text: 'Le conteneur embarque pour un long voyage, jusqu’à la République démocratique du Congo.' },
-  { id: 'arrivee', from: 8.87, to: 10.97, place: 'left', tone: 'light', kicker: '06 / Europe → RDC · L’arrivée', title: 'Une nouvelle étape commence.', accent: 'commence.', text: 'Préparé en Europe, le matériel arrive en RDC et rejoint les écoles.' },
+  { id: 'arrivee', from: crossingMap.arrival, to: crossingMap.end, place: 'left', tone: 'light', kicker: '06 / Europe → RDC · L’arrivée', title: 'Une nouvelle étape commence.', accent: 'commence.', text: 'Préparé en Europe, le matériel arrive en RDC et rejoint les écoles.' },
 ] as const;
 
 // Ouverture : la salle de laboratoire de la photo (image générée de 1672 × 941), avec son matériel sur la paillasse
@@ -67,19 +73,37 @@ export const labPitch = Math.atan((lab.height / 2 - lab.horizon) / labFocal);
 // Repères de la collecte, en écrans : le matériel 3D prend la place de celui de la photo (`swap`), les caisses se posent
 // dans l'allée, chaque objet s'envole dans sa caisse, les couvercles se ferment, puis la photo s'efface et la caméra
 // recule vers le conteneur (`leave`).
-// Pendant l'envol (`clear`), le texte du chapitre s'efface et le voile marine s'allège : le matériel en mouvement reste
-// dégagé et lisible ; les étapes, en bas, accompagnent la scène.
-export const collect = { swap: [.28, .42], crates: [.36, .82], clear: [.85, 1.05], close: [1.92, 2.3], fade: [2.35, 2.65], leave: [2.42, 3.05] } as const;
-// Sortie filmée (`labo-sortie.mp4`) : les caisses fermées, un fondu (`dissolve`, en écrans) mène devant les portes du
-// fond de la salle ; la caméra marche jusqu'à la porte ouverte, la franchit vers la cour où attend le conteneur, et la
-// lumière du dehors gagne l'image jusqu'à la couleur du fond clair (`light`), où la scène 3D du conteneur apparaît. Le
-// défilement fait avancer le plan de `from` à `to`, en écrans, à la place du fondu de la photo (`collect.fade`, gardé si
-// le plan n'est pas encore chargé). `walk` : part du plan où la marche s'arrête et où la lumière commence ; le cadrage
-// suit la porte, puis le conteneur. Le plan est remonté à vitesse régulière : chaque pas de défilement change l'image
-// d'autant.
-export const exitShot = { from: collect.close[1], to: 2.95, dissolve: .1, walk: .72 } as const;
-// Pendant la sortie, le plan couvre tout l'écran : la scène 3D n'a pas besoin d'être redessinée.
-export const exitCovers = (x: number) => x > exitShot.from + exitShot.dissolve + .02 && x < exitShot.to - .07;
+export const collect = { swap: [.28, .42], crates: [.36, .82], close: [1.92, 2.3], fade: [2.35, 2.65], leave: [2.42, 3.05] } as const;
+
+// Les vidéos prolongent le plan des instruments et celui des caisses.
+// Pendant chaque plan ajouté, le mouvement 3D attend au point de raccord.
+const instrumentsInsert = { at: .18, length: .52 };
+const cratesInsert = { at: collect.close[1], length: .54 };
+const inserts = [instrumentsInsert, cratesInsert];
+
+export function filmMark(scene: number) {
+  return inserts.reduce((mark, insert) => scene >= insert.at ? mark + insert.length : mark, scene);
+}
+
+export function sceneMark(film: number) {
+  let elapsed = 0;
+  for (const insert of inserts) elapsed += clamp(film - insert.at - elapsed, 0, insert.length);
+  return film - elapsed;
+}
+
+export const laboratoryShots = [
+  { name: 'laboratoire', from: -prelude, to: .16, dissolve: 0 },
+  { name: 'instruments', from: .06, to: filmMark(.24), dissolve: .1 },
+] as const;
+const cratesEnd = filmMark(cratesInsert.at);
+export const cratesShot = { name: 'caisses', from: cratesEnd - cratesInsert.length, to: cratesEnd + .1, dissolve: .12 } as const;
+export const packingShot = { name: 'conditionnement', from: laboratoryShots[1].to - .09, to: cratesShot.from + cratesShot.dissolve, dissolve: .11 } as const;
+// Couper au seuil, avant que le camion soit entièrement visible dans la vidéo.
+export const exitShot = { name: 'sortie', from: cratesEnd, to: filmMark(2.95), dissolve: .1, yardCutSeconds: 5.17 } as const;
+export const loadingCut = exitShot.to - .03;
+// Ces plans prennent le relais si les modèles 3D sont encore en cours de chargement ou indisponibles.
+export const roadShot = { name: 'route', from: filmMark(roadChapter - .08), to: filmMark(6.17), dissolve: .12 } as const;
+export const dispatchShot = { name: 'quai', from: exitShot.to - .04, to: roadShot.from + roadShot.dissolve, dissolve: .1 } as const;
 // Ralenti de la sortie : sur la plage de `exitShot`, le défilement avance `exitSlow` fois moins vite dans le film (la
 // marche vers la porte paraissait trop rapide, remarque de l'utilisateur du 21 octobre 2026) ; la suite est repoussée
 // d'autant. `at` donne le repère du film (en écrans) pour un progrès de 0 à 1, `progressAt` fait l'inverse.
@@ -89,10 +113,11 @@ export const exitCovers = (x: number) => x > exitShot.from + exitShot.dissolve +
 export const exitPaces = { wide: { slow: 1.55, caption: .22 }, narrow: { slow: 2, caption: .34 } } as const;
 let exitPace: { slow: number; caption: number } = exitPaces.wide;
 export const setExitPace = (pace: keyof typeof exitPaces) => { exitPace = exitPaces[pace]; };
+export const schoolPace = () => exitPace === exitPaces.narrow ? schoolInstallation.narrowPace : 1;
 const exitLength = exitShot.to - exitShot.from;
 const exitExtra = () => exitLength * (exitPace.slow - 1);
 // Longueur du film en écrans de défilement.
-export const filmScreens = () => 9.87 + prelude + exitExtra();
+export const filmScreens = () => filmMark(schoolStart + schoolScroll(schoolScreens, schoolPace())) + prelude + exitExtra();
 export function at(p: number) {
   const r = p * filmScreens() - prelude;
   if (r <= exitShot.from) return r;
@@ -103,14 +128,8 @@ export function progressAt(x: number) {
   const r = x <= exitShot.from ? x : x < exitShot.to ? exitShot.from + (x - exitShot.from) * exitPace.slow : x + exitExtra();
   return (r + prelude) / filmScreens();
 }
-// Masque marine de la photo, côté texte : plein sous le message d'accueil, allégé ensuite (davantage sur un écran en
-// hauteur, où le dégradé du bas servait au message), puis encore quand le texte s'efface pour l'envol du matériel.
-// La 3D posée sur la photo reçoit le même masque.
-export const openingMask = (x: number, aspect: number) =>
-  mix(1, aspect < 1 ? .45 : .75, seg(x, hero.to - .1, hero.to + .15)) * mix(1, .4, seg(x, collect.clear[0], collect.clear[1]));
-// La scène 3D se voit du raccord avec la photo au passage au navire (fondu fini à 6,87) : hors de cet intervalle,
-// elle n'est ni redessinée ni affichée, pour laisser le téléphone décoder les vidéos et dessiner la carte.
-export const sceneShown = (x: number) => x > collect.swap[0] - .02 && x < 6.9;
+// Préparer les premières images de la cour sous la vidéo, puis rendre la 3D jusqu'au navire.
+export const sceneShown = (x: number) => x >= loadingCut - .14 && x < filmMark(6.9);
 
 // Cadrage de la photo : « cover », puis des mouvements de caméra qui ne sont que des recadrages de l'image (zoom et
 // point visé) ; la caméra 3D reprend exactement le même cadre, le matériel reste donc collé à la photo.
@@ -151,26 +170,25 @@ export function labFrame(width: number, height: number, x: number) {
 }
 
 export const steps = ['Identifier', 'Vérifier', 'Protéger', 'Conditionner'];
-// Repère (en écrans) où chaque étape de la collecte s'allume. À partir de la deuxième, pendant que le matériel entre
-// dans les caisses, un sous-titre l'explique (`captions`, jusqu'à `collect.close[1]`) : la séquence manquait de texte
-// (remarque de l'utilisateur, 20 octobre 2026). Les mots reprennent la préparation décrite sur le site (`process`).
+// Repères où les étapes et les sous-titres accompagnent les plans d'instruments et de caisses.
 export const stepStarts = [.65, 1.1, 1.48, 1.86] as const;
 export const captions = [
   { step: 1, title: 'Chaque appareil est vérifié.', text: 'Son fonctionnement est contrôlé et il est inventorié avant le départ.' },
   { step: 2, title: 'Protégé pour le voyage.', text: 'Chaque pièce trouve sa place dans une caisse préparée pour le transport.' },
-  { step: 3, title: 'Prêt à partir.', text: 'Les caisses se ferment : le matériel est prêt à partir pour la RDC.' },
+  { step: 3, title: 'Prêt à partir.', text: 'Le matériel est mis en caisses pour le transport vers la RDC.' },
 ] as const;
 // Plage d'un sous-titre : de son étape à la suivante. Le dernier (« Prêt à partir ») reste pendant le début de la marche
 // vers la porte, pour que la sortie ne soit pas trop longue sans texte.
-export const captionsEnd = () => exitShot.from + exitPace.caption;
+export const captionsEnd = () => collect.close[1] + exitPace.caption;
 export const captionRange = (step: number) => [stepStarts[step], stepStarts[step + 1] ?? captionsEnd()] as const;
 export const milestones = ['Collecte · Europe', 'Route · vers le port', 'Port · embarquement', 'Traversée · océan', 'Arrivée · RDC'];
 
-// Cour de chargement, à l'écart de la route : le conteneur s'arrête devant les caisses de la collecte.
-export const yard = { x: -67.9 } as const;
+// La voie de sortie traverse le portail de la cour dans l'axe de la route.
+const pickupX = -67.9;
+export const yard = { x: pickupX, truckX: pickupX + 9.4, gateX: pickupX + 22, westX: pickupX - 19, backZ: -12, frontZ: 34 } as const;
 
 // Route : tout droit vers +X (la droite de l'écran), quart de tour, puis vers +Z (le bas de l'écran vu du ciel).
-export const road = { width: 8, depth: 7, startX: -30, turnX: 40, radius: 14, exitLength: 90 } as const;
+export const road = { width: 8, startX: -30, turnX: 40, radius: 14, exitLength: 90 } as const;
 const straightLength = road.turnX - road.startX;
 const arcLength = Math.PI / 2 * road.radius;
 export const roadLength = straightLength + arcLength + road.exitLength;
@@ -184,8 +202,10 @@ export function roadPoint(s: number) {
   return { x: road.turnX + road.radius, z: road.radius + s - straightLength - arcLength };
 }
 
-// Distance parcourue par l'attelage le long de la route, en mètres.
-export const travel = (x: number) => 25 + 48 * seg(x, 4.8, 5.4) + 47 * seg(x, 5.35, 6.17) + 12 * seg(x, 6.17, 6.77);
+// Distance de la sellette sur l'axe continu de la cour, du portail et de la route.
+const parkingDistance = yard.truckX - road.startX;
+export const travel = (x: number) => mix(parkingDistance, 25, seg(x, departAt, 5.45))
+  + 48 * seg(x, roadChapter, 5.76) + 47 * seg(x, 5.48, 6.17) + 12 * seg(x, 6.17, 6.77);
 
 // Cadrages de la logistique, élargis sur les écrans étroits : chargement, vue de profil puis vue du ciel.
 export const fov = 20;

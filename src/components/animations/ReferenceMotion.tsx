@@ -1,70 +1,98 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { gsap } from "../../lib/gsap";
 
-type MotionKind = "text" | "image" | "card";
-const cards = ".shared-approach-cards article, .public-indicators article, .architecture-stats article, .diagnosis-grid article, .support-options article, .notched-project-card, .home-event-card, .home-journal-card, .pilot-overview li, .home-support-options article";
-const texts = "h1, h2, .eyebrow, .home-section-lead, .participation-lead, .experience-story > p, .page-intro > p, .content-actions, .editorial-split > div > p, .about-vision-copy > p, .about-mission-panel > p";
-const images = "figure img, .home-overview-collage img, .home-support-collage img";
+const collages = [
+  ".home-overview-collage", ".home-support-collage",
+  ".about-vision-collage", ".science-practice-collage",
+].join(", ");
+
+const imageGroups = [
+  ".home-journal .home-card-rail", ".impact-album > .photo-gallery",
+  ".architecture-stats", ".home-activity-previews", ".testimonial-grid",
+  ".impact-cover", ".science-topic-photo", ".school-equipment-layout .architecture-photo",
+  ".donate-intro-visual",
+].join(", ");
+
+const headings = ".home-life-heading, .impact-album-header";
+const targets = [collages, imageGroups, headings].join(", ");
 
 export default function ReferenceMotion() {
   const { pathname } = useLocation();
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+
   useEffect(() => {
-    if (reduced) return;
     const main = document.getElementById("main");
-    if (!main) return;
-    const seen = new Set<Element>();
-    const kinds = new WeakMap<Element, MotionKind>();
-    const animations = new Set<Animation>();
-    const mobile = matchMedia("(max-width:760px), (pointer:coarse)").matches;
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting);
-      visible.forEach((entry, index) => {
-        observer.unobserve(entry.target);
-        if (entry.boundingClientRect.bottom <= 0) return;
-        const kind = kinds.get(entry.target);
-        // Pas de zoom sur les lettres ni de déplacement d’une section entière.
-        const text = kind === "text";
-        const offset = mobile ? 12 : 48;
-        const frames: Keyframe[] = kind === "image"
-          ? [{ scale: mobile ? "1.015" : "1.035" }, { scale: "1" }]
-          : kind === "card"
-            ? [{ transform: `translateY(${mobile ? 18 : 32}px)` }, { transform: "translateY(0)" }]
-            : [{ opacity: .15, translate: `${-offset}px 0` }, { opacity: 1, translate: "0 0" }];
-        // Même rythme éditorial sur toutes les pages : titre, texte, action.
-        const phase = entry.target.matches(".eyebrow") ? 0
-          : entry.target.matches("h1, h2") ? 90
-          : entry.target.matches(".content-actions") ? 350
-          : text ? 180 : 120;
-        const animation = entry.target.animate(frames, {
-          duration: kind === "image" ? (mobile ? 1300 : 1700) : (mobile ? 1000 : 1300),
-          delay: phase + Math.min(index, 3) * (mobile ? 80 : 130),
-          easing: "cubic-bezier(.25,.65,.3,1)", fill: "none",
-        });
-        animations.add(animation);
-        void animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
-      });
-    }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
-    function discover() {
-      main!.querySelectorAll(`${cards}, ${texts}, ${images}`).forEach(element => {
-        if (seen.has(element)) return;
-        seen.add(element);
-        if (element.closest(".film, .film-simple, .film-simple-hero, .school-film, dialog, .reading-morph-card") || element.getBoundingClientRect().height > innerHeight) return;
-        const kind: MotionKind = element.matches(cards) ? "card" : element.matches(images) ? "image" : "text";
-        // Une carte et son contenu ne s’animent pas deux fois.
-        if (element.parentElement?.closest(cards)) return;
-        kinds.set(element, kind);
-        observer.observe(element);
+    if (!main || reduced) return;
+
+    const compact = matchMedia("(max-width: 760px)");
+    const frameScale = () => compact.matches ? .78 : .73;
+    const bound = new WeakSet<Element>();
+
+    function followScroll(trigger: HTMLElement, start: string, end: string | (() => string)) {
+      return gsap.timeline({
+        defaults: { duration: 1, ease: "none" },
+        scrollTrigger: { trigger, start, end, scrub: true, invalidateOnRefresh: true },
       });
     }
-    discover();
-    const mutations = new MutationObserver(discover);
+
+    function animateCollage(collage: HTMLElement) {
+      const [photo, inset] = collage.querySelectorAll<HTMLElement>(":scope > figure");
+      if (!photo || !inset) return;
+
+      const direction = collage.matches(".about-vision-collage") ? -1 : 1;
+      followScroll(collage, "top 96%", "top 58%")
+        .fromTo(inset, { x: () => direction * (compact.matches ? 10 : 22) }, { x: 0 });
+
+      // Le cadre se resserre autour de son bord supérieur. Le visuel superposé
+      // suit sa hauteur, en gardant ses propres dimensions.
+      followScroll(collage, "clamp(top 36%)", () => `+=${Math.round(innerHeight * .21)}`)
+        .fromTo(photo, { scale: 1, transformOrigin: "50% 0%" }, { scale: frameScale }, 0)
+        .fromTo(inset, { y: 0 }, { y: () => -photo.offsetHeight * (1 - frameScale()) }, 0);
+    }
+
+    function animateHeading(heading: HTMLElement) {
+      const left = heading.querySelectorAll(":scope > .eyebrow, :scope > h2, :scope > div:first-child");
+      const right = heading.querySelectorAll(":scope > p:not(.eyebrow), :scope > .impact-album-links");
+      const timeline = followScroll(heading, "top 96%", "top 62%");
+      timeline.fromTo(left, { x: () => compact.matches ? -15 : -42 }, { x: 0 }, 0);
+      timeline.fromTo(right, { x: () => compact.matches ? 15 : 42 }, { x: 0 }, 0);
+    }
+
+    function observe(element: Element) {
+      if (!(element instanceof HTMLElement) || bound.has(element)) return;
+      bound.add(element);
+      if (element.matches(collages)) {
+        animateCollage(element);
+      } else if (element.matches(headings)) {
+        animateHeading(element);
+      } else {
+        // Déplacer la grille entière garde les photos d'une même rangée alignées.
+        followScroll(element, "top 96%", "top 58%")
+          .fromTo(element, { y: () => compact.matches ? 26 : 44 }, { y: 0 });
+      }
+    }
+
+    const context = gsap.context(() => main.querySelectorAll(targets).forEach(observe), main);
+    const mutations = new MutationObserver(records => {
+      context.add(() => {
+        for (const { addedNodes } of records) {
+          for (const node of addedNodes) {
+            if (!(node instanceof Element)) continue;
+            if (node.matches(targets)) observe(node);
+            node.querySelectorAll(targets).forEach(observe);
+          }
+        }
+      });
+    });
     mutations.observe(main, { childList: true, subtree: true });
+
     return () => {
-      observer.disconnect(); mutations.disconnect();
-      animations.forEach(animation => animation.cancel());
+      mutations.disconnect();
+      context.revert();
     };
   }, [pathname, reduced]);
+
   return null;
 }
