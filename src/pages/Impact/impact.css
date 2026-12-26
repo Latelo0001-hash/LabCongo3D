@@ -5,72 +5,117 @@
 #main .architecture-impact .impact-intro-copy > p:not(.eyebrow) { font-size: .9375rem; line-height: 1.85; color: var(--muted); }
 #main .architecture-impact .text-link { display: inline-flex; align-items: center; gap: 12px; }
 .impact-cover { position: relative; isolation: isolate; margin: 0; overflow: hidden; border-radius: 18px; background: #031b4e; }
-.impact-cover::after { content: ""; position: absolute; inset: 30% 0 0; z-index: 0; background: linear-gradient(transparent, #031b4ee8); }
 .impact-cover img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
 .impact-cover figcaption { position: absolute; z-index: 1; left: 30px; right: 30px; bottom: 28px; color: #fff; }
 .impact-cover figcaption span { display: block; margin-bottom: 10px; font: 600 .75rem/1.5 "Poppins", Arial, sans-serif; color: #e6efff; }
 .impact-cover figcaption strong { display: block; font: 800 clamp(1.65rem, 2.5vw, 2.5rem)/1.2 "Nunito", Arial, sans-serif; }
 #main .architecture-impact #resultats > p:not(.eyebrow) { max-width: 75ch; font-size: .9375rem; }
-#main .architecture-impact #stories .impact-stories-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
+#main .architecture-impact #stories .impact-stories-heading { margin-bottom: 32px; scroll-margin-top: 100px; }
 #main .architecture-impact #stories .impact-stories-heading h2 { margin: 12px 0 0; }
+#main .architecture-impact #stories .impact-stories-heading p:not(.eyebrow) { max-width: 65ch; margin-top: 16px; }
 #main .architecture-impact #stories .eyebrow { display: flex; gap: 10px; align-items: center; }
-#main .architecture-impact #stories #activites-en-images { margin: 0; padding: 0; border: 0; }
-#main .architecture-impact #stories #activites-en-images > :is(.eyebrow, h2) { display: none; }
-#main .architecture-impact #stories .activities-illustration-note { max-width: 90ch; font-size: .75rem; color: var(--muted); margin: 0 0 18px; }
-#main .architecture-impact #stories .photo-gallery { display: grid; grid-template-columns: 1.25fr 1fr; grid-auto-rows: 250px; gap: 24px; }
-#main .architecture-impact #stories .gallery-item { position: relative; isolation: isolate; overflow: hidden; padding: 0; border: 0; border-radius: 16px; background: #031b4e; color: #fff; }
-#main .architecture-impact #stories .gallery-item:first-child { grid-row: span 2; }
-#main .architecture-impact #stories .gallery-thumbnail { display: block; height: 100%; width: 100%; aspect-ratio: auto; }
-#main .architecture-impact #stories .gallery-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-#main .architecture-impact #stories .gallery-item:hover img { transform: scale(1.035); }
-#main .architecture-impact #stories .gallery-caption { position: absolute; inset: auto 0 0; display: block; padding: 55px 26px 24px; background: linear-gradient(transparent, #031b4ef2); text-align: left; color: #fff; font: 800 1.3rem/1.35 "Nunito", Arial, sans-serif; }
-#main .architecture-impact #stories .gallery-expand { position: absolute; top: 16px; right: 16px; bottom: auto; }
-#main .architecture-impact #stories .impact-stories-note { max-width: 80ch; margin-top: 24px; }
-#main .architecture-impact #stories .impact-stories-note p { font-size: .875rem; line-height: 1.85; }
-#main .architecture-impact #rapport.impact-report { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 6%; align-items: center; }
-.impact-report figure { margin: 0; overflow: hidden; border-radius: 16px; }
-.impact-report figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-@media (max-width: 900px) { #main .architecture-impact .impact-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; } .impact-cover img { aspect-ratio: 16 / 10; } }
-@media (max-width: 760px) {
- #main .architecture-impact .impact-intro { margin-block: 28px 40px; }
- .impact-cover figcaption { left: 22px; right: 22px; bottom: 22px; }
- #main .architecture-impact #stories .impact-stories-heading { display: block; }
- #main .architecture-impact #stories .impact-stories-heading .text-link { margin-top: 18px; }
- #main .architecture-impact #stories .photo-gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 300px; gap: 18px; }
- #main .architecture-impact #stories .gallery-item:first-child { grid-row: auto; }
- #main .architecture-impact #rapport.impact-report { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.impact-project-gallery { display: grid; gap: clamp(42px, 5vw, 76px); }
+.impact-album { min-width: 0; scroll-margin-top: 100px; }
+.impact-album + .impact-album { padding-block-start: clamp(30px, 4vw, 54px); border-top: 1px solid var(--line); }
+.impact-album-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+#main .architecture-impact .impact-album-header h3 {
+  margin: 8px 0;
+  font: 800 clamp(1.4rem, 2.6vw, 2.2rem)/1.18 "Nunito", Arial, sans-serif;
 }
-@media (prefers-reduced-motion: reduce) { #main .architecture-impact #stories .gallery-thumbnail img { transition: none; } #main .architecture-impact #stories .gallery-item:hover img { transform: none; } }
-#main .architecture-impact #stories .gallery-expand { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: #ffffffed; color: #0054a6; }
+#main .architecture-impact .impact-album-header p { margin: 0; font-size: .9rem; line-height: 1.65; }
+#main .architecture-impact .impact-album-header .impact-album-meta { color: var(--brand-blue); font-size: .75rem; font-weight: 600; }
+.impact-album-links { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 28px); }
+.impact-album-header .text-link { min-height: 44px; }
 
-/* Cartes du modèle : photo découpée en encoche et ouverture de la galerie. */
-#main .architecture-impact #stories .impact-notched-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-#main .architecture-impact #stories .notched-project-card h3 { color: #031b4e; }
-@media (max-width: 1000px) { #main .architecture-impact #stories .impact-notched-grid { gap: 22px; } }
-@media (max-width: 760px) { #main .architecture-impact #stories .impact-notched-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.impact-album .photo-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-block: 24px 0;
+}
+.impact-album .gallery-item {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  aspect-ratio: 4 / 3;
+  background: var(--ink);
+}
+.impact-album .gallery-item:focus-visible { outline: 3px solid var(--brand-yellow); outline-offset: -4px; }
+.impact-album > .photo-gallery > .gallery-item:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+.impact-album .gallery-thumbnail { height: 100%; aspect-ratio: auto; }
+.impact-album .gallery-thumbnail img { transition: transform .45s ease; }
+.impact-photo-filters { position: absolute; pointer-events: none; }
 
-#main .architecture-impact #stories .impact-notched-grid:has(> :only-child) { grid-template-columns: minmax(0, 600px); }
-#main .architecture-impact #stories .impact-project-context { max-width: 85ch; margin-top: 24px; font-size: .75rem; line-height: 1.8; color: var(--muted); }
-.impact-project-without-photo { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #edf3fa; border: 1px solid #d7e4f3; border-radius: 20px; }
-@media (max-width: 760px) { #main .architecture-impact #stories .impact-notched-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
-#main .architecture-impact #stories .impact-project-demo-note { margin: 0 0 24px; color: #52627c; font-size: .75rem; line-height: 1.8; }
-.impact-project-preview { position: fixed; inset: 0; width: min(780px, calc(100% - 32px)); max-height: 90svh; padding: 0; margin: auto; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 20px; background: #fff; color: #031b4e; box-shadow: 0 30px 90px #031b4e55; }
-.impact-project-preview::backdrop { background: #031b4ecc; backdrop-filter: blur(5px); }
-.impact-project-preview > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; }
-.impact-project-preview-close { position: absolute; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #d7e4f3; border-radius: 50%; background: #fff; color: #031b4e; }
-.impact-project-preview-copy { padding: 30px; }
-.impact-project-preview-copy h2 { margin: 12px 0; font: 800 clamp(1.65rem, 4vw, 2.2rem)/1.2 "Nunito", Arial, sans-serif; }
-.impact-project-preview-copy h3 { font: 800 1.2rem/1.3 "Nunito", Arial, sans-serif; margin: 26px 0 12px; }
-.impact-project-preview-copy p { color: #52627c; font: 400 .875rem/1.85 "Poppins", Arial, sans-serif; }
-.impact-project-preview-copy .eyebrow, .impact-project-location { display: flex; align-items: center; gap: 8px; color: #0054a6; }
-.impact-project-preview-copy .impact-project-demo-note { padding-top: 18px; margin-top: 26px; border-top: 1px solid #d7e4f3; font-size: .75rem; }
-@media (max-width: 640px) { .impact-project-preview-copy { padding: 24px; } }
+/* Rendu des archives à l'écran, y compris dans la visionneuse. */
+.architecture-impact :is(.impact-cover, .impact-album) img[src^="/images/realisations/"] {
+  filter: brightness(1.05) contrast(1.04) saturate(1.06);
+}
+.architecture-impact :is(.impact-cover, .impact-album) img[src^="/images/realisations/kimbuta-"] {
+  filter: url(#impact-film-detail) contrast(1.06) saturate(1.1);
+}
+.architecture-impact .impact-album img[src*="salle-renovee.jpg"],
+.architecture-impact .impact-album img[src*="salle-reunion.jpg"],
+.architecture-impact .impact-album img[src*="bureau-infirmiers.jpg"] {
+  filter: brightness(1.13) contrast(1.03) saturate(1.06);
+}
+.impact-album .gallery-item:is(:hover, :focus-visible) img { transform: scale(1.035); }
+.impact-album .gallery-expand {
+  inset: 12px 12px auto auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffffed;
+  color: var(--brand-blue);
+}
+.impact-album .gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 34px clamp(10px, 2vw, 24px) clamp(10px, 1.5vw, 18px);
+  background: linear-gradient(transparent, #031b4eed);
+  color: #fff;
+  font: 700 clamp(.75rem, 1.35vw, 1.05rem)/1.35 "Nunito", Arial, sans-serif;
+}
+@media (min-width: 761px) {
+  .impact-album > .photo-gallery:has(> :nth-child(3)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(155px, 15vw, 225px);
+  }
+  .impact-album > .photo-gallery:has(> :nth-child(3)) > .gallery-item { aspect-ratio: auto; }
+  .impact-album > .photo-gallery:has(> :nth-child(3)) > :nth-child(-n + 3) { grid-column: span 2; }
+  .impact-album > .photo-gallery:has(> :nth-child(3)) > :first-child { grid-row: span 2; }
+}
+@media (max-width: 760px) {
+  #main .architecture-impact .impact-intro { margin-block: 28px 40px; }
+  .impact-cover figcaption { left: 22px; right: 22px; bottom: 22px; }
+  .impact-album-header { display: block; }
+  .impact-album-header .text-link { margin-top: 6px; }
+  .impact-album .photo-gallery { margin-top: 14px; }
+  .impact-album > .photo-gallery:has(> :nth-child(odd):last-child) > :first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 440px) {
+  .impact-album .gallery-item { border-radius: 10px; }
+  .impact-album .gallery-expand { inset: 8px 8px auto auto; width: 30px; height: 30px; }
+  .impact-album .gallery-expand svg { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impact-album .gallery-thumbnail img { transition: none; }
+  .impact-album .gallery-item:is(:hover, :focus-visible) img { transform: none; }
+}
+@media (max-width: 900px) {
+  #main .architecture-impact .impact-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .impact-cover img { aspect-ratio: 16 / 10; }
+}
 
-/* Une fonction par section : suivi, expérience, projets et bilan. */
-#main .architecture-impact #dialyse .impact-experience-capacities { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 24px 0; }
-#main .architecture-impact #dialyse .impact-experience-capacities li { padding: 9px 14px; border-radius: 30px; background: #edf3fa; color: #0054a6; font-size: .75rem; line-height: 1.6; }
-.impact-experience-details { font-size: .8125rem; line-height: 1.8; color: #52627c; }
-.impact-experience-details summary { cursor: pointer; color: #0054a6; }
 .impact-section-anchor { display: block; height: 0; scroll-margin-top: 24px; }
 #main .architecture-impact #rapport.impact-report-summary { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6%; padding: 32px; border: 1px solid #d7e4f3; border-radius: 18px; background: #f3f7fc; }
 #main .architecture-impact #rapport.impact-report-summary h2 { margin: 12px 0 0; font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
@@ -105,15 +150,11 @@
 #main .architecture-impact .impact-intro-feature .impact-intro-action:hover { background: #031b4e; }
 #main .architecture-impact .impact-intro-feature .impact-cover {
   position: relative; isolation: isolate; min-width: 0; min-height: 480px; margin: 0; border-radius: 0;
-  overflow: hidden; background: #0054a6;
-}
-#main .architecture-impact .impact-intro-feature .impact-cover::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(135deg, #031b4e30, #031b4eaa);
+  overflow: hidden; background: transparent;
 }
 #main .architecture-impact .impact-intro-feature .impact-cover > img {
-  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto;
-  object-fit: cover; object-position: 50% 40%;
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 0;
   mask: url("/masks/painted-photo.svg") center / 100% 100% no-repeat;
 }
 #main .architecture-impact .impact-intro-feature .impact-cover figcaption {
@@ -152,15 +193,4 @@
   .impact-intro-action { transition: background .2s ease, box-shadow .2s ease; }
   .impact-intro-action svg { transition: translate .2s ease; }
   .impact-intro-action:hover svg { translate: 0 2px; }
-}
-
-/* Le fond du volet dialyse occupe l’écran, son contenu reste dans la grille du site. */
-#main .architecture-impact #dialyse.experience-feature {
-  width: 100%; margin-inline: 0; padding: 64px 0;
-  border: 0; border-radius: 0;
-}
-#main .architecture-impact #dialyse.experience-feature :is(h2, .eyebrow) { color: #fff; }
-#main .architecture-impact #dialyse.experience-feature h2 em { color: #fff200; font-style: normal; }
-@media(max-width:760px) {
-  #main .architecture-impact #dialyse.experience-feature { padding-block: 44px; }
 }

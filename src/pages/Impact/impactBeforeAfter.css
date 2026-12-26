@@ -1,0 +1,210 @@
+/* Parcours avant / après (ImpactBeforeAfter.tsx), page Impact et accueil (07). */
+.impact-before-after { scroll-margin-top: 24px; }
+.iba-filters { position: absolute; pointer-events: none; }
+
+/* Titre de section (version fixe et scène). */
+.iba-heading { max-width: 65ch; }
+#main .impact-before-after .iba-heading h2 {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-family: "Nunito", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+#main .impact-before-after .iba-heading h2 em { color: var(--brand-blue); font-style: normal; }
+#main .impact-before-after .iba-heading p:not(.eyebrow) { margin-top: 16px; }
+/* Accueil : étiquette alignée sur les sections voisines (06 Expérience, 08 Équipe). */
+#main .home-content .impact-before-after .eyebrow {
+  font: 600 .9375rem/1.5 "Poppins", Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: .02em;
+  color: #52627c;
+}
+/* Version fixe : espacement resserré. Version animée : la scène va d'un bord à l'autre de la section. */
+#main.indran-public .editorial-page > section.impact-before-after { padding-block: 12px; }
+.home-content .impact-before-after { padding-block: clamp(36px, 5vw, 56px); }
+#main.indran-public .editorial-page > section.impact-before-after:has(.iba-track) { padding-block: 0; }
+.home-content .impact-before-after:has(.iba-track) { padding-block: clamp(24px, 4vw, 40px); }
+
+/* Piste de défilement : la scène reste fixe pendant (lieux × --per) écrans. */
+/* La scène a la largeur de la section, pas celle de l'écran (archives de faible définition). --stage-h / --stage-top :
+   sa hauteur et le décalage qui la centre à l'écran, mesurés dans le composant. */
+.iba-track { position: relative; height: calc(var(--stage-h, 100svh) + var(--places) * var(--per) * 100svh); }
+.iba-anchor { position: absolute; left: 0; top: calc(var(--at) * var(--per) * 100svh - var(--stage-top, 0px)); height: 0; }
+.iba-stage {
+  position: sticky;
+  top: var(--stage-top, 0px);
+  display: grid;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 48px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: #031b4e;
+  color: #fff;
+}
+
+/* Les images remplissent la scène. L'image 3:2 (--focus : point gardé à l'écran) couvre la scène, quel que soit son format. */
+.iba-frame { position: absolute; inset: 0; z-index: 0; overflow: hidden; container-type: size; }
+.iba-place { position: absolute; inset: 0; opacity: var(--show); }
+.iba-zoom { position: absolute; inset: 0; transform: scale(var(--zoom, 1)); transform-origin: 50% 55%; will-change: transform; }
+.iba-canvas {
+  --w: max(100cqw, 150cqh);
+  --h: max(100cqh, calc(100cqw / 1.5));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  /* --x : décalage de l'image dans la scène (point gardé à l'écran ; sur téléphone, parcours de la caméra). */
+  --x: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--focus, .5) * var(--w)), 0px);
+  /* Lignes des rideaux, en position dans l'image : elles traversent l'écran (de son bord gauche à son bord droit) même
+     quand l'image, plus large, défile. Quand un rideau est passé, tout son côté « après » reste découvert, y compris
+     ce qui n'était pas encore à l'écran. */
+  --line1: clamp(0px, calc(var(--reveal, 0) * 100cqw - var(--x) + max(0px, (var(--reveal, 0) - .999) * 1000 * var(--w))), var(--w));
+  --line2: clamp(0px, calc(var(--equipped, 0) * 100cqw - var(--x) + max(0px, (var(--equipped, 0) - .999) * 1000 * var(--w))), var(--w));
+  left: var(--x);
+  top: calc((100cqh - var(--h)) / 2);
+}
+.iba-layer { position: absolute; inset: 0; overflow: hidden; }
+.iba-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.iba-layer img.iba-placed { position: absolute; max-width: none; object-fit: fill; }
+.iba-place.is-fade .iba-after { opacity: var(--reveal); }
+.iba-place.is-wipe .iba-after { clip-path: inset(0 calc(var(--w) - var(--line1)) 0 0); }
+.iba-equipped { opacity: var(--equipped, 0); }
+.iba-place.is-wipe .iba-equipped { opacity: 1; clip-path: inset(0 calc(var(--w) - var(--line2)) 0 0); }
+.iba-wipe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--line1);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 14px #031b4e66;
+  opacity: calc(min(var(--reveal) * 30, (1 - var(--reveal)) * 30, 1));
+}
+.iba-wipe.is-second { left: var(--line2); opacity: calc(min(var(--equipped, 0) * 30, (1 - var(--equipped, 0)) * 30, 1)); }
+
+/* Rendu des archives, comme dans les albums. */
+.impact-before-after img[src^="/images/realisations/"] { filter: brightness(1.05) contrast(1.04) saturate(1.06); }
+.impact-before-after img[src^="/images/realisations/kimbuta-"] { filter: url(#iba-film-detail) contrast(1.06) saturate(1.1); }
+.impact-before-after img[src*="salle-renovee.jpg"] { filter: brightness(1.13) contrast(1.03) saturate(1.06); }
+
+/* Voile sombre côté texte, comme dans le film d'ouverture. */
+.iba-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #020d24e0 0%, #020d24b8 26%, #020d2455 50%, #020d2414 72%, #020d2400 100%);
+}
+
+/* Textes, à gauche sur la photo : un seul lieu à la fois, avec une barre Avant → Après qui suit le défilement. */
+/* `#main#main` : passe devant les couleurs de titres du thème (sélecteurs :is() à deux identifiants), pensées pour fond clair. */
+.iba-layout { position: relative; z-index: 2; display: grid; gap: clamp(26px, 6svh, 60px); }
+.iba-layout > * { max-width: 410px; }
+#main#main .impact-before-after .iba-stage .eyebrow { color: #e6efff; }
+#main#main .impact-before-after .iba-stage .iba-heading h2 { color: #fff; font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+#main#main .impact-before-after .iba-stage .iba-heading h2 em { color: var(--brand-yellow); }
+#main#main .impact-before-after .iba-stage .iba-heading p:not(.eyebrow) { margin-top: 10px; color: #d5e2f5; font-size: .875rem; }
+.iba-copy { display: grid; }
+.iba-text { grid-area: 1 / 1; opacity: var(--text); translate: 0 calc((1 - var(--text)) * 12px); }
+#main .impact-before-after .iba-kicker {
+  margin: 0;
+  color: var(--brand-blue);
+  font: 600 .8125rem/1.5 "Poppins", Arial, sans-serif;
+}
+.iba-kicker span { margin-right: 8px; color: var(--ink); font-weight: 700; }
+#main#main .impact-before-after .iba-stage .iba-kicker { color: #bcd6ff; }
+#main#main .impact-before-after .iba-stage .iba-kicker span { color: #fff; }
+#main#main .impact-before-after .iba-stage .iba-text h3 {
+  margin: 10px 0 6px;
+  color: #fff;
+  font: 800 clamp(1.6rem, 2.8vw, 2.5rem)/1.15 "Nunito", Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+#main#main .impact-before-after .iba-stage .iba-period { margin: 0; color: #d5e2f5; font-size: .875rem; }
+.iba-rail { display: grid; gap: 10px; margin-top: clamp(18px, 3vw, 30px); max-width: 340px; }
+.iba-state { font: 700 .9375rem/1.35 "Nunito", Arial, sans-serif; color: var(--ink); }
+.iba-rail .iba-state { color: #fff; opacity: calc(1 - var(--reveal) * .5); }
+.iba-rail .iba-state.is-after { color: var(--brand-yellow); opacity: calc(.5 + var(--reveal) * .5); }
+.iba-rail:has(.iba-intermediate) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 410px;
+  gap: 14px 8px;
+}
+.iba-rail:has(.iba-intermediate) .iba-line { grid-column: 1 / -1; grid-row: 2; }
+.iba-rail .iba-intermediate { text-align: center; opacity: calc(1 - abs(var(--reveal) - .5)); }
+.iba-rail:has(.iba-intermediate) .is-after { text-align: right; }
+.iba-line { position: relative; display: block; height: 4px; margin-inline: 7px; border-radius: 4px; background: #ffffff40; }
+.iba-line i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--reveal) * 100%);
+  border-radius: inherit;
+  background: var(--brand-yellow);
+}
+.iba-line i::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  translate: 0 -50%;
+  border: 3px solid var(--brand-yellow);
+  border-radius: 50%;
+  background: #031b4e;
+}
+
+/* Téléphones et tablettes : la photo entière en haut (3:2, ni recadrée ni agrandie), les textes dessous sur fond bleu nuit. */
+@media (max-width: 900px) {
+  .iba-stage { display: block; aspect-ratio: auto; max-height: none; border-radius: 16px; }
+  .iba-frame { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+  .iba-scrim { display: none; }
+  .iba-layout { gap: 14px; padding-block: 18px 22px; }
+  .iba-layout > * { max-width: 560px; }
+  #main#main .impact-before-after .iba-stage .iba-heading h2 { font-size: clamp(1.35rem, 5.4vw, 1.8rem); }
+  #main#main .impact-before-after .iba-stage .iba-heading p:not(.eyebrow) { display: none; }
+  #main#main .impact-before-after .iba-stage .iba-text h3 { margin-block: 6px 2px; font-size: clamp(1.3rem, 5.6vw, 1.9rem); }
+  .iba-rail { margin-top: 14px; max-width: none; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: center; }
+  .iba-state { font-size: .8125rem; }
+  .iba-rail:has(.iba-intermediate) { align-items: start; }
+  .iba-rail:not(:has(.iba-intermediate)) { grid-template-columns: minmax(0, 1fr) 15% minmax(0, 1fr); }
+  .iba-rail .is-after { text-align: right; }
+}
+/* Téléphones : la photo remplit l'écran (à cette taille, les archives restent nettes), textes en bas sur un voile qui
+   monte du bas. Sur tablette, la photo resterait trop agrandie : la version ci-dessus est gardée. */
+@media (max-width: 600px) {
+  :is(.architecture-impact, .home-content):has(.iba-track) { overflow-x: clip; }
+  .iba-stage {
+    display: grid;
+    align-items: end;
+    width: 100vw;
+    height: 100svh;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  .iba-frame { position: absolute; inset: 0; aspect-ratio: auto; }
+  .iba-scrim { display: block; background: linear-gradient(0deg, #020d24f0 0%, #020d24cc 32%, #020d2466 52%, #020d2400 72%); }
+  /* Marge basse : le bouton « haut de page » reste sous les textes, pas dessus. */
+  .iba-layout { padding-block: 0 88px; }
+  /* Parcours de la caméra : l'image, plus large que l'écran, défile de son bord gauche à son bord droit pendant tout le
+     lieu, à vitesse constante et dans un seul sens. Les rideaux traversent l'écran pendant qu'elle avance. */
+  .iba-canvas { --x: calc((100cqw - var(--w)) * var(--pan, .5)); }
+}
+
+/* Version fixe. */
+.iba-static { display: grid; gap: clamp(36px, 5vw, 64px); margin-top: 32px; }
+.iba-static-place { scroll-margin-top: 24px; }
+#main .impact-before-after .iba-static-place h3 { margin: 8px 0 16px; font: 800 clamp(1.3rem, 2.2vw, 1.9rem)/1.2 "Nunito", Arial, sans-serif; }
+.iba-static-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.iba-static-pair:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.iba-static-pair > div { display: flex; flex-direction: column; justify-content: space-between; }
+.iba-static-pair .iba-state { margin: 0 0 8px; }
+.iba-static-pair .iba-state.is-after { color: var(--brand-blue); }
+.iba-static-photo { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px; background: #dfe8f3; }
+.iba-static-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) { .iba-static-pair, .iba-static-pair:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); } }

@@ -4,11 +4,11 @@ Six entrées principales ; les sous-rubriques sont accessibles dans chaque page.
 
 | Rubrique | Adresse | Contenus |
 | --- | --- | --- |
-| Accueil | `/` | Film d’ouverture, puis dans l’ordre : besoin et mission, chiffres du contexte national, approche (film de l’école), projet pilote, territoires (résumé), expérience antérieure (résumé), à découvrir, équipe, soutenir LabCongo en dernier |
+| Accueil | `/` | Film d’ouverture, puis dans l’ordre : besoin et mission, chiffres du contexte national, approche (film de l’école), projet pilote, territoires (résumé), expérience antérieure (résumé), avant/après (07, parcours au défilement), équipe, soutenir LabCongo en dernier |
 | Notre vision | `/notre-vision` | Vision et enjeu national réunis (01, un seul titre, puis la carte chiffrée de l’enjeu, ancre `#enjeu-national`), pourquoi LabCongo, mission, approche (résumé), équipe |
 | LabCongo dans les écoles | `/labcongo-dans-les-ecoles` | Modèle, équiper une école, expériences scientifiques, carte RDC. Sous-pages (sous-navigation, pied de page, rubrique allumée dans le menu) : Notre approche `/notre-approche` (piliers, diagnostic, parcours, lien vers le voyage en images `/experience`) et Projet pilote `/projet-pilote` (pourquoi maintenant, phases, diagnostic, effets, résultats, indicateurs, suivi) |
 | Sciences & jeunes | `/sciences-jeunes` | Expérimentation, minerais RDC, matériaux, énergie et batteries, métiers, clubs et challenges |
-| Impact | `/impact` | Résultats validés, projet de dialyse et expérience hospitalière antérieure, Stories, actualités, rapport d’impact, avant/après |
+| Impact | `/impact` | Résultats validés, projet de dialyse et expérience hospitalière antérieure, Stories, avant/après (parcours au défilement, juste après les réalisations), actualités, rapport d’impact |
 | Nous soutenir | `/nous-soutenir` | Faire un don, équiper une école, partenaire, bénévole, contact |
 
 ## Un contenu, un seul endroit (9 décembre 2026)
@@ -20,6 +20,7 @@ Chaque contenu détaillé vit sur une seule page ; ailleurs, un résumé et un l
 - La carte des provinces : LabCongo dans les écoles. Résumé sur l’accueil.
 - Les indicateurs de suivi : Projet pilote. Impact les affiche quand des résultats sont publiés, sinon renvoie au pilote.
 - L’expérience antérieure (projet de dialyse) : Impact. Résumé sur l’accueil.
+- Exception voulue (26 décembre 2026) : le parcours avant / après est en entier à la fois sur l’accueil (section 07, à la place de « À découvrir ») et sur Impact. Un seul composant, `ImpactBeforeAfter`.
 - Impact ne présente pas de « projets réalisés » tant qu’aucun n’est publié : « Les projets à venir ».
 
 ## Continuité des liens

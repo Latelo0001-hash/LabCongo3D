@@ -10,7 +10,8 @@ import PreviousExperienceSection from "./sections/PreviousExperienceSection";
 import TerritoriesTeaser from "./sections/TerritoriesTeaser";
 import TeamSection from "./sections/TeamSection";
 import TestimonialsSection from "./sections/TestimonialsSection";
-import NewsSection from "./sections/NewsSection";
+import ImpactBeforeAfter from "../Impact/components/ImpactBeforeAfter";
+import { publishedProjects } from "../../services/editorial";
 import "./home-life.css";
 import "../../styles/architecture.css";
 import "../../styles/home-editorial.css";
@@ -19,7 +20,7 @@ import "./home-reference.css";
 export default function Home() {
   const { hash } = useLocation();
   const relocated: Record<string, string> = {
-    "#avant-apres": "/impact#avant-apres", "#collecte": "/nous-soutenir#proposer",
+    "#collecte": "/nous-soutenir#proposer",
     "#enjeu-national": "/notre-vision#enjeu-national", "#presentation": "/notre-vision",
     "#voyage": "/notre-approche#parcours",
     "#impact": "/impact",
@@ -28,8 +29,9 @@ export default function Home() {
     "#carte-rdc": "/labcongo-dans-les-ecoles#carte-rdc", "#ecoles": "/labcongo-dans-les-ecoles#ecoles", "#rencontres": "/notre-approche#parcours",
   };
   if (relocated[hash]) return <Navigate to={relocated[hash]} replace />;
+  const completed = publishedProjects().filter((project) => project.status === "completed");
   return <>
-    <Helmet><title>LabCongo — La science en pratique</title><meta name="description" content="LabCongo développe depuis Kinshasa une initiative consacrée à l’éducation scientifique et technique des jeunes : équiper les laboratoires, former les encadreurs et pérenniser les usages." /></Helmet>
+    <Helmet><title>LabCongo — La science en pratique</title><meta name="description" content="Basée en RDC, LabCongo équipe des laboratoires scolaires avec du matériel collecté en Europe, forme les enseignants et suit l’usage du matériel dans la durée." /></Helmet>
     <FilmSequence />
     <div className="home-content home-summary home-reference">
       {/* Du besoin à l'action : chaque contenu détaillé vit sur sa page, l'accueil en donne le résumé ; l'appel à soutenir ferme la page. */}
@@ -39,7 +41,8 @@ export default function Home() {
       <PilotSection />
       <TerritoriesTeaser />
       <PreviousExperienceSection />
-      <NewsSection />
+      {/* 07 : le parcours avant / après des réalisations, aussi sur la page Impact (choix de l'utilisateur). */}
+      <ImpactBeforeAfter projects={completed} id="avant-apres" eyebrow="07 — Avant / Après" contained />
       <TeamSection />
       <TestimonialsSection />
       <CTASection />

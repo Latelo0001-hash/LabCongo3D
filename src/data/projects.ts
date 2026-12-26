@@ -1,3 +1,399 @@
 import type { Project } from "../types/project";
-// Les fiches seront ajoutées après validation des contenus. Aucun exemple fictif publié.
-export const projects: readonly Project[] = [];
+
+const archiveImages = "/images/realisations";
+const photoCredit = "Archives du projet";
+const filmCredit = "Archives du projet · extrait d’un film documentaire de 2018";
+const dialysisRoom = {
+  src: `${archiveImages}/mama-yemo-salle-de-dialyse.jpg`,
+  detailSrc: `${archiveImages}/details/mama-yemo-salle-de-dialyse.jpg`,
+  alt: "Fauteuils et appareils installés dans la salle de dialyse de Mama Yemo",
+  credit: photoCredit,
+};
+const intensiveCareRoom = {
+  src: `${archiveImages}/kintambo-soins-intensifs.jpg`,
+  detailSrc: `${archiveImages}/details/kintambo-soins-intensifs.jpg`,
+  alt: "Lits et paravents bleus dans la salle de soins intensifs de l’hôpital de Kintambo",
+  credit: photoCredit,
+};
+
+export const projects: readonly Project[] = [
+  {
+    id: "kimbuta",
+    slug: "complexe-scolaire-kimbuta",
+    name: "Le complexe scolaire Kimbuta",
+    location: "Kinshasa, RDC",
+    summary: "Des salles de classe remises en état, de nouveaux espaces pédagogiques et des terrains de sport pour le complexe scolaire.",
+    status: "completed",
+    publicationStatus: "published",
+    updatedAt: "2026-12-17",
+    schoolIds: [],
+    archive: {
+      period: "2017–2018",
+      attribution: "Projet de réhabilitation mené avec le concours de la Ville de Kinshasa.",
+      sources: [
+        "Rapport de réalisation à mi-parcours du projet de réhabilitation du complexe scolaire Kimbuta, rapport et annexes photographiques.",
+        "Rapport de fin de projet de l’école Kimbuta, octobre 2018.",
+        "Inventaire physique des matériels et mobiliers du complexe scolaire Kimbuta.",
+        "Films d’archives « École Kimbuta suite et fin » et « École Kimbuta doc bon », séquences comparatives.",
+      ],
+      comparisons: [
+        {
+          id: "kimbuta-facades",
+          title: "Les façades",
+          before: {
+            id: "kimbuta-facades-avant",
+            src: `${archiveImages}/kimbuta-facades-avant.jpg`,
+            alt: "Façade du bloc des classes avant la réhabilitation, avec des murs bleus dégradés",
+            caption: "Avant les travaux",
+            credit: "Archives du projet · École Kimbuta suite et fin, 03:09",
+          },
+          after: {
+            id: "kimbuta-facades-apres",
+            src: `${archiveImages}/kimbuta-facades-apres.jpg`,
+            alt: "Bloc des classes après la réhabilitation, avec les façades grises et la toiture verte",
+            caption: "Après la réhabilitation",
+            credit: "Archives du projet · École Kimbuta suite et fin, 03:09",
+          },
+        },
+        {
+          id: "kimbuta-classes",
+          title: "Les salles de classe",
+          before: {
+            id: "kimbuta-classes-avant",
+            src: `${archiveImages}/kimbuta-classes-avant.jpg`,
+            alt: "Bancs endommagés entassés dans une salle de classe avant les travaux",
+            caption: "Avant les travaux",
+            credit: "Archives du projet · École Kimbuta doc bon, 03:02",
+          },
+          after: {
+            id: "kimbuta-classes-apres",
+            src: `${archiveImages}/kimbuta-classes-apres.jpg`,
+            alt: "Élèves installés face au tableau dans une salle de classe réhabilitée",
+            caption: "Après la réhabilitation",
+            credit: "Archives du projet · École Kimbuta doc bon, 03:02",
+          },
+        },
+        {
+          id: "kimbuta-cour",
+          title: "La cour",
+          before: {
+            id: "kimbuta-cour-avant",
+            src: `${archiveImages}/kimbuta-cour-avant.jpg`,
+            alt: "Cour en terre devant les deux blocs de classes avant les travaux",
+            caption: "Avant les travaux",
+            credit: "Archives du projet · École Kimbuta doc bon, 04:00",
+          },
+          after: {
+            id: "kimbuta-cour-apres",
+            src: `${archiveImages}/kimbuta-cour-apres.jpg`,
+            alt: "Cour et aire aménagée devant les blocs de classes réhabilités",
+            caption: "Après la réhabilitation",
+            credit: "Archives du projet · École Kimbuta doc bon, 04:00",
+          },
+        },
+        {
+          id: "kimbuta-bureau",
+          title: "Le bureau administratif",
+          before: {
+            id: "kimbuta-bureau-avant",
+            src: `${archiveImages}/kimbuta-bureau-avant.jpg`,
+            alt: "Bureau administratif de Kimbuta avant les travaux, près d’une fenêtre à volets en bois",
+            caption: "Avant les travaux",
+            credit: "Archives du projet · École Kimbuta suite et fin, 04:50",
+          },
+          after: {
+            id: "kimbuta-bureau-apres",
+            src: `${archiveImages}/kimbuta-bureau-apres.jpg`,
+            alt: "Bureau administratif réhabilité, avec bureau et chaises en bois sur un sol carrelé",
+            caption: "Après la réhabilitation",
+            credit: "Archives du projet · École Kimbuta suite et fin, 04:50",
+          },
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "Réhabiliter les espaces existants",
+        text: "Le projet a remis en état les salles de classe, les bureaux administratifs et les installations sanitaires du complexe scolaire.",
+      },
+      {
+        title: "Créer de nouveaux espaces pour les élèves",
+        text: "Un bâtiment a été construit pour accueillir une salle multimédia, une bibliothèque et un laboratoire de chimie. Le projet a également aménagé des infrastructures sportives, dont des terrains de football et de basket-ball.",
+      },
+      {
+        title: "Remettre les installations",
+        text: "Le rapport final d’octobre 2018 décrit les installations remises au Gouvernement provincial. Un inventaire recense le mobilier et les équipements par local.",
+      },
+    ],
+    image: {
+      src: `${archiveImages}/kimbuta-facade.jpg`,
+      alt: "Façade d’un bâtiment du complexe scolaire Kimbuta après la réhabilitation",
+      credit: filmCredit,
+    },
+    gallery: [
+      {
+        id: "kimbuta-classe",
+        src: `${archiveImages}/kimbuta-salle-de-classe.jpg`,
+        alt: "Bancs et tables dans une salle de classe du complexe scolaire Kimbuta",
+        caption: "Une salle de classe réhabilitée",
+        credit: filmCredit,
+      },
+      {
+        id: "kimbuta-cour",
+        src: `${archiveImages}/kimbuta-cour.jpg`,
+        alt: "Terrain de basket et bâtiments du complexe scolaire Kimbuta",
+        caption: "La cour et le terrain de basket",
+        credit: filmCredit,
+      },
+      {
+        id: "kimbuta-chantier",
+        src: `${archiveImages}/kimbuta-chantier.jpg`,
+        alt: "Façade d’un bloc de classes en cours de réhabilitation au complexe Kimbuta",
+        caption: "Le chantier des salles de classe",
+        credit: "Archives du projet · École Kimbuta suite et fin, 02:35",
+      },
+      {
+        id: "kimbuta-laboratoire",
+        src: `${archiveImages}/kimbuta-laboratoire.jpg`,
+        alt: "Paillasse, évier et verrerie pendant la visite du laboratoire de Kimbuta",
+        caption: "La visite du laboratoire",
+        credit: "Archives du projet · École Kimbuta suite et fin, 04:32",
+      },
+      {
+        id: "kimbuta-sanitaires",
+        src: `${archiveImages}/kimbuta-sanitaires.jpg`,
+        alt: "Sol carrelé et cloisons rénovées dans le bloc sanitaire de l’école Kimbuta",
+        caption: "Le bloc sanitaire réhabilité",
+        credit: "Archives du projet · École Kimbuta doc bon, 03:32",
+      },
+      {
+        id: "kimbuta-remise",
+        src: `${archiveImages}/kimbuta-remise.jpg`,
+        alt: "Ruban aux couleurs de la RDC à l’entrée du complexe scolaire lors de la cérémonie de remise",
+        caption: "La remise du complexe scolaire",
+        credit: "Archives du projet · École Kimbuta suite et fin, 05:08",
+      },
+    ],
+  },
+  {
+    id: "dialyse",
+    slug: "centre-dialyse-mama-yemo",
+    name: "Le centre de dialyse de Mama Yemo",
+    location: "Kinshasa, RDC",
+    summary: "Un bâtiment reconfiguré et équipé pour installer un centre de dialyse à l’Hôpital provincial général de référence de Kinshasa.",
+    status: "completed",
+    publicationStatus: "published",
+    updatedAt: "2026-12-17",
+    schoolIds: [],
+    archive: {
+      period: "Projet lancé en 2015",
+      attribution: "Projet financé notamment par Premier Gaming (Wagenia) et la Ville de Kinshasa, selon le rapport de réalisation.",
+      sources: [
+        "Rapport de réalisation du projet d’implantation du centre de dialyse à l’Hôpital provincial général de référence de Kinshasa, pages 2 et 3 du PDF.",
+        "Annexes 3 à 5 du rapport de réalisation, reconfiguration du bâtiment, procès-verbal de remise et photographies de l’inauguration.",
+      ],
+      comparisons: [
+        {
+          id: "mama-yemo-salle",
+          title: "La salle de dialyse",
+          before: {
+            id: "mama-yemo-avant-travaux",
+            src: `${archiveImages}/mama-yemo-avant-travaux.jpg`,
+            alt: "Reconstitution illustrative de la salle de Mama Yemo avant les travaux, avec les murs et le sol d’origine imaginés",
+            caption: "Avant les travaux · Reconstitution illustrative",
+            credit: "Image générée à partir de la vue de la salle rénovée",
+          },
+          intermediate: {
+            id: "mama-yemo-reconstitution",
+            src: `${archiveImages}/mama-yemo-reconstitution.jpg`,
+            alt: "Reconstitution illustrative de la salle de dialyse vide, imaginée avant l’installation des équipements",
+            caption: "Après les travaux · Reconstitution illustrative",
+            credit: "Image générée à partir de la photo de la salle équipée",
+          },
+          after: {
+            id: "mama-yemo-salle-equipee",
+            ...dialysisRoom,
+            caption: "Salle équipée · Photo d’archives",
+          },
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "Adapter le bâtiment",
+        text: "L’inspection du site a conduit à reprendre le projet d’aménagement du centre. Les travaux ont reconfiguré le bâtiment mis à disposition pour accueillir le service de dialyse.",
+      },
+      {
+        title: "Installer les équipements",
+        text: "Le rapport distingue les appareils d’hémodialyse du mobilier hospitalier et des équipements de bureau. Le fonds photographique montre la salle équipée et ses postes de soins.",
+      },
+      {
+        title: "Remettre le centre à la Ville",
+        text: "La remise de l’ouvrage à la Ville de Kinshasa est consignée dans un procès-verbal annexé au rapport. Le gouverneur de la Ville a présidé l’inauguration.",
+      },
+    ],
+    image: dialysisRoom,
+    gallery: [
+      {
+        id: "mama-yemo-equipement",
+        src: `${archiveImages}/mama-yemo-equipement.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-equipement.jpg`,
+        alt: "Appareil d’hémodialyse à côté d’un fauteuil dans le centre de Mama Yemo",
+        caption: "Un poste équipé pour les séances de dialyse",
+        credit: photoCredit,
+      },
+      {
+        id: "mama-yemo-batiment",
+        src: `${archiveImages}/mama-yemo-facade.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-facade.jpg`,
+        alt: "Vue extérieure du bâtiment du centre de dialyse à Kinshasa",
+        caption: "Le bâtiment qui abrite le centre",
+        credit: photoCredit,
+      },
+      {
+        id: "mama-yemo-traitement-eau",
+        src: `${archiveImages}/mama-yemo-traitement-eau.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-traitement-eau.jpg`,
+        alt: "Cuve bleue, tuyauterie et appareils dans le local de traitement de l’eau du centre de dialyse",
+        caption: "Le traitement de l’eau",
+        credit: "Archives du projet · DSCN1279",
+      },
+      {
+        id: "mama-yemo-couloir",
+        src: `${archiveImages}/mama-yemo-couloir.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-couloir.jpg`,
+        alt: "Couloir du centre de dialyse avec murs repeints et sol carrelé",
+        caption: "La circulation intérieure",
+        credit: "Archives du projet · DSCN1281",
+      },
+      {
+        id: "mama-yemo-salle-reunion",
+        src: `${archiveImages}/mama-yemo-salle-reunion.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-salle-reunion.jpg`,
+        alt: "Table de réunion et chaises dans une salle du centre de dialyse",
+        caption: "La salle de réunion",
+        credit: "Archives du projet · DSCN1285",
+      },
+      {
+        id: "mama-yemo-local-electrique",
+        src: `${archiveImages}/mama-yemo-local-electrique.jpg`,
+        detailSrc: `${archiveImages}/details/mama-yemo-local-electrique.jpg`,
+        alt: "Coffrets et câblage dans un local technique de Mama Yemo",
+        caption: "Les installations électriques",
+        credit: "Archives du projet · DSCN1270",
+      },
+    ],
+  },
+  {
+    id: "kintambo",
+    slug: "hopital-kintambo",
+    name: "Les soins intensifs de Kintambo",
+    location: "Kinshasa, RDC",
+    summary: "Une salle de soins intensifs réhabilitée et équipée avec du mobilier hospitalier récupéré au CHU d’Amiens puis acheminé via Matadi.",
+    status: "completed",
+    publicationStatus: "published",
+    updatedAt: "2026-12-17",
+    schoolIds: [],
+    archive: {
+      period: "Projet lancé en 2015",
+      attribution: "Projet mené avec l’hôpital de Kintambo et les autorités provinciales. L’AFMED a facilité le contact avec le CHU d’Amiens.",
+      sources: [
+        "Rapport de réhabilitation de la salle des soins intensifs de l’Hôpital général de référence de Kintambo, pages 2 à 4 du PDF.",
+        "Annexes 3 et 4 du rapport, photographies de la récupération du mobilier à Amiens et pièces relatives à son transport jusqu’à Kinshasa.",
+        "Annexe 1 du rapport, vue de la salle avant le lancement du projet, page 6 du PDF.",
+        "Archives photographiques de la salle, janvier et décembre 2016, puis février 2018.",
+      ],
+      comparisons: [
+        {
+          id: "kintambo-salle",
+          title: "La salle de soins intensifs",
+          before: {
+            id: "kintambo-avant-travaux",
+            src: `${archiveImages}/kintambo-avant-travaux.jpg`,
+            alt: "Salle de soins intensifs de Kintambo avant la réhabilitation, avec ses anciens murs et ses poutres apparentes",
+            caption: "Avant les travaux · janvier 2016",
+            credit: "Archives du projet · IMG_20160120_105711",
+          },
+          intermediate: {
+            id: "kintambo-salle-renovee",
+            src: `${archiveImages}/kintambo-salle-renovee.jpg`,
+            detailSrc: `${archiveImages}/details/kintambo-salle-renovee.jpg`,
+            alt: "La même salle en décembre 2016, avec murs, plafond et fenêtres remis en état",
+            caption: "Après les travaux · décembre 2016",
+            credit: "Archives du projet · 20161202_133950",
+          },
+          after: {
+            id: "kintambo-salle-equipee",
+            ...intensiveCareRoom,
+            caption: "Salle équipée · février 2018",
+          },
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "Réhabiliter la salle de soins intensifs",
+        text: "L’hôpital et les partenaires ont retenu une première phase centrée sur la salle de soins intensifs, avec des espaces dédiés à la médecine interne et à la chirurgie.",
+      },
+      {
+        title: "Acheminer les lits d’Amiens à Kinshasa",
+        text: "L’Association des anciens de la Faculté de médecine de l’Université de Kinshasa (AFMED) a facilité le contact avec le CHU d’Amiens. Le mobilier récupéré comprend principalement des lits. Les pièces annexées documentent le transport maritime, le dédouanement et le transport routier de Matadi à Kinshasa.",
+      },
+      {
+        title: "Équiper la salle réhabilitée",
+        text: "Le rapport indique qu’un premier lot de mobilier a été installé dans la salle réhabilitée. Une partie du matériel a été stockée sur place pour l’équipement ultérieur de salles d’hospitalisation.",
+      },
+    ],
+    image: intensiveCareRoom,
+    gallery: [
+      {
+        id: "kintambo-lit",
+        src: `${archiveImages}/kintambo-lit.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-lit.jpg`,
+        alt: "Lit hospitalier installé près d’un paravent à Kintambo",
+        caption: "Le mobilier installé dans la salle",
+        credit: photoCredit,
+      },
+      {
+        id: "kintambo-pavillon",
+        src: `${archiveImages}/kintambo-pavillon.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-pavillon.jpg`,
+        alt: "Façade d’un pavillon de l’hôpital général de référence de Kintambo",
+        caption: "Vue extérieure du pavillon",
+        credit: photoCredit,
+      },
+      {
+        id: "kintambo-lits-matadi",
+        src: `${archiveImages}/kintambo-lits-matadi.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-lits-matadi.jpg`,
+        alt: "Châssis de lits hospitaliers devant un conteneur ouvert à Matadi",
+        caption: "La réception des lits à Matadi",
+        credit: "Archives du projet · IMG_20151230_124850",
+      },
+      {
+        id: "kintambo-bureau-infirmiers",
+        src: `${archiveImages}/kintambo-bureau-infirmiers.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-bureau-infirmiers.jpg`,
+        alt: "Bureau des infirmiers avec une fenêtre donnant sur le service",
+        caption: "Le bureau des infirmiers",
+        credit: "Archives du projet · IMG_20180202_1617159",
+      },
+      {
+        id: "kintambo-armoire",
+        src: `${archiveImages}/kintambo-armoire.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-armoire.jpg`,
+        alt: "Armoire vitrée et point d’eau dans une salle réhabilitée de l’hôpital",
+        caption: "Le rangement et le point d’eau",
+        credit: "Archives du projet · IMG_20180202_1621342",
+      },
+      {
+        id: "kintambo-galerie-couverte",
+        src: `${archiveImages}/kintambo-galerie-couverte.jpg`,
+        detailSrc: `${archiveImages}/details/kintambo-galerie-couverte.jpg`,
+        alt: "Galerie extérieure couverte le long d’un pavillon de Kintambo",
+        caption: "La galerie couverte du pavillon",
+        credit: "Archives du projet · IMG_20180202_1623506",
+      },
+    ],
+  },
+];

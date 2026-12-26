@@ -1,4 +1,4 @@
-import type { GalleryImage } from "./gallery";
+import type { GalleryImage, ImageComparison } from "./gallery";
 export interface Project {
   id: string;
   slug: string;
@@ -9,7 +9,13 @@ export interface Project {
   publicationStatus: "draft" | "published";
   sections: { title: string; text: string }[];
   schoolIds: string[];
-  image?: { src: string; alt: string };
+  image?: Pick<GalleryImage, "src" | "detailSrc" | "alt" | "credit">;
   gallery?: GalleryImage[];
+  archive?: {
+    period: string;
+    attribution: string;
+    sources: string[];
+    comparisons?: readonly ImageComparison[];
+  };
   updatedAt: string;
 }
