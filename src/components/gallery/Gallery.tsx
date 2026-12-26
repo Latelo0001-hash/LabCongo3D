@@ -4,8 +4,10 @@ import GalleryItem from "./GalleryItem";
 import Lightbox from "./Lightbox";
 export default function Gallery({
   images,
+  labels,
 }: {
   images: readonly GalleryImage[];
+  labels?: readonly string[];
 }) {
   const [active, setActive] = useState<number | null>(null);
   if (!images.length) return null;
@@ -16,6 +18,7 @@ export default function Gallery({
           <GalleryItem
             key={image.id}
             image={image}
+            label={labels?.[index]}
             onOpen={() => setActive(index)}
           />
         ))}

@@ -9,6 +9,8 @@ export default function Photo({
   eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const [useThumbnail, setUseThumbnail] = useState(false);
+  const detail = eager && !useThumbnail ? image.detailSrc : undefined;
   return failed ? (
     <div
       className="photo-unavailable"
@@ -20,11 +22,14 @@ export default function Photo({
     </div>
   ) : (
     <img
-      src={image.src}
+      src={detail ?? image.src}
       alt={image.alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (detail) setUseThumbnail(true);
+        else setFailed(true);
+      }}
       draggable={false}
     />
   );

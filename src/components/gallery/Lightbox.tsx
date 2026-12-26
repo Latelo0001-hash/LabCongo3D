@@ -2,6 +2,8 @@ import { useEffect, useId, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryImage } from "../../types/gallery";
 import Photo from "./Photo";
+import ZoomablePhoto from "./ZoomablePhoto";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 interface Props {
   images: readonly GalleryImage[];
   index: number;
@@ -12,6 +14,7 @@ export default function Lightbox({ images, index, onChange, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const image = images[index];
+  const touchLayout = useMediaQuery("(max-width: 760px), (pointer: coarse)");
   useEffect(() => {
     const dialog = ref.current;
     const previousFocus =
@@ -85,9 +88,13 @@ export default function Lightbox({ images, index, onChange, onClose }: Props) {
           </button>
         </header>
         <figure>
-          <div className="lightbox-image">
-            <Photo key={image.src} image={image} eager />
-          </div>
+          {touchLayout ? (
+            <ZoomablePhoto key={image.src} image={image} />
+          ) : (
+            <div className="lightbox-image">
+              <Photo key={image.src} image={image} eager />
+            </div>
+          )}
           <figcaption>
             <span>{image.caption ?? image.alt}</span>
             {image.credit && (

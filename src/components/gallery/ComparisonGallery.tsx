@@ -1,11 +1,13 @@
 import { useId, useState } from "react";
-import type { PhotoComparison } from "../../types/gallery";
+import type { ImageComparison } from "../../types/gallery";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import Gallery from "./Gallery";
 export default function ComparisonGallery({
   comparisons,
+  layout = "slider",
 }: {
-  comparisons: readonly PhotoComparison[];
+  comparisons: readonly ImageComparison[];
+  layout?: "slider" | "side-by-side";
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const selectId = useId();
@@ -14,7 +16,21 @@ export default function ComparisonGallery({
   if (!current) return null;
   return (
     <div className="comparison-gallery">
-      {comparisons.length > 1 && (
+      {comparisons.length > 1 && layout === "side-by-side" && (
+        <div className="comparison-categories" role="group" aria-label="Choisir une comparaison">
+          {comparisons.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === current.id}
+              onClick={() => setSelected(item.id)}
+            >
+              {item.title}
+            </button>
+          ))}
+        </div>
+      )}
+      {comparisons.length > 1 && layout === "slider" && (
         <div className="comparison-select">
           <label htmlFor={selectId}>Choisir une comparaison</label>
           <select
@@ -30,8 +46,12 @@ export default function ComparisonGallery({
           </select>
         </div>
       )}
-      <BeforeAfterSlider key={`slider-${current.id}`} comparison={current} />
-      <Gallery key={current.id} images={[current.before, current.after]} />
+      {layout === "slider" && <BeforeAfterSlider key={current.id} comparison={current} />}
+      <Gallery
+        key={`photos-${current.id}`}
+        images={[current.before, current.after]}
+        labels={layout === "side-by-side" ? ["Avant", "Après"] : undefined}
+      />
     </div>
   );
 }

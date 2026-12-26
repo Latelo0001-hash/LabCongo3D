@@ -1,11 +1,11 @@
 import { useId, useState } from "react";
 import type { PointerEvent } from "react";
 import { ChevronsLeftRight, ImageOff } from "lucide-react";
-import type { PhotoComparison } from "../../types/gallery";
+import type { ImageComparison } from "../../types/gallery";
 export default function BeforeAfterSlider({
   comparison,
 }: {
-  comparison: PhotoComparison;
+  comparison: ImageComparison;
 }) {
   const [position, setPosition] = useState(50);
   const [failed, setFailed] = useState(false);
