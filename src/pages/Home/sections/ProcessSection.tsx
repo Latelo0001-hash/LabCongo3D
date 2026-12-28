@@ -18,7 +18,7 @@ export default function ProcessSection() {
           decoding="async"
         />
       </div>
-      <ApproachContent eyebrow="03 — Notre approche" />
+      <ApproachContent eyebrow="03 — Notre approche" short />
     </div>
   );
 }

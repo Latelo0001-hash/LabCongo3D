@@ -41,7 +41,7 @@ export default function ProgressionPath({ items = pathway }: { items?: readonly 
     <ol ref={steps} className="progression-steps">{items.map((step, index) => <li key={step.id} id={step.id} className={index === active ? "is-current" : undefined}>
       <span className="progression-step-number">{step.number} / {String(items.length).padStart(2, "0")}</span>
       <h3>{step.title}</h3>
-      <p className="progression-tagline">{step.tagline}</p>
+      {step.tagline && <p className="progression-tagline">{step.tagline}</p>}
       <p>{step.text}</p>
     </li>)}</ol>
   </div>;
