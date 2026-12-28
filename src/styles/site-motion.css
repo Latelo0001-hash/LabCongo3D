@@ -1,14 +1,17 @@
-/* Interactions communes, sans toucher aux caméras ni aux séquences vidéo. */
+/* Interactions communes, sans toucher aux caméras ni aux séquences vidéo. Seules les cartes qui mènent quelque part
+   réagissent au survol (choix de l'utilisateur, 28 décembre 2026) : une carte de simple information ne doit pas faire
+   croire qu'on peut cliquer dessus. Les cartes de l'équipe ont leur propre effet (cards.css). */
 @media (prefers-reduced-motion: no-preference) {
-  #main :is(.shared-approach-cards article, .public-indicators article, .architecture-stats article, .diagnosis-grid article, .support-options article, .home-event-card, .home-journal-card) {
-    transition: box-shadow .28s ease, border-color .28s ease;
+  #main :is(.support-options article, .equipment-grid > article) {
+    transition: translate .45s ease, box-shadow .3s ease, border-color .3s ease;
   }
   #main .text-link > svg { transition: translate .4s ease; }
   #main :is(input, textarea, select) { transition: border-color .2s ease, box-shadow .2s ease; }
   #main :is(input, textarea, select):focus-visible { box-shadow: 0 0 0 3px #0054a61f; }
   #main details[open] > :not(summary) { animation: site-detail-open .45s ease-out; }
   @media (hover: hover) and (pointer: fine) {
-    #main :is(.shared-approach-cards article, .public-indicators article, .architecture-stats article, .diagnosis-grid article, .support-options article, .home-event-card, .home-journal-card):hover {
+    #main :is(.support-options article, .equipment-grid > article):is(:hover, :focus-within) {
+      translate: 0 -5px;
       box-shadow: 0 16px 38px #031b4e1c;
       border-color: #0054a64d;
     }
@@ -16,11 +19,7 @@
   }
 }
 @keyframes site-detail-open { from { opacity: .65; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #main :is(.shared-approach-cards article, .public-indicators article, .architecture-stats article, .home-event-card, .home-journal-card) { transition: translate .45s ease, box-shadow .3s ease; }
-  #main :is(.shared-approach-cards article, .public-indicators article, .architecture-stats article, .home-event-card, .home-journal-card):hover { translate: 0 -5px; }
-}
 
 /* Les libellés doivent pouvoir tenir dans les cartes étroites. */
-#main :is(.shared-approach-cards article, .public-indicators article, .home-event-card, .home-journal-card) { min-width: 0; }
-#main :is(.shared-approach-cards, .public-indicators, .home-event-card, .home-journal-card) :is(h3, p, a) { overflow-wrap: break-word; }
+#main :is(.shared-approach-cards article, .public-indicators article) { min-width: 0; }
+#main :is(.shared-approach-cards, .public-indicators) :is(h3, p, a) { overflow-wrap: break-word; }
