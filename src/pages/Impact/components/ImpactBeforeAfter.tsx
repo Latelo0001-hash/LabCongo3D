@@ -17,7 +17,7 @@ import "../impactBeforeAfter.css";
 // scène ; `focus` (0–1) est le point de l'image gardé à l'écran quand elle est recadrée sur les côtés. Sur téléphone, où
 // l'image remplit l'écran, la caméra la parcourt plutôt de gauche à droite (`--pan`), pour qu'on la voie en entier.
 type Placement = { left: number; top: number; width: number; height: number };
-type Step = { comparison: string; mode: "wipe" | "fade"; focus: number; before?: Placement; intermediate?: Placement };
+type Step = { comparison: string; mode: "wipe" | "fade"; focus: number; panorama?: boolean; before?: Placement; intermediate?: Placement };
 const steps: readonly Step[] = [
   // Kintambo : photo carrée (janvier) et photo 16:9 (décembre) de la même salle, recalées sur le mur du fond.
   {
@@ -28,9 +28,9 @@ const steps: readonly Step[] = [
     intermediate: { left: -14.1, top: -15.6, width: 155.5, height: 131.2 },
   },
   { comparison: "mama-yemo-salle", mode: "wipe", focus: 0.73 },
-  { comparison: "kimbuta-cour", mode: "fade", focus: 0.5 },
-  { comparison: "kimbuta-facades", mode: "fade", focus: 0.55 },
-  { comparison: "kimbuta-classes", mode: "fade", focus: 0.62 },
+  { comparison: "kimbuta-cour", mode: "fade", focus: 0.5, panorama: true },
+  { comparison: "kimbuta-facades", mode: "fade", focus: 0.55, panorama: true },
+  { comparison: "kimbuta-classes", mode: "fade", focus: 0.62, panorama: true },
 ];
 
 // Défilement par lieu, en hauteurs d'écran (garder les passages sans texte courts).
@@ -39,13 +39,19 @@ const enter = 0.14; // fondu d'un lieu sur le précédent
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const seg = (t: number, from: number, to: number) => clamp((t - from) / (to - from));
 
-type Chapter = { step: Step; comparison: ImageComparison; project: Project };
+type Chapter = { step: Step; comparison: ImageComparison; project: Project; start: number; duration: number };
 
 function chaptersFrom(projects: readonly Project[]): Chapter[] {
+  let start = 0;
   return steps.flatMap((step) => {
     for (const project of projects) {
       const comparison = project.archive?.comparisons?.find((item) => item.id === step.comparison);
-      if (comparison) return [{ step, comparison, project }];
+      if (comparison) {
+        const duration = step.panorama ? 2.2 : 1;
+        const chapter = { step, comparison, project, start, duration };
+        start += duration;
+        return [chapter];
+      }
     }
     return [];
   });
@@ -137,6 +143,7 @@ export default function ImpactBeforeAfter({
       window.innerHeight < 500,
   );
   const count = chapters.length;
+  const total = chapters.reduce((sum, chapter) => sum + chapter.duration, 0);
 
   useEffect(() => {
     if (still || !count) return;
@@ -161,26 +168,35 @@ export default function ImpactBeforeAfter({
       const bounds = node.getBoundingClientRect();
       if (bounds.bottom < -100 || bounds.top > window.innerHeight + 100) return;
       const span = bounds.height - height;
-      const t = span > 0 ? clamp((top - bounds.top) / span) * count * 0.999 : 0;
-      chapters.forEach(({ comparison }, i) => {
+      const t = span > 0 ? clamp((top - bounds.top) / span) * total : 0;
+      chapters.forEach(({ comparison, step, start, duration }, i) => {
         const place = places.current[i];
         const text = texts.current[i];
         if (!place) return;
         // Le lieu i apparaît sur le précédent juste avant son tour, puis reste dessous jusqu'à ce que le suivant le couvre.
-        const shown = i === 0 ? 1 : seg(t, i - enter, i);
-        const covered = i < count - 1 && t >= i + 1;
+        const end = start + duration;
+        const shown = i === 0 ? 1 : seg(t, start - enter, start);
+        const covered = i < count - 1 && t >= end;
         place.style.setProperty("--show", String(covered ? 0 : shown));
-        const reveal = seg(t, i + 0.08, i + (comparison.intermediate ? 0.38 : 0.7));
-        const equipped = comparison.intermediate ? seg(t, i + 0.52, i + 0.82) : 0;
+        const elapsed = t - start;
+        const reveal = step.panorama
+          ? seg(elapsed, 0.95, 1.15)
+          : seg(elapsed, 0.08, comparison.intermediate ? 0.38 : 0.7);
+        const equipped = comparison.intermediate ? seg(elapsed, 0.52, 0.82) : 0;
         place.style.setProperty("--reveal", reveal.toFixed(4));
         if (comparison.intermediate) place.style.setProperty("--equipped", equipped.toFixed(4));
-        // Légère avancée de la caméra, à vitesse constante, qui continue pendant les fondus.
-        place.style.setProperty("--zoom", (1 + 0.05 * seg(t, i - enter, i + 1)).toFixed(4));
-        // Sur téléphone, la caméra parcourt l'image de gauche à droite pendant tout le lieu (voir le CSS).
-        place.style.setProperty("--pan", seg(t, i - enter, i + 1).toFixed(4));
+        if (step.panorama) {
+          // Chaque vue reste entière à son extrémité pendant le fondu.
+          place.style.setProperty("--pan-before", `${100 * seg(elapsed, 0.06, 0.9)}%`);
+          place.style.setProperty("--pan-after", `${100 * seg(elapsed, 1.2, 2.01)}%`);
+        } else {
+          const pan = seg(t, start - enter, end);
+          place.style.setProperty("--zoom", (1 + 0.05 * pan).toFixed(4));
+          place.style.setProperty("--pan", pan.toFixed(4));
+        }
         if (!text) return;
-        const on = i === 0 ? 1 : seg(t, i - 0.07, i);
-        const off = i === count - 1 ? 0 : seg(t, i + 1 - enter, i + 1 - 0.08);
+        const on = i === 0 ? 1 : seg(t, start - 0.07, start);
+        const off = i === count - 1 ? 0 : seg(t, end - enter, end - 0.08);
         const visible = Math.min(on, 1 - off);
         text.style.setProperty("--text", visible.toFixed(3));
         text.style.visibility = visible > 0 ? "visible" : "hidden";
@@ -207,7 +223,7 @@ export default function ImpactBeforeAfter({
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", resize);
     };
-  }, [still, count, chapters]);
+  }, [still, count, chapters, total]);
 
   if (!count) return null;
 
@@ -225,14 +241,14 @@ export default function ImpactBeforeAfter({
           <StaticBeforeAfter chapters={chapters} />
         </div>
       ) : (
-        <div className={contained ? "iba-track container" : "iba-track"} ref={track} style={{ "--places": count, "--per": per } as CSSProperties}>
-          {chapters.map(({ project }, index) =>
+        <div className={contained ? "iba-track container" : "iba-track"} ref={track} style={{ "--places": total, "--per": per } as CSSProperties}>
+          {chapters.map(({ project, start }, index) =>
             chapters.findIndex((item) => item.project.id === project.id) === index ? (
               <span
                 key={project.id}
                 id={`avant-apres-${project.id}`}
                 className="iba-anchor"
-                style={{ "--at": index } as CSSProperties}
+                style={{ "--at": start } as CSSProperties}
                 aria-hidden="true"
               />
             ) : null,
@@ -242,7 +258,7 @@ export default function ImpactBeforeAfter({
               {chapters.map(({ comparison, step }, index) => (
                 <div
                   key={comparison.id}
-                  className={`iba-place is-${step.mode}`}
+                  className={`iba-place is-${step.mode}${step.panorama ? " is-panorama" : ""}`}
                   ref={(node) => {
                     places.current[index] = node;
                   }}

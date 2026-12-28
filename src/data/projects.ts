@@ -43,6 +43,7 @@ export const projects: readonly Project[] = [
           before: {
             id: "kimbuta-facades-avant",
             src: `${archiveImages}/kimbuta-facades-avant.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-facades-avant-restauree.jpg`,
             alt: "Façade du bloc des classes avant la réhabilitation, avec des murs bleus dégradés",
             caption: "Avant les travaux",
             credit: "Archives du projet · École Kimbuta suite et fin, 03:09",
@@ -50,6 +51,7 @@ export const projects: readonly Project[] = [
           after: {
             id: "kimbuta-facades-apres",
             src: `${archiveImages}/kimbuta-facades-apres.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-facades-apres-restauree.jpg`,
             alt: "Bloc des classes après la réhabilitation, avec les façades grises et la toiture verte",
             caption: "Après la réhabilitation",
             credit: "Archives du projet · École Kimbuta suite et fin, 03:09",
@@ -79,6 +81,7 @@ export const projects: readonly Project[] = [
           before: {
             id: "kimbuta-cour-avant",
             src: `${archiveImages}/kimbuta-cour-avant.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-cour-avant-restauree.jpg`,
             alt: "Cour en terre devant les deux blocs de classes avant les travaux",
             caption: "Avant les travaux",
             credit: "Archives du projet · École Kimbuta doc bon, 04:00",
@@ -86,6 +89,7 @@ export const projects: readonly Project[] = [
           after: {
             id: "kimbuta-cour-apres",
             src: `${archiveImages}/kimbuta-cour-apres.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-cour-apres-restauree.jpg`,
             alt: "Cour et aire aménagée devant les blocs de classes réhabilités",
             caption: "Après la réhabilitation",
             credit: "Archives du projet · École Kimbuta doc bon, 04:00",
@@ -310,6 +314,7 @@ export const projects: readonly Project[] = [
           before: {
             id: "kintambo-avant-travaux",
             src: `${archiveImages}/kintambo-avant-travaux.jpg`,
+            detailSrc: `${archiveImages}/details/kintambo-avant-travaux-restauree.jpg`,
             alt: "Salle de soins intensifs de Kintambo avant la réhabilitation, avec ses anciens murs et ses poutres apparentes",
             caption: "Avant les travaux · janvier 2016",
             credit: "Archives du projet · IMG_20160120_105711",

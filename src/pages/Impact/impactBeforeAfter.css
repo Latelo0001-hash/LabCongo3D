@@ -27,7 +27,7 @@
 #main.indran-public .editorial-page > section.impact-before-after:has(.iba-track) { padding-block: 0; }
 .home-content .impact-before-after:has(.iba-track) { padding-block: clamp(24px, 4vw, 40px); }
 
-/* Piste de défilement : la scène reste fixe pendant (lieux × --per) écrans. */
+/* Piste de défilement : chaque lieu peut occuper plusieurs unités de défilement. */
 /* La scène a la largeur de la section, pas celle de l'écran (archives de faible définition). --stage-h / --stage-top :
    sa hauteur et le décalage qui la centre à l'écran, mesurés dans le composant. */
 .iba-track { position: relative; height: calc(var(--stage-h, 100svh) + var(--places) * var(--per) * 100svh); }
@@ -71,6 +71,18 @@
 .iba-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .iba-layer img.iba-placed { position: absolute; max-width: none; object-fit: fill; }
 .iba-place.is-fade .iba-after { opacity: var(--reveal); }
+/* Les panoramas utilisent le cadre réel pour parcourir chaque photo jusqu'au dernier bord. */
+.iba-place.is-panorama .iba-canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.iba-place.is-panorama .iba-layer img {
+  object-position: var(--pan-before, 0%) var(--pan-before, 0%);
+}
+.iba-place.is-panorama .iba-after img {
+  object-position: var(--pan-after, 0%) var(--pan-after, 0%);
+}
 .iba-place.is-wipe .iba-after { clip-path: inset(0 calc(var(--w) - var(--line1)) 0 0); }
 .iba-equipped { opacity: var(--equipped, 0); }
 .iba-place.is-wipe .iba-equipped { opacity: 1; clip-path: inset(0 calc(var(--w) - var(--line2)) 0 0); }
@@ -90,6 +102,7 @@
 /* Rendu des archives, comme dans les albums. */
 .impact-before-after img[src^="/images/realisations/"] { filter: brightness(1.05) contrast(1.04) saturate(1.06); }
 .impact-before-after img[src^="/images/realisations/kimbuta-"] { filter: url(#iba-film-detail) contrast(1.06) saturate(1.1); }
+.impact-before-after img[src*="kimbuta-classes-"] { filter: url(#iba-film-detail) contrast(1.09) saturate(1.06); }
 .impact-before-after img[src*="salle-renovee.jpg"] { filter: brightness(1.13) contrast(1.03) saturate(1.06); }
 
 /* Voile sombre côté texte, comme dans le film d'ouverture. */
