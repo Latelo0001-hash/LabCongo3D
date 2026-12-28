@@ -21,14 +21,14 @@ ws.addEventListener('message', (e) => {
 const send = (method, params = {}) => new Promise((resolve) => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params })); });
 const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
 await send('Page.enable'); await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1072, deviceScaleFactor: 1, mobile: false });
+await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url });
 const ready = await evaluate(`new Promise((resolve) => { const t0 = Date.now(); const tick = () => window.installation?.ready || Date.now() - t0 > 60000 ? resolve(Boolean(window.installation?.ready)) : setTimeout(tick, 250); tick(); })`);
 if (!ready) console.log('scène non prête après 60 s');
 await sleep(500);
 for (const [i, t] of marks.entries()) {
   await evaluate(`window.installation.set(${t})`);
-  const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1920, height: 1072, scale: 1 } });
+  const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1920, height: 1080, scale: 1 } });
   writeFileSync(`${out}/${String(i).padStart(4, '0')}.png`, Buffer.from(shot.result.data, 'base64'));
 }
 console.log(`${marks.length} images`, errors.length ? `\n${errors.slice(0, 5).join('\n')}` : 'aucune erreur');

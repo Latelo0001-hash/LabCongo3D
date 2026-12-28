@@ -13,16 +13,16 @@ const arrival = `${media}-arrivee-v2`;
 // l'ouverture depuis une fente centrale) ; une image reste toujours à l'écran. `play` : plage où une vidéo avance
 // (l'installation finit avant que la leçon n'apparaisse). L'utilisateur a retiré du film les photos du laboratoire
 // équipé et de la classe, qui suivaient l'installation : elles ne servent plus qu'à la version fixe.
-// L'installation : les caisses du laboratoire s'ouvrent et le matériel 3D se pose sur les paillasses, comme la collecte
-// du film d'ouverture à l'envers (rendue à l'avance par scripts/installation : une seconde scène 3D en direct ferait
-// décrocher les téléphones). La salle s'équipe de gauche à droite ; sur un écran étroit, qui n'en montre qu'un quart, le
+// L'installation, refaite le 28 décembre 2026 dans la salle jaune de la leçon (à la demande de l'utilisateur) : les
+// caisses posées dans l'allée s'ouvrent et le matériel 3D se pose sur les tables, comme la collecte du film d'ouverture à
+// l'envers (rendue à l'avance par scripts/installation : une seconde scène 3D en direct ferait décrocher les téléphones). La salle s'équipe de gauche à droite ; sur un écran étroit, qui n'en montre qu'un quart, le
 // cadre suit le matériel (`pan` : repères [avancement de la vidéo, position horizontale en %]) et l'installation dure
 // plus longtemps, pour que ce glissement reste lent.
 type Shot = { name: string; small?: boolean; src: string; poster: string; from: number; play: readonly [number, number]; pan?: readonly (readonly [number, number])[]; position: string };
 const shots: Shot[] = [
   { name: 'portes', small: true, src: `${arrival}.mp4`, poster: `${arrival}.jpg`, from: 0, play: [.02, 1.4], position: '49% 50%' },
-  { name: 'installation', small: true, src: `${media}-installation-labels-v2.mp4`, poster: `${media}-installation-labels-v2.png`, from: 1.2, play: schoolInstallation.play, pan: [[0, 50], [.14, 50], [.4, 4], [.48, 4], [.96, 100]], position: '50% 50%' },
-  { name: 'lecon', src: `${media}-lecon.mp4`, poster: `${media}-lecon.jpg`, from: 2.45, play: [2.5, 3.2], position: '50% 50%' },
+  { name: 'installation', small: true, src: `${media}-installation-v3.mp4`, poster: `${media}-installation-v3.jpg`, from: 1.2, play: schoolInstallation.play, pan: [[0, 50], [.14, 50], [.36, 6], [.42, 6], [.92, 93]], position: '50% 50%' },
+  { name: 'lecon', small: true, src: `${media}-lecon-v2.mp4`, poster: `${media}-lecon-v2.jpg`, from: 2.45, play: [2.5, 3.2], position: '50% 50%' },
 ];
 const reveal = .22;
 const along = (keys: readonly (readonly [number, number])[], t: number) => {
@@ -44,8 +44,8 @@ const captions: Text[] = [
 // Version fixe (mouvements réduits, petit écran en paysage) : un plan par chapitre.
 const stills = [
   { src: `${arrival}.jpg`, alt: 'Image d’illustration générée : un camion portant un conteneur bleu est accueilli dans la cour d’une école, sous le drapeau de la RDC.' },
-  { src: `${media}-labo-equipe.jpg`, alt: 'Image d’illustration générée : le laboratoire rénové d’une école secondaire, paillasses équipées de microscopes, de tubes à essai et de verrerie.' },
-  { src: `${media}-eleves.jpg`, alt: 'Image d’illustration générée : des élèves en blouse blanche et uniforme bleu et blanc travaillent aux microscopes avec leur enseignante.' },
+  { src: `${media}-labo-equipe-v2.jpg`, alt: 'Image d’illustration générée : le laboratoire d’une école secondaire, sous le drapeau de la RDC, tables équipées de microscopes, de tubes à essai et de verrerie.' },
+  { src: `${media}-eleves-v2.jpg`, alt: 'Image d’illustration générée : des élèves en blouse blanche travaillent aux microscopes et prennent des notes, sous le drapeau de la RDC, avec leur enseignante.' },
 ];
 
 const Title = ({ title, accent }: { title: string; accent?: string }) => accent && title.endsWith(accent)

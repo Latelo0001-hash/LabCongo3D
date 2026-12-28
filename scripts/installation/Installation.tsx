@@ -7,67 +7,81 @@ import { photoCamera, prepareBenchMaterials } from '../../src/features/film/phot
 import type { PhotoCalibration } from '../../src/features/film/photoScene';
 import { sceneLoads, useSceneAssets } from '../../src/features/film/sceneAssets';
 import { useRoomEnvironment } from '../../src/features/film/useRoomEnvironment';
+import room from './salle-jaune.jpg';
 
-// Installation du matériel dans le laboratoire de l'école (photo générée par l'utilisateur, 1920 × 1072) : les caisses
-// de la photo s'ouvrent, le matériel s'élève et se pose sur les paillasses. La collecte du film d'ouverture, à l'envers.
-// Rendu image par image (render.mjs), puis intégré au film de l'école comme vidéo pilotée par le défilement.
+// Installation du matériel dans le laboratoire de l'école (photo de la salle jaune générée par l'utilisateur, la même
+// salle que la vidéo de la leçon, ramenée à 1920 × 1080) : trois caisses posées dans l'allée s'ouvrent, le matériel
+// s'élève et se pose sur les tables. La collecte du film d'ouverture, à l'envers. Rendu image par image (render.mjs),
+// puis intégré au film de l'école comme vidéo pilotée par le défilement.
 
-// Calage : point de fuite des paillasses (x 1052, horizon 438), œil à 1,55 m d'après le rapport plateau / pied des
-// paillasses (plateau à 0,9 m). Le champ n'a pas de mesure directe : 48° (vertical), vérifié à l'œil.
-const photo: PhotoCalibration = { width: 1920, height: 1072, fov: 48, horizon: 438, eye: 1.55, bench: .9, origin: new Vector3() };
-const vanishing = { u: 1052, v: 438 };
+const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+
+// Calage (28 décembre 2026) : point de fuite au milieu de l'image (x 960, horizon 471), relevé sur les bords des
+// paillasses murales ; œil à 1,75 m d'après le plateau des tables (0,9 m) et le pied du mur du fond (y 655). Champ 48°
+// (vertical), comme la photo précédente, vérifié à l'œil.
+const photo: PhotoCalibration = { width: 1920, height: 1080, fov: 48, horizon: 471, eye: 1.75, bench: .9, origin: new Vector3() };
+const vanishing = { u: 960, v: 471 };
 const camera = photoCamera(photo);
-// Axe de la salle : la direction du point de fuite, à l'horizontale ; la caméra regarde un peu à gauche de cet axe.
+// Axe de la salle : la direction du point de fuite, à l'horizontale (ici droit devant).
 const axis = new Vector3((vanishing.u - photo.width / 2) / camera.focal, 0, -1 / Math.cos(camera.pitch)).normalize();
 const yaw = Math.atan2(-axis.x, -axis.z);
 
-// Caisses de la photo : bords de la face avant, bas et haut de cette face, arête arrière du dessus (pixels). Le pied de
-// la caisse du fond est caché par celle du milieu : estimé d'après les proportions des deux autres.
-const photoCrates = [
-  { left: 922.5, right: 1147.5, bottom: 995, front: 820, back: 727.5 },
-  { left: 987.5, right: 1092.5, bottom: 707.5, front: 622.5, back: 596 },
-  { left: 1007, right: 1078, bottom: 613, front: 556, back: 544 },
+// Caisses : la photo n'en montre pas ; trois caisses 3D sont posées dans l'allée, entre les rangées de tables (distance
+// de leur face avant en mètres, décalage latéral, largeur, hauteur, longueur). L'allée fait environ 1,7 m de large.
+const aisleCrates = [
+  { depth: 4.3, x: -.05, width: .95, height: .66, length: .72 },
+  { depth: 6.1, x: .12, width: .85, height: .6, length: .66 },
+  { depth: 7.8, x: -.08, width: .8, height: .56, length: .62 },
 ] as const;
 
-// Destinations du matériel : bas de la silhouette sur le plateau et hauteur à l'écran (pixels), caisse de départ, place
-// dans la caisse (repère de la caisse), orientation propre, avancement où l'objet est posé.
-// La salle s'équipe de gauche à droite : sur téléphone, le cadre (un quart de la largeur) glisse dans le même sens et
-// arrive sur chaque paillasse quand son matériel s'y pose (`pan` de l'installation dans SchoolFilm).
-type Spot = { name: string; model: string; u: number; v: number; h: number; crate: number; slot: readonly [number, number]; yaw: number; land: number };
-const spots: Spot[] = [
-  // Paillasse de gauche, au premier plan (vérifié avec `?empreintes`) : plateau de y 645 au bord côté allée, en biais de
-  // (558, 647) à (292, 770) ; évier x 250 à 472, y 668 à 702. Le microscope et la grande fiole tiennent à gauche de
-  // l'évier, le reste sur les bandes libres derrière et devant lui. Rien sous x 102 : un écran 16:10 rogne ce bord.
-  { name: 'L-scope', model: 'Microscope', u: 166, v: 700, h: 155, crate: 0, slot: [-.45, 0], yaw: 0, land: .4 },
-  { name: 'L-flask', model: 'LeftFlask', u: 180, v: 770, h: 120, crate: 0, slot: [.4, -.3], yaw: 0, land: .425 },
-  { name: 'L-rack', model: 'BlueRack', u: 412, v: 664, h: 81, crate: 0, slot: [.4, .3], yaw: 0, land: .45 },
-  { name: 'L-amber', model: 'AmberFlask', u: 285, v: 662, h: 76, crate: 0, slot: [-.1, -.3], yaw: 0, land: .475 },
-  { name: 'L-goggles', model: 'Goggles', u: 305, v: 726, h: 39, crate: 1, slot: [.3, .3], yaw: .3, land: .5 },
-  // Rangées du fond, à gauche : les plateaux se resserrent à l'écran, chaque objet garde sa bande sans masquer celui de
-  // derrière. Ils se posent presque ensemble, au passage du cadre téléphone.
-  { name: 'L2-scope', model: 'Microscope', u: 588, v: 606, h: 100, crate: 1, slot: [.3, -.3], yaw: 0, land: .595 },
-  { name: 'L2-red', model: 'RedFlask', u: 640, v: 606, h: 52, crate: 1, slot: [-.3, 0], yaw: 0, land: .61 },
-  { name: 'L3-rack', model: 'AmberRack', u: 650, v: 552, h: 41, crate: 2, slot: [-.3, .25], yaw: 0, land: .62 },
-  { name: 'L2-yellow', model: 'YellowBeaker', u: 690, v: 606, h: 38, crate: 1, slot: [.3, 0], yaw: 0, land: .63 },
-  { name: 'L3-clear', model: 'ClearFlask', u: 700, v: 553, h: 36, crate: 2, slot: [.3, -.25], yaw: 0, land: .64 },
-  { name: 'L3-beaker', model: 'BlueBeaker', u: 735, v: 549, h: 24, crate: 2, slot: [-.3, -.2], yaw: 0, land: .655 },
-  { name: 'L3-scope', model: 'Microscope', u: 772, v: 547, h: 56, crate: 2, slot: [0, .3], yaw: 0, land: .665 },
-  { name: 'L4-scope', model: 'Microscope', u: 820, v: 526, h: 45, crate: 2, slot: [.3, .3], yaw: 0, land: .68 },
-  { name: 'L5-scope', model: 'Microscope', u: 860, v: 511, h: 37, crate: 2, slot: [-.3, 0], yaw: 0, land: .695 },
-  // Rangées du fond, à droite.
-  { name: 'R5-flask', model: 'RedFlask', u: 1270, v: 512, h: 23, crate: 2, slot: [.3, 0], yaw: 0, land: .765 },
-  { name: 'R4-scope', model: 'Microscope', u: 1305, v: 528, h: 46, crate: 2, slot: [0, -.3], yaw: Math.PI, land: .775 },
-  { name: 'R3-scope', model: 'Microscope', u: 1345, v: 547, h: 56, crate: 2, slot: [.3, -.2], yaw: Math.PI, land: .785 },
-  { name: 'R3-rack', model: 'TubeRack', u: 1398, v: 552, h: 41, crate: 1, slot: [-.3, .3], yaw: 0, land: .8 },
-  { name: 'R2-blue', model: 'BlueFlask', u: 1430, v: 606, h: 52, crate: 1, slot: [0, .3], yaw: 0, land: .81 },
-  { name: 'R4-beaker', model: 'BlueBeaker', u: 1445, v: 530, h: 20, crate: 2, slot: [-.3, .3], yaw: 0, land: .82 },
-  { name: 'R2-rack', model: 'SmallRack', u: 1490, v: 606, h: 34, crate: 1, slot: [0, -.3], yaw: 0, land: .83 },
-  // Paillasse de droite : plateau de y 650 au bord côté allée, en biais depuis (1535, 652) ; évier x 1628 à 1875, y 673 à
-  // 713. Le matériel s'aligne sur la bande libre derrière l'évier (y 650 à 673).
-  { name: 'R-scope', model: 'Microscope', u: 1648, v: 671, h: 151, crate: 0, slot: [0, .35], yaw: Math.PI, land: .87 },
-  { name: 'R-bottle', model: 'WashBottle', u: 1745, v: 664, h: 97, crate: 0, slot: [-.4, .35], yaw: 0, land: .905 },
-  { name: 'R-tubes', model: 'TubeRack', u: 1840, v: 670, h: 84, crate: 0, slot: [0, -.4], yaw: 0, land: .94 },
+// Destinations du matériel : bas de la silhouette sur le plateau (pixels), hauteur réelle (m), caisse de départ, place
+// dans la caisse (repère de la caisse), orientation propre. Tables de la photo (plateau, en pixels) : à gauche y 735–805
+// (x 0–560), 638–662 (x 220–700), 592–606 (x 430–790), 565–574 (x 560–830) ; à droite y 735–805 (x 1340–1880), 638–662
+// (x 1200–1700), 590–606 (x 1130–1490), 563–574 (x 1090–1370). Rien sous x 130 ni au-delà de x 1790 : un écran 16:10 rogne
+// ces bords. La salle s'équipe de gauche à droite : chaque objet se pose quand le cadre du téléphone (un quart de la
+// largeur), qui glisse à vitesse constante, arrive sur lui (`pan` de l'installation dans SchoolFilm).
+type Spot = { name: string; model: string; u: number; v: number; size: number; crate: number; slot: readonly [number, number]; yaw: number };
+const places: Spot[] = [
+  // Gauche, premier rang.
+  { name: 'L-scope', model: 'Microscope', u: 190, v: 795, size: .35, crate: 0, slot: [-.45, 0], yaw: 0 },
+  { name: 'L-flask', model: 'LeftFlask', u: 300, v: 792, size: .27, crate: 0, slot: [.4, -.3], yaw: 0 },
+  { name: 'L-goggles', model: 'Goggles', u: 380, v: 798, size: .09, crate: 0, slot: [.3, .3], yaw: .3 },
+  { name: 'L-rack', model: 'BlueRack', u: 430, v: 765, size: .18, crate: 0, slot: [.4, .3], yaw: 0 },
+  { name: 'L-amber', model: 'AmberFlask', u: 505, v: 790, size: .17, crate: 0, slot: [-.1, -.3], yaw: 0 },
+  // Gauche, rangs du fond.
+  { name: 'L2-scope', model: 'Microscope', u: 330, v: 659, size: .35, crate: 1, slot: [.3, -.3], yaw: 0 },
+  { name: 'L2-red', model: 'RedFlask', u: 450, v: 658, size: .18, crate: 1, slot: [-.3, 0], yaw: 0 },
+  { name: 'L2-yellow', model: 'YellowBeaker', u: 555, v: 658, size: .13, crate: 1, slot: [.3, 0], yaw: 0 },
+  { name: 'L3-scope', model: 'Microscope', u: 525, v: 604, size: .35, crate: 2, slot: [0, .3], yaw: 0 },
+  { name: 'L2-rack', model: 'AmberRack', u: 640, v: 652, size: .18, crate: 1, slot: [-.3, .25], yaw: 0 },
+  { name: 'L3-clear', model: 'ClearFlask', u: 620, v: 603, size: .22, crate: 2, slot: [.3, -.25], yaw: 0 },
+  { name: 'L4-scope', model: 'Microscope', u: 650, v: 573, size: .35, crate: 2, slot: [.3, .3], yaw: 0 },
+  { name: 'L3-beaker', model: 'BlueBeaker', u: 710, v: 603, size: .15, crate: 2, slot: [-.3, -.2], yaw: 0 },
+  { name: 'L4-rack', model: 'TubeRack', u: 760, v: 572, size: .18, crate: 2, slot: [-.3, 0], yaw: 0 },
+  // Droite, rangs du fond.
+  { name: 'R4-scope', model: 'Microscope', u: 1180, v: 573, size: .35, crate: 2, slot: [0, -.3], yaw: Math.PI },
+  { name: 'R3-scope', model: 'Microscope', u: 1240, v: 604, size: .35, crate: 2, slot: [.3, -.2], yaw: Math.PI },
+  { name: 'R4-beaker', model: 'BlueBeaker', u: 1290, v: 572, size: .15, crate: 2, slot: [-.3, .3], yaw: 0 },
+  { name: 'R2-scope', model: 'Microscope', u: 1330, v: 659, size: .35, crate: 1, slot: [0, .3], yaw: Math.PI },
+  { name: 'R3-rack', model: 'TubeRack', u: 1360, v: 603, size: .18, crate: 1, slot: [-.3, .3], yaw: 0 },
+  { name: 'R3-flask', model: 'RedFlask', u: 1440, v: 603, size: .18, crate: 2, slot: [.3, 0], yaw: 0 },
+  { name: 'R2-blue', model: 'BlueFlask', u: 1470, v: 657, size: .2, crate: 1, slot: [.3, -.3], yaw: 0 },
+  { name: 'R2-rack', model: 'SmallRack', u: 1600, v: 655, size: .13, crate: 1, slot: [0, -.3], yaw: 0 },
+  // Droite, premier rang.
+  { name: 'R-scope', model: 'Microscope', u: 1450, v: 795, size: .35, crate: 0, slot: [0, .35], yaw: Math.PI },
+  { name: 'R-bottle', model: 'WashBottle', u: 1590, v: 790, size: .22, crate: 0, slot: [-.4, .35], yaw: 0 },
+  { name: 'R-tubes', model: 'TubeRack', u: 1720, v: 788, size: .18, crate: 0, slot: [0, -.4], yaw: 0 },
 ];
+// Hauteur à l'écran d'après la hauteur réelle, et moment où l'objet se pose : quand le cadre du téléphone, qui va de
+// x 335 (avancement .42) à x 1570 (.92) à vitesse constante, est centré sur lui.
+const panKeys = { from: [.42, 335], to: [.92, 1570] } as const;
+// Le matériel à sa taille réelle paraît menu sur ces grandes tables : agrandi d'un tiers pour rester lisible.
+const enlarge = 1.3;
+const spots = places.map((spot) => ({
+  ...spot,
+  h: spot.size * enlarge * (spot.v - photo.horizon) / (photo.eye - photo.bench),
+  land: panKeys.from[0] + clamp((spot.u - panKeys.from[1]) / (panKeys.to[1] - panKeys.from[1])) * (panKeys.to[0] - panKeys.from[0]),
+}));
 
 // Avancement de l'animation, de 0 à 1 : réglé par render.mjs (window.installation.set), qui attend que l'image soit
 // réellement calculée (rendu logiciel : une image avec beaucoup de verre prend plusieurs centaines de millisecondes).
@@ -81,7 +95,6 @@ declare global { interface Window { installation?: { ready: boolean; set: (t: nu
 // son plateau sans déborder.
 const outlines = new URLSearchParams(location.search).has('empreintes');
 
-const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 const seg = (t: number, a: number, b: number) => ease(clamp((t - a) / (b - a)));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -126,7 +139,7 @@ function Lights() {
   useRoomEnvironment();
   const key = useRef<DirectionalLight>(null);
   useEffect(() => {
-    // Soleil par les fenêtres de gauche, haut : les ombres partent vers la droite, comme celles des caisses de la photo.
+    // Jour par les fenêtres de gauche, haut : les ombres partent vers la droite, comme celles des pieds des tables.
     key.current?.position.set(-6, 9, -3);
     key.current?.target.position.set(0, 0, -5);
     key.current?.target.updateMatrixWorld();
@@ -145,8 +158,8 @@ function Scene() {
   const benchFile = useGLTF(sceneLoads.bench[0], false, true);
   const { invalidate, gl, scene, camera: lens } = useThree();
 
-  // Caisses : notre modèle, couvercle fermé, étiré pour recouvrir exactement chaque caisse de la photo.
-  const crates = useMemo(() => photoCrates.map((box) => {
+  // Caisses : notre modèle, couvercle fermé, mis aux dimensions voulues et posé au sol dans l'allée.
+  const crates = useMemo(() => aisleCrates.map((box) => {
     const root = assets.crate.clone(true);
     const lid = root.getObjectByName('CrateLid');
     lid?.position.set(0, .79, 0);
@@ -154,21 +167,8 @@ function Scene() {
     root.updateMatrixWorld(true);
     const size = new Box3().setFromObject(root).getSize(new Vector3());
     const base = -new Box3().setFromObject(root).min.y;
-    const middle = (box.left + box.right) / 2;
-    const foot = camera.onPhoto(middle, box.bottom, 0).point;
-    const width = camera.onPhoto(box.right, box.bottom, 0).point.distanceTo(camera.onPhoto(box.left, box.bottom, 0).point);
-    // Hauteur : celle dont le haut de la face avant tombe sur la ligne relevée.
-    let low = .05, high = 3;
-    for (let i = 0; i < 40; i += 1) {
-      const h = (low + high) / 2;
-      if (camera.photoRow(foot.clone().setY(h)) < box.front) high = h; else low = h;
-    }
-    const height = low;
-    // Profondeur : du haut de la face avant à l'arête arrière du dessus, dans l'axe de la salle.
-    const back = camera.onPhoto(middle, box.back, height).point;
-    const depth = Math.max(.1, back.clone().sub(foot).dot(axis));
-    const scale = new Vector3(width / size.x, height / size.y, depth / size.z);
-    const at = foot.clone().addScaledVector(axis, depth / 2).setY(base * scale.y);
+    const scale = new Vector3(box.width / size.x, box.height / size.y, box.length / size.z);
+    const at = new Vector3(box.x, 0, 0).addScaledVector(axis, box.depth + box.length / 2).setY(base * scale.y);
     root.scale.copy(scale);
     root.position.copy(at);
     root.rotation.set(0, yaw, 0);
@@ -208,16 +208,19 @@ function Scene() {
     });
   }, [benchFile.scene]);
 
-  // Ombres portées : sol de l'allée et plateaux des paillasses.
+  // Ombres portées : plateaux des tables et sol de l'allée.
   const tops = useMemo(() => new BufferGeometry().setFromPoints(
-    [[[0, 640], [600, 640], [600, 790], [0, 790]], [[1490, 640], [1920, 640], [1920, 790], [1490, 790]], [[560, 596], [760, 596], [760, 616], [560, 616]], [[1380, 596], [1560, 596], [1560, 616], [1380, 616]]]
+    [[[0, 735], [560, 735], [560, 810], [0, 810]], [[1340, 735], [1920, 735], [1920, 810], [1340, 810]],
+      [[220, 638], [700, 638], [700, 664], [220, 664]], [[1200, 638], [1700, 638], [1700, 664], [1200, 664]],
+      [[430, 592], [790, 592], [790, 607], [430, 607]], [[1130, 590], [1490, 590], [1490, 607], [1130, 607]],
+      [[560, 565], [830, 565], [830, 575], [560, 575]], [[1090, 563], [1370, 563], [1370, 575], [1090, 575]]]
       .flatMap((quad) => [quad[0], quad[1], quad[2], quad[0], quad[2], quad[3]])
       .map(([u, v]) => camera.onPhoto(u, v, photo.bench + .002).point),
   ), []);
-  // Le sol ne reçoit d'ombres que dans l'allée : les paillasses ne sont pas modélisées, l'ombre des objets posés
-  // dessus traverserait sinon leur plateau jusqu'au sol.
+  // Le sol ne reçoit d'ombres que dans l'allée : les tables ne sont pas modélisées, l'ombre des objets posés dessus
+  // traverserait sinon leur plateau jusqu'au sol.
   const aisle = useMemo(() => new BufferGeometry().setFromPoints(
-    [[520, 1072], [1580, 1072], [1125, 452], [985, 452]].flatMap((_, i, quad) => i < 2 ? [quad[0], quad[i + 1], quad[i + 2]] : [])
+    [[640, 1080], [1300, 1080], [1010, 655], [910, 655]].flatMap((_, i, quad) => i < 2 ? [quad[0], quad[i + 1], quad[i + 2]] : [])
       .map(([u, v]) => camera.onPhoto(u, v, .002).point),
   ), []);
   const floor = useRef<ShadowMaterial>(null);
@@ -299,7 +302,7 @@ function Scene() {
 
 export default function Installation() {
   return <div id="stage">
-    <img src="/media/parcours/ecole-labo.jpg" alt="" />
+    <img src={room} alt="" />
     <Canvas dpr={1} frameloop="demand" shadows="soft" gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}
       camera={{ fov: photo.fov, near: .05, far: 100, position: [0, photo.eye, 0] }}>
       <Rig />
