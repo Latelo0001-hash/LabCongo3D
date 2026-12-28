@@ -9,10 +9,25 @@
 .member-profile-biography { margin-block: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
 .public-content .member-profile-biography h2 { font-size: 1.75rem; margin: 0 0 18px; }
 .public-content .member-profile-biography p { line-height: 1.9; color: var(--muted); white-space: pre-line; }
+.public-content .member-profile-biography p + p { margin-top: 1em; }
 .member-profile .text-link { display: inline-flex; align-items: center; gap: 10px; }
 .member-profile-others { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
 .public-content .member-profile-others h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 16px 0 28px; }
-.member-profile-others ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 850px; padding: 0; margin: 0; list-style: none; }
+/* Les autres membres : une rangée de cartes sur ordinateur ; en dessous de 900 px, une liste de cartes en ligne (portrait
+   à gauche, nom et fonction à droite) pour éviter une carte seule sur sa rangée et des portraits pleine largeur empilés. */
+.member-profile-others ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
+.member-profile-others li:only-child { max-width: 400px; }
+.member-profile-others .team-member .team-member-role { margin-bottom: 20px; }
+@media (max-width: 899px) {
+ .member-profile-others ul { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 640px; }
+ .member-profile-others li:only-child { max-width: none; }
+ .member-profile-others .team-member { flex-direction: row; }
+ .member-profile-others .team-member-photo-frame { flex: 0 0 clamp(112px, 30%, 168px); aspect-ratio: 4 / 5; border-bottom: 0; border-right: 3px solid var(--brand-blue); }
+ .member-profile-others .team-member-caption { min-width: 0; padding: 18px 20px; }
+ .member-profile-others .team-member .team-member-caption h3 { font-size: 1.05rem; line-height: 1.35; }
+ .member-profile-others .team-member .team-member-role { margin-bottom: 0; font-size: .8125rem; line-height: 1.6; }
+ .public-content .member-profile-others .team-member-open { min-height: 40px; margin-top: 14px; padding: 10px 20px; }
+}
 .member-profile-others li { min-width: 0; }
 .member-profile-missing { padding-block: 64px; }
 @media (max-width: 760px) {
@@ -20,5 +35,4 @@
  .member-profile-photo { width: min(100%, 480px); }
  .member-profile-copy { padding-top: 0; }
  .member-profile-others { margin-top: 48px; }
- .member-profile-others ul { grid-template-columns: minmax(0, 1fr); }
 }

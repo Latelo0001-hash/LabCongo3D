@@ -26,3 +26,12 @@
 #main #equipe .hover-reveal-grid .hover-reveal-card .hover-reveal-copy h3 { color: #fff; }
 
 #main #equipe > .motif-field { opacity: .65; }
+
+/* Quatre cartes : une seule rangée sur grand écran, deux rangées de deux sur tablette (pas de carte seule en bas). */
+@media (min-width: 1200px) {
+  #main .hover-reveal-grid:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  #main .hover-reveal-grid:has(> li:nth-child(4):last-child) .hover-reveal-copy { padding: 24px; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  #main .hover-reveal-grid:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

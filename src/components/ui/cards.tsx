@@ -29,7 +29,7 @@ export default function HoverRevealCards({ items, className = "", cardClassName 
       <Link to={item.href} className={`hover-reveal-card ${cardClassName}`} aria-label={`Voir le profil de ${item.title}, ${item.subtitle}`}>
         <img className="hover-reveal-photo" src={item.imageUrl} alt={item.imageAlt}
           srcSet={item.imageSmall && item.imageWidth ? `${item.imageSmall} ${Math.floor(item.imageWidth / 2)}w, ${item.imageUrl} ${item.imageWidth}w` : undefined}
-          sizes="(max-width: 640px) 86vw, (max-width: 1000px) 43vw, 30vw" width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async"
+          sizes="(max-width: 640px) 86vw, (max-width: 1199px) 43vw, 30vw" width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async"
           style={{ objectPosition: item.imagePosition ?? "50% 50%", transform: `scale(${item.imageZoom ?? 1})` }} />
         <div className="hover-reveal-copy"><p>{item.subtitle}</p><h3>{item.title}</h3><span className="hover-reveal-profile">Voir le profil <ArrowUpRight size={18} aria-hidden="true" /></span></div>
       </Link>

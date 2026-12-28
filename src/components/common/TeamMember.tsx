@@ -9,7 +9,7 @@ export default function TeamMember({ member, portraitCrop }: { member: TeamMembe
     <div className="team-member-photo-frame">
       <img className="team-member-photo" src={photo.src}
         srcSet={`${photo.small} ${Math.floor(photo.width / 2)}w, ${photo.src} ${photo.width}w`}
-        sizes="(max-width: 640px) 90vw, (max-width: 1050px) 43vw, 390px"
+        sizes="(max-width: 899px) 168px, (max-width: 1300px) 30vw, 400px"
         alt={`Portrait de ${name}`} width={photo.width} height={photo.height}
         loading="lazy" decoding="async"
         style={{ objectPosition: portraitCrop?.position ?? photo.position, transform: `scale(${portraitCrop?.zoom ?? photo.zoom ?? 1})` }} />
