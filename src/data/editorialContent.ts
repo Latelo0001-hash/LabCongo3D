@@ -17,8 +17,8 @@ export const nationalChallenge = {
   title: "Faire de la richesse du sous-sol une richesse humaine",
   lead: "La RDC a un potentiel minier exceptionnel. Pour en tirer parti, le pays a besoin de personnes formées pour concevoir, construire, exploiter et diriger son industrie.",
   action: "LabCongo veut agir tôt : à l’école, auprès des jeunes.",
-  text: "En pratiquant les sciences, les élèves se préparent aux métiers clés du pays.",
-  conclusion: "Il ne suffit pas d’avoir des emplois en RDC : il faut aussi des Congolais formés pour les postes qualifiés et à responsabilité.",
+  text: "Pratiquer les sciences à l’école prépare aux métiers clés du pays :",
+  conclusion: "Le pays a des emplois. Il lui faut des Congolais formés pour les postes qualifiés.",
 };
 export const association = {
   title: "Former les jeunes aux sciences et aux techniques",

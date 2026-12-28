@@ -18,9 +18,9 @@ import { provinces } from "../../data/provinces";
 // Chiffres officiels du secondaire (Annuaire statistique 2023-2024), calculés depuis les données par province.
 const statCount = new Intl.NumberFormat("fr-FR");
 const nationalFigures = [
-  { value: `${statCount.format(Math.round(miningSummary.pupils / 100000) / 10)} millions`, label: `d’élèves du secondaire dans les ${miningSummary.provinces} provinces minières, près de la moitié des élèves du pays.` },
-  { value: `Moins de ${Math.ceil(miningSummary.maxElectricityElsewhere)}\u00a0%`, label: `des écoles secondaires ont l’électricité dans ${miningSummary.provincesElsewhere} des ${miningSummary.provinces} provinces minières, hors Haut-Katanga et Lualaba.` },
-  { value: "Aucun", label: "chiffre officiel sur les laboratoires scolaires : l’annuaire statistique national ne les recense pas." },
+  { value: `${statCount.format(Math.round(miningSummary.pupils / 100000) / 10)} millions`, label: `d’élèves du secondaire dans les ${miningSummary.provinces} provinces minières : près de la moitié du pays.` },
+  { value: `Moins de ${Math.ceil(miningSummary.maxElectricityElsewhere)}\u00a0%`, label: `des écoles secondaires ont l’électricité dans ${miningSummary.provincesElsewhere} des ${miningSummary.provinces} provinces minières (sauf Haut-Katanga et Lualaba).` },
+  { value: "Aucun", label: "chiffre officiel sur les laboratoires scolaires : l’annuaire national ne les compte pas." },
 ];
 const miningProvinceNames = new Intl.ListFormat("fr", { type: "conjunction" }).format(
   miningProvinceCodes.map((code) => provinces.find((province) => province.code === code)?.name ?? code),
@@ -52,7 +52,7 @@ export default function About() {
     </div>
       <section id="enjeu-national" className="about-national about-national-morph about-national-complete" aria-label="Notre vision · L’enjeu national">
         <div className="container">
-          <ReadingMorphCard title="L’enjeu national" author="Notre vision · République démocratique du Congo" className="national-complete-card"
+          <ReadingMorphCard title="L’enjeu national" author="Notre vision · RDC" className="national-complete-card"
             scenes={[sciencePhotos.minerais, sciencePhotos.materiaux, sciencePhotos.experimentation, sciencePhotos.metiers]}
             stats={[
               { value: `${Math.round(miningSummary.pupils / 100000) / 10} M`, label: "Élèves*" },
@@ -63,9 +63,9 @@ export default function About() {
             expandedContent={<div className="national-card-editorial">
               <div className="national-card-columns">
                 <div><p>{nationalChallenge.text}</p><ul className="national-card-sectors">{strategicFields.map(field => <li key={field}>{field}</li>)}</ul><p>{nationalChallenge.conclusion}</p></div>
-                <div className="national-card-data"><p className="national-card-data-label">* Comprendre les chiffres · 2023–2024</p><ul>{nationalFigures.map(figure => <li key={figure.value}><strong>{figure.value}</strong><span>{figure.label}</span></li>)}</ul></div>
+                <div className="national-card-data"><p className="national-card-data-label">* Les chiffres · 2023–2024</p><ul>{nationalFigures.map(figure => <li key={figure.value}><strong>{figure.value}</strong><span>{figure.label}</span></li>)}</ul></div>
               </div>
-              <p className="national-card-source">Source : <a href={educationSource.url} target="_blank" rel="noreferrer">{educationSource.title}</a>, {educationSource.publisher} (juin 2026), enseignement secondaire. Provinces minières retenues : {miningProvinceNames}.</p>
+              <p className="national-card-source">Source : <a href={educationSource.url} target="_blank" rel="noreferrer">{educationSource.title}</a>, {educationSource.publisher} (juin 2026), secondaire. Provinces minières : {miningProvinceNames}.</p>
             </div>}
             resumeLabel="Notre réponse" onResume={() => navigate("/labcongo-dans-les-ecoles")} width="100%" height="580px" fontHref={null} />
         </div>
