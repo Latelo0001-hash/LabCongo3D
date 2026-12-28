@@ -114,3 +114,11 @@
 @media(max-height:650px) { .mobile-menu .mobile-link-group + .mobile-link-group { margin-top:6px; padding-top:6px; } .mobile-menu .mobile-group-title { margin-bottom:2px; } }
 .mobile-menu nav .mobile-link-group a.mobile-support-link { background: #168047; border-color: #168047; color: #fff; padding-inline: 18px; margin-bottom: 5px; border-radius: 12px; }
 .mobile-menu nav .mobile-link-group a.mobile-support-link:is(:hover, :focus-visible) { background: #106437; border-color: #106437; color: #fff; }
+
+/* Le fond bleuté du menu se fond peu à peu dans le blanc de la page, sans limite de couleur visible. Sur ordinateur,
+   pas de ligne sous le menu ; sur tablette et téléphone, la ligne arrondie reste (choix de l'utilisateur, 2026-12-26).
+   La bordure reste transparente pour garder la hauteur. */
+@media (min-width: 1280px) {
+  .site-header.site-header:not(.home-header) { border-bottom-color: transparent; }
+}
+#main#main.public-content.indran-public { background-image: linear-gradient(to bottom, var(--paper) 0, #fff clamp(180px, 24vh, 280px)); background-repeat: no-repeat; }
