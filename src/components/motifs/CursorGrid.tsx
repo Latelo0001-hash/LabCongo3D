@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 // Grille révélée au passage du curseur, à la manière de movix.fun : la cellule survolée s'allume, ses voisines aussi,
 // puis elles s'éteignent peu à peu derrière le curseur, qu'un halo accompagne. Elle reprend les hexagones du réseau
-// moléculaire de la texture (tuile de 84 × 48). Souris seulement, et rien si les animations sont réduites.
+// moléculaire de la texture (tuile de 84 × 48). Le halo suit aussi le doigt sur écran tactile.
 type Cell = { a: number; b: number };
 
 const fade = 700; // durée d'extinction d'une cellule, en ms
@@ -46,7 +46,7 @@ export function CursorGrid({ color }: { color: string }) {
     const element = canvas.current, field = element?.parentElement;
     const context = element?.getContext("2d");
     if (!element || !field || !context) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const lit = new Map<string, Cell & { life: number }>();
@@ -93,8 +93,7 @@ export function CursorGrid({ color }: { color: string }) {
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(tick); };
 
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+    const move = (event: MouseEvent | Touch) => {
       const rect = field.getBoundingClientRect();
       const x = event.clientX - rect.left, y = event.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
@@ -117,18 +116,41 @@ export function CursorGrid({ color }: { color: string }) {
     };
     const leave = () => { if (!pointer) return; pointer = null; current = null; schedule(); };
 
+    let touching = false;
+    const movePointer = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") move(event);
+    };
+    // Le navigateur interrompt les événements pointer pendant le défilement tactile.
+    const moveTouch = (event: TouchEvent) => {
+      touching = event.touches.length === 1;
+      if (touching) move(event.touches[0]);
+      else leave();
+    };
+    const onScroll = () => { if (!touching) leave(); };
+    const endTouch = () => {
+      touching = false;
+      leave();
+    };
+
     const observer = new ResizeObserver(resize);
     observer.observe(field);
-    window.addEventListener("pointermove", move, { passive: true });
-    // Au défilement, la section glisse sous le curseur : la lumière s'éteint jusqu'au prochain mouvement.
-    window.addEventListener("scroll", leave, { passive: true });
-    document.documentElement.addEventListener("pointerleave", leave);
+    window.addEventListener("pointermove", movePointer, { passive: true });
+    window.addEventListener("touchstart", moveTouch, { passive: true });
+    window.addEventListener("touchmove", moveTouch, { passive: true });
+    window.addEventListener("touchend", endTouch, { passive: true });
+    window.addEventListener("touchcancel", endTouch, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("scroll", leave);
-      document.documentElement.removeEventListener("pointerleave", leave);
+      window.removeEventListener("pointermove", movePointer);
+      window.removeEventListener("touchstart", moveTouch);
+      window.removeEventListener("touchmove", moveTouch);
+      window.removeEventListener("touchend", endTouch);
+      window.removeEventListener("touchcancel", endTouch);
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.removeEventListener("pointerleave", onScroll);
     };
   }, [color]);
   return <canvas ref={canvas} className="motif-cursor" />;

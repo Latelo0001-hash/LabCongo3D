@@ -6,6 +6,9 @@ import type { StoryStore } from "./store";
 import { chapterPhotos } from "./photos";
 import { storyChapters } from "./scenario";
 
+// Avec object-fit: cover, la hauteur du cadre impose aussi une largeur minimale à la photo.
+const storySizes = "(max-width: 760px) max(100vw, 680px), max(65vw, 110vh)";
+
 export default function StoryViewport({
   store,
   staticMode,
@@ -39,7 +42,7 @@ export default function StoryViewport({
       if (!chapter) continue;
       const asset = chapterPhotos[chapter.id];
       const image = new Image();
-      image.sizes = "(max-width: 760px) 100vw, 65vw";
+      image.sizes = storySizes;
       image.srcset = `${asset.small} 640w, ${asset.src} ${asset.width}w`;
       image.src = asset.src;
     }
@@ -55,6 +58,7 @@ export default function StoryViewport({
         <div className="story-photo-frame" ref={frame} key={index}>
           <PhotoImage
             photo={photo}
+            sizes={storySizes}
             className="story-photo"
             priority={visible}
           />
