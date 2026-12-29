@@ -26,4 +26,13 @@
 #main .school-pilot-page .pilot-diagnostic-details ul { margin:0; padding:0 20px 20px; font-size:.8125rem; }
 #main .school-pilot-page #suivi .pilot-publication { margin-top:28px; }
 @media(max-width:760px) { #main .school-pilot-page .pilot-diagnostic-details { grid-template-columns:1fr; } }
-#main.public-content.indran-public .school-pilot-page #effets .shared-approach-cards h3 { color:#fff; }
+#main.public-content.indran-public .school-pilot-page #pourquoi-maintenant .shared-approach-cards h3 { color:#fff; }
+
+/* Projet pilote : les cinq étapes en cartes, comme sur l’accueil (titres seuls, 29 décembre 2026). */
+#main .school-pilot-page .pilot-overview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 40px 0; }
+#main .school-pilot-page .pilot-overview li { padding: 28px; border: 1px solid #d7e4f3; border-radius: 12px; background: #fff; scroll-margin-top: 100px; }
+#main .school-pilot-page .pilot-overview li > span { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #031b4e; color: #fff; font: 800 .8125rem/1 "Nunito", Arial, sans-serif; }
+#main.public-content.indran-public .school-pilot-page #phases .pilot-overview li:nth-child(2) > span { background: #fff200; color: #031b4e; }
+#main .school-pilot-page .pilot-overview h3 { margin: 22px 0 0; font-size: 1.25rem; line-height: 1.3; }
+@media (max-width: 1050px) { #main .school-pilot-page .pilot-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { #main .school-pilot-page .pilot-overview { grid-template-columns: 1fr; } #main .school-pilot-page .pilot-overview li { padding: 24px; } }
