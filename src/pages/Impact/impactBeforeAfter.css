@@ -102,7 +102,7 @@
 /* Rendu des archives, comme dans les albums. */
 .impact-before-after img[src^="/images/realisations/"] { filter: brightness(1.05) contrast(1.04) saturate(1.06); }
 .impact-before-after img[src^="/images/realisations/kimbuta-"] { filter: url(#iba-film-detail) contrast(1.06) saturate(1.1); }
-.impact-before-after img[src*="kimbuta-classes-"] { filter: url(#iba-film-detail) contrast(1.09) saturate(1.06); }
+.impact-before-after img[src$="-restauree.jpg"] { filter: none; }
 .impact-before-after img[src*="salle-renovee.jpg"] { filter: brightness(1.13) contrast(1.03) saturate(1.06); }
 
 /* Voile sombre côté texte, comme dans le film d'ouverture. */

@@ -63,6 +63,7 @@ export const projects: readonly Project[] = [
           before: {
             id: "kimbuta-classes-avant",
             src: `${archiveImages}/kimbuta-classes-avant.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-classes-avant-restauree.jpg`,
             alt: "Bancs endommagés entassés dans une salle de classe avant les travaux",
             caption: "Avant les travaux",
             credit: "Archives du projet · École Kimbuta doc bon, 03:02",
@@ -70,6 +71,7 @@ export const projects: readonly Project[] = [
           after: {
             id: "kimbuta-classes-apres",
             src: `${archiveImages}/kimbuta-classes-apres.jpg`,
+            detailSrc: `${archiveImages}/details/kimbuta-classes-apres-restauree.jpg`,
             alt: "Élèves installés face au tableau dans une salle de classe réhabilitée",
             caption: "Après la réhabilitation",
             credit: "Archives du projet · École Kimbuta doc bon, 03:02",
@@ -138,6 +140,7 @@ export const projects: readonly Project[] = [
       {
         id: "kimbuta-classe",
         src: `${archiveImages}/kimbuta-salle-de-classe.jpg`,
+        detailSrc: `${archiveImages}/details/kimbuta-salle-de-classe-restauree.jpg`,
         alt: "Bancs et tables dans une salle de classe du complexe scolaire Kimbuta",
         caption: "Une salle de classe réhabilitée",
         credit: filmCredit,
@@ -145,6 +148,7 @@ export const projects: readonly Project[] = [
       {
         id: "kimbuta-cour",
         src: `${archiveImages}/kimbuta-cour.jpg`,
+        detailSrc: `${archiveImages}/details/kimbuta-cour-restauree.jpg`,
         alt: "Terrain de basket et bâtiments du complexe scolaire Kimbuta",
         caption: "La cour et le terrain de basket",
         credit: filmCredit,
@@ -152,6 +156,7 @@ export const projects: readonly Project[] = [
       {
         id: "kimbuta-chantier",
         src: `${archiveImages}/kimbuta-chantier.jpg`,
+        detailSrc: `${archiveImages}/details/kimbuta-chantier-restauree.jpg`,
         alt: "Façade d’un bloc de classes en cours de réhabilitation au complexe Kimbuta",
         caption: "Le chantier des salles de classe",
         credit: "Archives du projet · École Kimbuta suite et fin, 02:35",
@@ -166,6 +171,7 @@ export const projects: readonly Project[] = [
       {
         id: "kimbuta-sanitaires",
         src: `${archiveImages}/kimbuta-sanitaires.jpg`,
+        detailSrc: `${archiveImages}/details/kimbuta-sanitaires-restauree.jpg`,
         alt: "Sol carrelé et cloisons rénovées dans le bloc sanitaire de l’école Kimbuta",
         caption: "Le bloc sanitaire réhabilité",
         credit: "Archives du projet · École Kimbuta doc bon, 03:32",

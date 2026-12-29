@@ -56,7 +56,7 @@
 .architecture-impact :is(.impact-cover, .impact-album) img[src^="/images/realisations/"] {
   filter: brightness(1.05) contrast(1.04) saturate(1.06);
 }
-.architecture-impact :is(.impact-cover, .impact-album) img[src^="/images/realisations/kimbuta-"] {
+.architecture-impact .impact-album img:is([src$="/kimbuta-facade.jpg"], [src$="/kimbuta-remise.jpg"], [src$="/kimbuta-laboratoire.jpg"]) {
   filter: url(#impact-film-detail) contrast(1.06) saturate(1.1);
 }
 .architecture-impact .impact-album img[src*="salle-renovee.jpg"],
@@ -153,12 +153,12 @@
   overflow: hidden; background: transparent;
 }
 #main .architecture-impact .impact-intro-feature .impact-cover > img {
-  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; aspect-ratio: auto;
-  object-fit: cover; object-position: 50% 0;
-  mask: url("/masks/painted-photo.svg") center / 100% 100% no-repeat;
+  /* Cadre net à coins arrondis : le bord « coup de pinceau » a été retiré à la demande de l'utilisateur (29 décembre 2026). */
+  position: absolute; inset: 28px 28px auto; z-index: -1; width: calc(100% - 56px); height: calc(100% - 110px); aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 100%; border-radius: 16px;
 }
 #main .architecture-impact .impact-intro-feature .impact-cover figcaption {
-  position: absolute; inset: auto 28px 36px; padding: 26px 28px;
+  position: absolute; inset: auto 28px 24px; padding: 18px 24px;
   border-left: 5px solid #fff200; border-radius: 0 12px 12px 0;
   background: #fff; color: #031b4e; box-shadow: 0 16px 32px #031b4e26;
 }
@@ -166,11 +166,17 @@
 #main .architecture-impact .impact-intro-feature .impact-cover figcaption strong { color: #031b4e; font: 800 clamp(1.35rem, 2vw, 1.8rem)/1.25 "Nunito", Arial, sans-serif; }
 @media(max-width:900px) {
   #main .architecture-impact header.impact-intro-feature { grid-template-columns: minmax(0,1fr); }
-  #main .architecture-impact .impact-intro-feature .impact-cover { min-height: 390px; }
+  #main .architecture-impact .impact-intro-feature .impact-cover { min-height: 0; }
+  #main .architecture-impact .impact-intro-feature .impact-cover > img {
+    position: relative; inset: auto; width: calc(100% - 56px); height: auto; margin: 28px 28px 0; aspect-ratio: 1;
+  }
+  #main .architecture-impact .impact-intro-feature .impact-cover figcaption {
+    position: relative; inset: auto; margin: -32px 28px 28px;
+  }
 }
 @media(max-width:480px) {
-  #main .architecture-impact .impact-intro-feature .impact-cover { min-height: 340px; }
-  #main .architecture-impact .impact-intro-feature .impact-cover figcaption { inset: auto 18px 24px; padding: 20px; }
+  #main .architecture-impact .impact-intro-feature .impact-cover > img { width: calc(100% - 36px); margin: 18px 18px 0; }
+  #main .architecture-impact .impact-intro-feature .impact-cover figcaption { margin: -24px 18px 24px; padding: 20px; }
 }
 #main .architecture-impact .impact-intro-feature a.impact-intro-action {
   min-height: 50px;

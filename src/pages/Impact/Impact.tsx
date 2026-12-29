@@ -48,8 +48,8 @@ export default function Impact() {
           </Link>
         </div>
         <figure className="impact-cover">
-          <img src="/images/realisations/mama-yemo-equipement.jpg" alt="Appareil de dialyse installé à côté d’un fauteuil au centre de dialyse de Mama Yemo" width="1400" height="1050" fetchPriority="high" />
-          <figcaption><span>Kinshasa · Archives du projet</span><strong>Le centre de dialyse de Mama Yemo</strong></figcaption>
+          <img src="/images/realisations/kintambo-dechargement-matadi.jpg" alt="Deux personnes sortent un fauteuil d’un conteneur de matériel hospitalier à Matadi" width="1440" height="1440" fetchPriority="high" />
+          <figcaption><span>Matadi · Archives du projet</span><strong>Matériel pour l’hôpital de Kintambo</strong></figcaption>
         </figure>
       </header>
 
