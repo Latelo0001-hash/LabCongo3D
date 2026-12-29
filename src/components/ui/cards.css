@@ -35,3 +35,19 @@
 @media (min-width: 761px) and (max-width: 1199px) {
   #main .hover-reveal-grid:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Même hauteur réservée pour la fonction et le nom sur toutes les cartes (valeurs calculées dans cards.tsx) :
+   fonctions alignées en haut, noms alignés en haut, liens « Voir le profil » sur la même ligne (29 décembre 2026). */
+#main .hover-reveal-copy p { min-height: var(--card-role-height, auto); }
+#main .hover-reveal-copy h3 { min-height: var(--card-name-height, auto); }
+/* Les fonctions commencent plus haut : le dégradé sombre démarre plus tôt pour qu'elles restent lisibles. */
+#main .hover-reveal-card::after { background: linear-gradient(180deg, #031b4e00 22%, #031b4e59 38%, #031b4ed1 58%, #031b4efa 100%); }
+/* Prénom au-dessus, nom en dessous : chaque ligne reste entière ; la taille baisse pour toutes les cartes si besoin. */
+#main .hover-reveal-copy h3 { width: 100%; }
+#main .hover-reveal-title-line { display: block; width: max-content; max-width: none; white-space: nowrap; font-size: calc(1em * var(--card-name-scale, 1)); }
+/* Fonction collée au nom (calée en bas de sa hauteur réservée) et bloc de texte descendu vers le bas de la carte. */
+#main .hover-reveal-copy { padding-bottom: 12px; }
+#main .hover-reveal-copy p { display: flex; align-items: flex-end; margin-bottom: 4px; }
+#main .hover-reveal-profile { margin-top: 8px; }
+@media (max-width: 1000px) { #main .hover-reveal-copy { padding-bottom: 12px; } }
+@media (min-width: 1200px) { #main .hover-reveal-grid:has(> li:nth-child(4):last-child) .hover-reveal-copy { padding-bottom: 12px; } }
