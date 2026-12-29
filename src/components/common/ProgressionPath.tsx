@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { pathway } from "../../data/editorialContent";
 
-type Step = { id: string; number: string; title: string; tagline: string; text: string };
+type Step = { id: string; number: string; title: string; tagline?: string; text: string };
 export default function ProgressionPath({ items = pathway }: { items?: readonly Step[] }) {
   const steps = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);

@@ -1,27 +1,27 @@
 /* Harmonisation finale : typographie et détails visuels, avec fonds clairs harmonisés.
    Les couleurs de la carte et les animations du film restent conservées. */
-#main .home-reference :is(#approche, #ecoles, #agir),
+#main :is(.home-reference :is(#ecoles, #agir), .home-approach-film),
 #main :is(.film, .film-simple, .school-film, .school-film-static) {
   --font-body: "Poppins", Arial, sans-serif;
   --font-editorial: "Nunito", Arial, sans-serif;
   font-family: "Poppins", Arial, sans-serif;
 }
-#main .home-reference :is(#approche, #ecoles, #agir) :is(h2, h3, h4),
+#main :is(.home-reference :is(#ecoles, #agir), .home-approach-film) :is(h2, h3, h4),
 #main :is(.film, .film-simple, .school-film, .school-film-static) :is(h1, h2, h3, h4) {
   font-family: "Nunito", Arial, sans-serif;
   font-weight: 800;
 }
-#main .home-reference :is(#approche, #ecoles, #agir) :is(p, li, label, select, button, a, small),
+#main :is(.home-reference :is(#ecoles, #agir), .home-approach-film) :is(p, li, label, select, button, a, small),
 #main :is(.film, .film-simple, .school-film, .school-film-static) :is(p, a, button) {
   font-family: "Poppins", Arial, sans-serif;
 }
-#main .home-reference :is(#approche, #ecoles, #agir) .eyebrow {
+#main :is(.home-reference :is(#ecoles, #agir), .home-approach-film) .eyebrow {
   font-size: .9375rem;
   font-weight: 600;
   letter-spacing: .02em;
   text-transform: none;
 }
-#main .home-reference :is(#approche, #ecoles, #agir) h2 em {
+#main :is(.home-reference :is(#ecoles, #agir), .home-approach-film) h2 em {
   font-family: inherit;
   font-weight: inherit;
 }

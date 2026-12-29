@@ -9,8 +9,11 @@
 #main #parcours .approach-journey-heading h2 em { color: var(--brand-yellow); font-style: normal; }
 #main #parcours .approach-journey-heading > p:not(.eyebrow) { color: #d0e1f6; font-size: 1.0625rem; line-height: 1.85; }
 #main #parcours .approach-journey-content > .text-link { color: #fff; border-color: #ffffff59; display: inline-flex; margin-top: 28px; }
-#main .home-approach-film { position: relative; isolation: isolate; background: var(--gradient-journey); color: #fff; }
-.home-approach-film > .home-still-backdrop { z-index: -1; }
+/* overflow: clip garde la photo collée dans la section : sans lui, elle débordait d’un écran sous la section
+   et cachait le pied de page de « Notre approche ». clip (et non hidden) ne casse pas le position: sticky. */
+#main .home-approach-film { position: relative; isolation: isolate; overflow: clip; background: var(--gradient-journey); color: #fff; }
+/* Fond photo collé à l’écran pendant le défilement, sur l’accueil comme sur la page Notre approche. */
+.home-approach-film > .home-still-backdrop { position: sticky; top: 0; z-index: -1; height: 100svh; margin-bottom: -100svh; isolation: isolate; pointer-events: none; }
 .home-approach-film > .home-still-backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .home-approach-film > .home-still-backdrop::after {
   content: "";
@@ -92,3 +95,18 @@
   #main #approche .approach-journey > .motif-field .motif:not(.is-wide) { translate: -14px 0; }
   #main #approche .approach-journey > .motif-field .motif.is-accent { display: block; translate: 16px 0; }
 }
+
+/* Page « Notre approche » : le thème clair des pages publiques (titres bleu foncé) ne s’applique pas à cette section,
+   pour qu’elle soit identique à celle de l’accueil (29 décembre 2026). */
+#main.public-content.indran-public #approche li { font-size: 1.125rem; line-height: 1.75; }
+#main.public-content.indran-public #approche #parcours .approach-journey-heading .eyebrow { color: #c8def6; line-height: 1.6; }
+#main.public-content.indran-public #approche .eyebrow::before { background: var(--brand-yellow); }
+#main.public-content.indran-public #approche #parcours .approach-journey-heading h2 { color: #fff; line-height: 1.15; }
+#main.public-content.indran-public #approche :is(h2, h3) em { color: var(--brand-yellow); }
+#main.public-content.indran-public #approche #parcours .progression-steps h3 { color: #fff; line-height: 1.2; }
+#main.public-content.indran-public #approche #parcours .approach-journey-content > .text-link { color: #fff; min-height: 48px; line-height: 1.5; }
+#main.public-content.indran-public #approche .approach-contribution .editorial-cta { border-color: #abcff847; background: linear-gradient(120deg, #122d51f5, #0a223fef); }
+#main.public-content.indran-public #approche .button::before { background: transparent; }
+#main.public-content.indran-public #approche .approach-contribution .editorial-cta .eyebrow { color: #d0e1f6; line-height: 1.6; }
+#main.public-content.indran-public #approche .approach-contribution .editorial-cta h2 { line-height: 1.14; }
+#main.public-content.indran-public #approche .approach-contribution .editorial-cta h2 + p { color: #d0e1f6; font-size: 1.125rem; line-height: 1.75; }
