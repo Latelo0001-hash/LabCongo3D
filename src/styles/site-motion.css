@@ -11,11 +11,11 @@
   #main details[open] > :not(summary) { animation: site-detail-open .45s ease-out; }
   @media (hover: hover) and (pointer: fine) {
     #main :is(.support-options article, .equipment-grid > article):is(:hover, :focus-within) {
-      translate: 0 -5px;
-      box-shadow: 0 16px 38px #031b4e1c;
-      border-color: #0054a64d;
+      translate: 0 -10px;
+      box-shadow: 0 24px 48px #031b4e2e;
+      border-color: #0054a680;
     }
-    #main .text-link:is(:hover, :focus-visible) > svg { translate: 3px -2px; }
+    #main .text-link:is(:hover, :focus-visible) > svg { translate: 5px -4px; }
   }
 }
 @keyframes site-detail-open { from { opacity: .65; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }

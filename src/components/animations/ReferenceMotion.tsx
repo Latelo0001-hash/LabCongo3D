@@ -56,7 +56,7 @@ export default function ReferenceMotion() {
 
       const direction = collage.matches(".about-vision-collage") ? -1 : 1;
       followScroll(collage, "top 96%", "top 58%")
-        .fromTo(inset, { x: () => direction * (compact.matches ? 16 : 22) }, { x: 0 });
+        .fromTo(inset, { x: () => direction * (compact.matches ? 36 : 64) }, { x: 0 });
 
       // Le cadre se resserre autour de son bord supérieur. Le visuel superposé
       // suit sa hauteur, en gardant ses propres dimensions.
@@ -68,17 +68,18 @@ export default function ReferenceMotion() {
     // Déjà à l'écran (ou au-dessus) : rien à faire apparaître.
     const seen = (element: HTMLElement) => element.getBoundingClientRect().top < innerHeight;
 
-    // Sur téléphone, le mouvement est un peu plus ample et plus long : sur un petit écran, 16 px passaient inaperçus.
-    const from = () => ({ autoAlpha: 0, y: compact.matches ? 34 : 24 });
+    // Accentué le 29 décembre 2026 (« les animations ne sont pas remarquables ») : montée plus ample, léger zoom et
+    // flou qui se dissipe, avec un départ vif qui ralentit à l'arrivée. Sur téléphone, le mouvement reste un peu plus long.
+    const from = () => ({ autoAlpha: 0, y: compact.matches ? 64 : 72, scale: .94, filter: "blur(8px)" });
     const to = (extra: gsap.TweenVars) => ({
-      autoAlpha: 1, y: 0, ease: "none", duration: compact.matches ? .75 : .65,
-      clearProps: "transform,opacity,visibility", ...extra,
+      autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", ease: "power3.out", duration: compact.matches ? 1.1 : 1,
+      clearProps: "transform,opacity,visibility,filter", ...extra,
     });
 
     function reveal(trigger: HTMLElement, items: Element[]) {
       if (!items.length || seen(trigger)) return;
       gsap.fromTo(items, from(), to({
-        stagger: items.length > 1 ? .09 : 0,
+        stagger: items.length > 1 ? .14 : 0,
         scrollTrigger: { trigger, start: "top 94%", once: true },
       }));
     }
@@ -91,7 +92,7 @@ export default function ReferenceMotion() {
       cards.forEach((card) => {
         const row = cards.filter((other) => Math.abs(other.offsetTop - card.offsetTop) < 8);
         gsap.fromTo(card, from(), to({
-          delay: row.indexOf(card) * .09,
+          delay: row.indexOf(card) * .14,
           scrollTrigger: { trigger: card, start: "top 94%", once: true },
         }));
       });
@@ -124,7 +125,7 @@ export default function ReferenceMotion() {
       if (element.matches(collages)) return animateCollage(element);
       if (element.matches(imageGroups)) {
         // Déplacer la grille entière garde les photos d'une même rangée alignées.
-        followScroll(element, "top 96%", "top 58%").fromTo(element, { y: () => compact.matches ? 36 : 44 }, { y: 0 });
+        followScroll(element, "top 96%", "top 52%").fromTo(element, { y: () => compact.matches ? 64 : 96, scale: .95 }, { y: 0, scale: 1 });
         return;
       }
       if (element.closest(fadeIns) !== element && element.closest(fadeIns)) return;
